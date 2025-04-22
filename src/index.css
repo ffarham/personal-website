@@ -1,0 +1,29 @@
+
+/* custom variables */
+:root {
+
+  --color-canvas: var(--color-stone-50);
+  --color-light-background: var(--color-stone-200);
+  --color-dark-background: var(--color-stone-300);
+
+  --color-accent: var(--color-blue-500);
+  --color-accent-hover: var(--color-blue-600);
+
+  --color-txtcolour: var(--color-gray-950);
+  --color-txt-inactive: var(--color-gray-600);
+  --color-txt-error: var(--color-red-600);
+  --color-txterror-hover: var(--color-red-700);
+
+  --color-btn-txt: var(--color-stone-50);
+  --color-icon: var(--color-gray-950);
+
+  --text-h1: var(--text-3xl);
+  --text-h2: var(--text-2xl);
+  --text-h3: var(--text-xl);
+  --text-md: var(--text-base);
+
+}
+
+body {
+  background-color: var(--color-canvas);
+}
