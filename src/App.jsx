@@ -1,7 +1,7 @@
 import './App.css'
 
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import HomePage from './pages/home/HomePage';
+import HomePage from './pages/HomePage';
 
 function App() {
 
