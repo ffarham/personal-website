@@ -23,7 +23,7 @@ function ExperienceComponent() {
                             The service interacts with a Windows fileshare as well as AWS: S3, Secrets Manager, and IAM.
                         </p> 
                         <p class="text-xs md:text-sm">
-                            Contrbuted to several prod deployments of our AWS ECS services to reflect changes in the business rules.
+                            Contributed to several prod deployments of our AWS ECS services to reflect changes in the business rules.
                         </p>  
                     </div>
                     <span class="block text-sm md:text-base font-semibold">Vanguard Asset Management</span>
