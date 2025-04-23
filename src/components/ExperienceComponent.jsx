@@ -14,7 +14,13 @@ function ExperienceComponent() {
                         <p className="text-xs md:text-sm">
                             Designed and implemented a Java-based REST API to fascilitate format validation of any country's national identifier inputted by the client, serving multiple teams.
                             Required interperating complex business rules and edge cases.
-                    </p>
+                        </p>
+                        <p class="text-xs md:text-sm">
+                            Upgraded a legacy Java 8 AWS ECS service to Java 21 with Spring 6 and Spring Boot 3, remediating multiple critical security vulnerabilities and addressing dependency conflicts with internal libraries in the process.
+                        </p>
+                        <p class="text-xs md:text-sm">
+                            Contributed to several prod deployments of our Java-based AWS ECS services to reflect changes in the business rules.
+                        </p>  
                     </div>
                     <div className="flex flex-col gap-y-1">
                         <p className="text-xs md:text-sm font-semibold">Rotation 1</p>
@@ -23,7 +29,7 @@ function ExperienceComponent() {
                             The service interacts with a Windows fileshare as well as AWS: S3, Secrets Manager, and IAM.
                         </p> 
                         <p class="text-xs md:text-sm">
-                            Contributed to several prod deployments of our AWS ECS services to reflect changes in the business rules.
+                            Contributed to several prod deployments of our Java-based AWS ECS services to reflect changes in the business rules.
                         </p>  
                     </div>
                     <span class="block text-sm md:text-base font-semibold">Vanguard Asset Management</span>
