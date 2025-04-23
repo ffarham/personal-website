@@ -6,7 +6,7 @@ function ProfileComponent() {
         <div className="flex flex-col items-center gap-y-4">
             <img
                 src="/src/assets/profile.png"
-                className="w-48 h-48 rounded-full border-2 border-gray-300"
+                className="w-48 h-48 rounded-full border-2 border-gray-300 shadow-sm"
                 alt="Profile image"
             />
             <div className="flex flex-col items-center gap-y-2">
