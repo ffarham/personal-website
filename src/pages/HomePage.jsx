@@ -13,10 +13,10 @@ function HomePage() {
     return (
     <>
         <div className="grid grid-cols-12">
-            <div className="col-start-1 col-end-13 md:col-end-5">
+            <div className="col-start-1 col-end-13 md:col-end-5 lg:col-end-4">
                 <ProfileComponent />
             </div>
-            <div className="col-start-1 md:col-start-6 col-end-13 mt-8 md:mt-0 flex flex-col gap-y-8 md:gap-y-12">
+            <div className="col-start-1 md:col-start-6 lg:col-start-5 col-end-13 mt-8 md:mt-0 flex flex-col gap-y-8 md:gap-y-12">
                 <div className="flex flex-row gap-x-4 md:gap-x-8 justify-center md:justify-start text-sm md:text-base font-medium">
                     <span
                         onClick={() => setActiveTab('home')}

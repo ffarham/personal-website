@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage';
 function App() {
 
   return (
-    <div className="m-8 md:m-16">
+    <div className="m-8 md:m-16 mb-16 md:mb-32">
       <Router>
         <Routes>
           <Route exact path="/" element={<HomePage />} />
