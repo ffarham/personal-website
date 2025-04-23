@@ -13,6 +13,7 @@ function ProfileComponent() {
                 <span className="text-lg md:text-xl">Farham Ahmad</span>
                 <p className="text-xs md:text-md lg:text-lg text-center">A software engineer who enjoys problem solving. </p>
                 <div className="flex flex-row gap-x-2 md:gap-x-4 text-xs md:text-md lg:text-lg">
+                    {/* TODO: change to github and linkedin icons */}
                     <a
                         href="https://github.com/ffarham"
                         target="_blank"
