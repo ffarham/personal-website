@@ -24,3 +24,17 @@ span {
   color: var(--color-txtcolour);
   font-family: var(--font-family);
 }
+
+p {
+  color: var(--color-txt-inactive);
+  font-family: var(--font-family);
+}
+
+a {
+  color: var(--color-txt-inactive);
+  font-family: var(--font-family); 
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
