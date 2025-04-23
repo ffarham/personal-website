@@ -11,7 +11,7 @@ function ProfileComponent() {
             />
             <div className="flex flex-col items-center gap-y-2">
                 <span className="text-lg md:text-xl">Farham Ahmad</span>
-                <p className="text-xs md:text-md lg:text-lg">A software engineer who enjoys problem solving. </p>
+                <p className="text-xs md:text-md lg:text-lg text-center">A software engineer who enjoys problem solving. </p>
                 <div className="flex flex-row gap-x-4 text-xs md:text-md lg:text-lg">
                     <a href="https://github.com/ffarham" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <p>-</p>
