@@ -19,14 +19,14 @@ function EducationComponent() {
                             paper which representes While Slide Images of breast cancer patients as graphs; enabling easier training and classification using Graph Neural Networks (GNNs).
                             Insipired by Google's
                             &nbsp;<a href="https://www.science.org/stoken/author-tokens/ST-1550/full" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">GraphCast</div></a>&nbsp;
-                            model, I developed a rectangular multi-mesh and introduced it as a hierarchical layer in the SlideGraph<sup>+</sup> graph construction process.
+                            model, I tested hypothesis by developing a rectangular multi-mesh and introduced it as a hierarchical layer in the SlideGraph<sup>+</sup> graph construction process.
                             This allowed for multi-regional message passing and improved the state of the art (SOTA) by 0.03 AUC-ROC.
                         </p>
                         <p class="text-xs md:text-sm">
                             Reproduced the results from the
                             &nbsp;<a href="https://www.sciencedirect.com/science/article/pii/S2666379123004032" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">MesoGraph</div></a>&nbsp;
                             paper which represents Tissue MicroArray cores images of mesothelioma cancer patients as cell-level graphs.
-                            Developed a novel learnable spatial-autocorrelation index to evaluate the effectiveness of the cellular ecosystem spatial organisation in classifying mesothelioma cancer.
+                            Tested a hypothesis by developed a novel learnable spatial-autocorrelation index to evaluate the effectiveness of the cellular ecosystem spatial organisation in classifying mesothelioma cancer.
                             The model was 0.05 AUC-ROC shy of the SOTA achieved using GNNs.
                         </p>
                     </div>
