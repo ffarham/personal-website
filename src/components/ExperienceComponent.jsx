@@ -50,7 +50,8 @@ function ExperienceComponent() {
             <li class="ms-4">
                 <span class="block text-xs md:text-sm font-semibold mb-2">Software Engineer Intern</span>
                 <p class="text-xs md:text-sm mb-4">
-                    Developed Python-based AWS Lambdas to collect and store performance metrics, from multiple analytic sources, in an AWS RDS for PostgreSQL instance.
+                    Developed Python-based AWS Lambdas, triggered by AWS CloudWatch, to collect and store performance metrics, from multiple analytic sources, in an AWS RDS for PostgreSQL instance.
+                    The data fascilitated downstream tasks and long term trend analysis using Microsoft Power BI.
                 </p>
                 <span class="block text-sm md:text-base font-semibold">Vanguard Asset Management</span>
                 <time class="text-xs md:text-sm font-normal leading-none text-gray-500">June 2023 - August 2023</time>
