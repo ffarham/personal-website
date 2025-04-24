@@ -44,7 +44,7 @@ function EducationComponent() {
                     </div>
                     <span class="block text-sm md:text-base font-semibold">University of Warwick</span>
                 </div>
-                <time class="text-xs md:text-sm font-normal leading-none text-gray-500">January 2024 - March 2024  </time>
+                <time class="text-xs md:text-sm font-normal leading-none text-gray-500">September 2020 - June 2024  </time>
                 <div class="absolute w-3 h-3 bg-purple-800 rounded-full mt-1.5 -start-1.5 border border-stone-50"/>
             </li>
             <li class="ms-4">
@@ -56,7 +56,8 @@ function EducationComponent() {
                     Physics A
                 </p>
                 <p class="text-xs md:text-sm mb-4"> 
-                    Annual awards in Further Mathematics and Computer Science.
+                    During my final year, I volunteered to tutor Year 12 A-level Mathematics students at Glenthorne High School.
+                    I also received annual awards in Further Mathematics and Computer Science.
                 </p>
                 <span class="block text-sm md:text-base font-semibold">Glenthorne High School</span>
                 <time class="text-xs md:text-sm font-normal leading-none text-gray-500">September 2018 - July 2020</time>
