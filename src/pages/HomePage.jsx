@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import ProfileComponent from "../components/ProfileComponent";
 import ExperienceComponent from '../components/ExperienceComponent';
+import EducationComponent from '../components/EducationComponent';
 
 function HomePage() {
     const HOME_TAB = 'home';
@@ -38,7 +39,8 @@ function HomePage() {
                     </span>
                 </div>
 
-                {activeTab === HOME_TAB && <ExperienceComponent />  }
+                { activeTab === HOME_TAB && <ExperienceComponent /> }
+                { activeTab === EDUCATION_TAB && <EducationComponent /> }
             </div>
         </div>
     </>
