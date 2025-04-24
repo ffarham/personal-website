@@ -1,7 +1,7 @@
 function ExperienceComponent() {
     return (
     <>
-    <ol class="relative border-s border-gray-500">                  
+        <ol class="relative border-s border-gray-500">                  
             <li class="mb-8 ms-4">
                 <span class="block text-xs md:text-sm font-semibold mb-2">Graduate Software Engineer</span>
                 <div className="flex flex-col gap-y-4">
