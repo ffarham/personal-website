@@ -47,11 +47,14 @@ function EducationComponent() {
             </li>
             <li class="ms-4">
                 <span class="block text-xs md:text-sm font-semibold mb-2">A-levels</span>
-                <p class="text-xs md:text-sm mb-4">
+                <p class="text-xs md:text-sm mb-2">
                     Mathematics A*<br />
                     Further Mathematics A*<br />
                     Computer Science A<br />
                     Physics A
+                </p>
+                <p class="text-xs md:text-sm mb-4"> 
+                    Annual awards in Further Mathematics and Computer Science.
                 </p>
                 <span class="block text-sm md:text-base font-semibold">Glenthorne High School</span>
                 <time class="text-xs md:text-sm font-normal leading-none text-gray-500">September 2018 - July 2020</time>
