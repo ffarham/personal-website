@@ -17,9 +17,9 @@ function EducationComponent() {
                             Reproduced the results from the 
                             &nbsp;<a href="https://www.sciencedirect.com/science/article/pii/S1361841522001335" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">SlideGraph</div><sup className="text-blue-500 hover:text-blue-700">+</sup></a>&nbsp;
                             paper which representes While Slide Images of breast cancer patients as graphs; enabling easier training and classification using Graph Neural Networks (GNNs).
-                            Insipired by Google's
+                            Insipired by the 
                             &nbsp;<a href="https://www.science.org/stoken/author-tokens/ST-1550/full" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">GraphCast</div></a>&nbsp;
-                            model, I tested hypothesis by developing a rectangular multi-mesh and introduced it as a hierarchical layer in the SlideGraph<sup>+</sup> graph construction process.
+                            model, I tested a hypothesis by developing a rectangular multi-mesh and introduced it as a hierarchical layer in the SlideGraph<sup>+</sup> graph construction process.
                             This allowed for multi-regional message passing and improved the state of the art (SOTA) by 0.03 AUC-ROC.
                         </p>
                         <p class="text-xs md:text-sm">
@@ -37,8 +37,10 @@ function EducationComponent() {
                             Proved this problem to be NP-hard in the
                             &nbsp;<a href="https://en.wikipedia.org/wiki/DeGroot_learning" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">De Groot</div></a>&nbsp;
                             model and further proved the influence function to be monotone and submodular.
-                            The later allowed for the use of the natural greedy hill-climbing algorithm, providing a (1-1/e)-approximation to the optimal solution.
-                        </p>
+                            This allowed for the use of the natural greedy hill-climbing algorithm, providing a (1-1/e)-approximation to the optimal solution.
+                            I also proposed an enhancement to the algorithm that instead maximises the sum of convergent beleifs during the candidate selection process, instead of the number of influenced agents.
+                            The algorithms were simulated on social networks generated using the Stochastic Block Model with varying re-wiring probabilities.
+                            For highly random social networks, the enhanced greedy algorithm showed approximately a 20% improvement in the number of influenced agents over the original.                        </p>
                     </div>
                     <span class="block text-sm md:text-base font-semibold">University of Warwick</span>
                 </div>
