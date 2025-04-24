@@ -1,0 +1,65 @@
+function EducationComponent() {
+    return (
+    <>
+        <ol class="relative border-s border-gray-500">                  
+            <li class="mb-8 ms-4">
+                <div class="absolute w-3 h-1 bg-gray-500 rounded-full -start-1.5 border border-stone-50"/>
+                <div className="flex flex-col gap-y-4">
+                    <div className="flex flex-col gap-y-1">
+                        <span class="block text-xs md:text-sm font-semibold">MEng Computer Science</span>
+                        <p class="text-xs md:text-sm">
+                            First Class (with Honours)
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-y-1">
+                        <p className="text-xs md:text-sm font-semibold">Fourth Year Thesis - Graph Neural Networks for Computational Pathology </p>
+                        <p class="text-xs md:text-sm">
+                            Reproduced the results from the 
+                            &nbsp;<a href="https://www.sciencedirect.com/science/article/pii/S1361841522001335" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">SlideGraph</div><sup className="text-blue-500 hover:text-blue-700">+</sup></a>&nbsp;
+                            paper which representes While Slide Images of breast cancer patients as graphs; enabling easier training and classification using Graph Neural Networks (GNNs).
+                            Insipired by Google's
+                            &nbsp;<a href="https://www.science.org/stoken/author-tokens/ST-1550/full" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">GraphCast</div></a>&nbsp;
+                            model, I developed a rectangular multi-mesh and introduced it as a hierarchical layer in the SlideGraph<sup>+</sup> graph construction process.
+                            This allowed for multi-regional message passing and improved the state of the art (SOTA) by 0.03 AUC-ROC.
+                        </p>
+                        <p class="text-xs md:text-sm">
+                            Reproduced the results from the
+                            &nbsp;<a href="https://www.sciencedirect.com/science/article/pii/S2666379123004032" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">MesoGraph</div></a>&nbsp;
+                            paper which represents Tissue MicroArray cores images of mesothelioma cancer patients as cell-level graphs.
+                            Developed a novel learnable spatial-autocorrelation index to evaluate the effectiveness of the cellular ecosystem spatial organisation in classifying mesothelioma cancer.
+                            The model was 0.05 AUC-ROC shy of the SOTA achieved using GNNs.
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-y-1">
+                        <p className="text-xs md:text-sm font-semibold">Third Year Thesis - Influence Maximisation in the De Groot Model of Social Networks</p>
+                        <p class="text-xs md:text-sm">
+                            Research problem aimed at finding k nodes that most affect the opinion of all agents in the network.
+                            Proved this problem to be NP-hard in the
+                            &nbsp;<a href="https://en.wikipedia.org/wiki/DeGroot_learning" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">De Groot</div></a>&nbsp;
+                            model and further proved the influence function to be monotone and submodular.
+                            The later allowed for the use of the natural greedy hill-climbing algorithm, providing a (1-1/e)-approximation to the optimal solution.
+                        </p>
+                    </div>
+                    <span class="block text-sm md:text-base font-semibold">University of Warwick</span>
+                </div>
+                <time class="text-xs md:text-sm font-normal leading-none text-gray-500">January 2024 - March 2024  </time>
+                <div class="absolute w-3 h-3 bg-purple-800 rounded-full mt-1.5 -start-1.5 border border-stone-50"/>
+            </li>
+            <li class="ms-4">
+                <span class="block text-xs md:text-sm font-semibold mb-2">A-levels</span>
+                <p class="text-xs md:text-sm mb-4">
+                    Mathematics A*<br />
+                    Further Mathematics A*<br />
+                    Computer Science A<br />
+                    Physics A
+                </p>
+                <span class="block text-sm md:text-base font-semibold">Glenthorne High School</span>
+                <time class="text-xs md:text-sm font-normal leading-none text-gray-500">September 2018 - July 2020</time>
+                <div class="absolute w-3 h-3 bg-green-700 rounded-full -start-1.5 border border-stone-50"/>
+            </li>
+        </ol>
+    </>
+    );
+}
+
+export default EducationComponent;
