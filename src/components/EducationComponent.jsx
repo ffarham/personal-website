@@ -31,7 +31,7 @@ function EducationComponent() {
                         </p>
                         <p class="text-xs md:text-sm">
                             All experiments were conducted using PyTorch and PyTorch Geometric on the University of Warwick's SCRTP GPU cluster.
-                            The experiment runs were synced to a Weights & Biases project for easy visual tracking and comarison of the results.
+                            The experiment runs were synced to a Weights & Biases project for easy visual tracking and comparison of the results.
                         </p>
                     </div>
                     <div className="flex flex-col gap-y-1">

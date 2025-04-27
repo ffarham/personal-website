@@ -19,7 +19,6 @@ function ProjectComponent() {
                             Developed a REST API load testing tool in Go and observed a 20x performance improvement over the Python version.
                             The backend is hosted on a Digital Ocean droplet.
                         </p>
-                        
                     </div>
                     <div className="flex flex-col gap-y-1">
                         <span class="block text-sm md:text-base font-semibold">My Student Loan</span>
