@@ -56,7 +56,7 @@ function EducationComponent() {
                     Physics A
                 </p>
                 <p class="text-xs md:text-sm mb-4"> 
-                    During my final year, I volunteered to tutor Year 12 A-level Mathematics students at Glenthorne High School.
+                    Volunteered to tutor Year 12 A-level Mathematics students at Glenthorne High School during my final year.
                     I also received annual awards in Further Mathematics and Computer Science.
                 </p>
                 <span class="block text-sm md:text-base font-semibold">Glenthorne High School</span>
