@@ -22,7 +22,7 @@ function ProjectComponent() {
                     </div>
                     <div className="flex flex-col gap-y-1">
                         <span className="block text-sm md:text-base font-semibold">My Student Loan</span>
-                        <a href="https://mystudentloan.uk" target="_blank" rel="noopener noreferrer"><div className="text-blue-500 hover:text-blue-700 inline">https://mystudentloan.uk</div></a>
+                        <a href="https://mystudentloan.uk" target="_blank" rel="noopener noreferrer"><div className="text-sm md:text-base text-blue-500 hover:text-blue-700 inline">https://mystudentloan.uk</div></a>
                     </div>
                 </div>
                 <div className="absolute w-3 h-3 bg-blue-500 rounded-full -start-1.5 border border-stone-50"/>
