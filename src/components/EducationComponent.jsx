@@ -29,6 +29,10 @@ function EducationComponent() {
                             Tested a hypothesis by developed a novel learnable spatial-autocorrelation index to evaluate the effectiveness of the cellular ecosystem spatial organisation in classifying mesothelioma cancer.
                             The model was 0.05 AUC-ROC shy of the SOTA achieved using GNNs.
                         </p>
+                        <p class="text-xs md:text-sm">
+                            All experiments were conducted using PyTorch and PyTorch Geometric on the University of Warwick's SCRTP GPU cluster.
+                            The experiment runs were synced to a Weights & Biases project for easy visual tracking and comarison of the results.
+                        </p>
                     </div>
                     <div className="flex flex-col gap-y-1">
                         <p className="text-xs md:text-sm font-semibold">Third Year Thesis - Influence Maximisation in the De Groot Model of Social Networks</p>
@@ -39,7 +43,7 @@ function EducationComponent() {
                             model and further proved the influence function to be monotone and submodular.
                             This allowed for the use of the natural greedy hill-climbing algorithm, providing a (1-1/e)-approximation to the optimal solution.
                             I also proposed an enhancement to the algorithm that instead maximises the sum of convergent beleifs during the candidate selection process, instead of the number of influenced agents.
-                            The algorithms were simulated on social networks generated using the Stochastic Block Model with varying re-wiring probabilities.
+                            The algorithms were simulated on social networks generated using the Stochastic Block Model with varying re-wiring probabilities, using Python.
                             For highly random social networks, the enhanced greedy algorithm showed approximately a 20% improvement in the number of influenced agents over the original.                        </p>
                     </div>
                     <span class="block text-sm md:text-base font-semibold">University of Warwick</span>
