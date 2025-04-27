@@ -13,21 +13,25 @@ function ProfileComponent() {
                 <span className="text-lg md:text-xl">Farham Ahmad</span>
                 <p className="text-xs md:text-sm text-center">A software engineer who enjoys problem solving. </p>
                 <div className="flex flex-row gap-x-2 md:gap-x-4 text-xs md:text-sm">
-                    {/* TODO: change to github and linkedin icons */}
                     <a
                         href="https://github.com/ffarham"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        GitHub
+                        <img
+                            src="/src/assets/github-mark.png"
+                            className="h-6 w-6"
+                        />
                     </a>
-                    <p>-</p>
                     <a
                         href="https://www.linkedin.com/in/farham-ahmad-419078205/"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        LinkedIn
+                        <img
+                            src="/src/assets/LI-In-Bug.png"
+                            className="h-6 w-7"
+                        />
                     </a>
                 </div>
             </div>
