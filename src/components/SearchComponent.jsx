@@ -3,6 +3,7 @@ import { useState } from "react";
 function SearchComponent() {
     
     const maxSearchLength = 100;
+    const textAreaPlaceholder = "E.g., Where has Farham used Python?";
     const [searchContent, setSearchContent] = useState("");
 
     // TODO: make call to backend to get the embedding and return the promise
@@ -31,7 +32,7 @@ function SearchComponent() {
                     rows="2"
                     maxLength={maxSearchLength}
                     value={searchContent}
-                    placeholder="What are you looking for?"
+                    placeholder={textAreaPlaceholder}
                     onChange={handleContentChange}
                     onKeyDown={handleOnKeyDown}
                     className="text-xs md:text-sm px-2 py-1 border-2 rounded-sm placeholder-gray-500 max-h-18"
