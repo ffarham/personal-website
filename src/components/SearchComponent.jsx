@@ -35,7 +35,7 @@ function SearchComponent() {
                     placeholder={textAreaPlaceholder}
                     onChange={handleContentChange}
                     onKeyDown={handleOnKeyDown}
-                    className="text-xs md:text-sm px-2 py-1 border-2 rounded-sm placeholder-gray-500 max-h-18"
+                    className="text-xs md:text-sm px-2 py-1 border md:border-2 rounded-sm placeholder-gray-500 max-h-18"
                 />
                 <div className="flex flex-row-reverse">
                     <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>
