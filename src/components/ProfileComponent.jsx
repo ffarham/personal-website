@@ -5,7 +5,7 @@ function ProfileComponent() {
     <>
         <div className="flex flex-col items-center gap-y-4">
             <img
-                src="/src/assets/profile.png"
+                src={"/profile.png"}
                 className="w-48 h-48 rounded-full border-2 border-gray-300 shadow-sm"
                 alt="Profile image"
             />
@@ -19,7 +19,7 @@ function ProfileComponent() {
                         rel="noopener noreferrer"
                     >
                         <img
-                            src="/src/assets/github-mark.png"
+                            src="/github-mark.png"
                             className="h-6 w-6 md:h-8 md:w-8"
                         />
                     </a>
@@ -29,7 +29,7 @@ function ProfileComponent() {
                         rel="noopener noreferrer"
                     >
                         <img
-                            src="/src/assets/LI-In-Bug.png"
+                            src="/LI-In-Bug.png"
                             className="h-6 w-7 md:h-8 md:w-9"
                         />
                     </a>
