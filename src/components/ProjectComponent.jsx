@@ -14,10 +14,11 @@ function ProjectComponent() {
                     <div className="flex flex-col gap-y-1">
                         <p className="text-xs md:text-sm font-semibold">Technology</p>
                         <p className="text-xs md:text-sm">
-                            Developed the frontend in Angular, hosted on AWS S3 with CloudFront for HTTPS support.
-                            The backend was first developed in Python using FastAPI to implement the business logic, and later ported to Go for performance and cost reasons.
-                            Developed a REST API load testing tool in Go and observed a 20x performance improvement over the Python version.
-                            The backend is hosted on a Digital Ocean droplet.
+                            The frontend is developed using Angular and the backend using Go.
+                        </p>
+                        <p className="text-xs md:text-sm">
+                            The backend was initially developed in Python using FastAPI to implement the business logic, and later ported to Go for performance.
+                            Developed a REST API <a href="https://github.com/ffarham/load-tester" target="_blank" rel="noopener noreferrer"><div className="inline text-blue-500 hover:text-blue-700">load testing tool</div></a> in Go and observed a 20x performance improvement over the Python version under high load.
                         </p>
                     </div>
                     <div className="flex flex-col gap-y-1">
