@@ -1,3 +1,4 @@
+import SearchComponent from "./SearchComponent";
 
 
 function ProfileComponent() {
@@ -34,6 +35,9 @@ function ProfileComponent() {
                         />
                     </a>
                 </div>
+            </div>
+            <div className="w-full max-w-96">
+                <SearchComponent />
             </div>
         </div>
     </> 

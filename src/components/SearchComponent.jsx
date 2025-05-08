@@ -1,14 +1,18 @@
 import { useState } from "react";
+import { getTextEmbedding } from "../services/EmbeddingService";
 
 function SearchComponent() {
     
     const maxSearchLength = 100;
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
+
     const [searchContent, setSearchContent] = useState("");
 
     // TODO: make call to backend to get the embedding and return the promise
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         console.log("submitting ", searchContent);
+        const embPromise = await getTextEmbedding(searchContent);
+        console.log("received data: ", embPromise)
     };
 
     const handleContentChange = (e) => {
