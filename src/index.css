@@ -31,7 +31,7 @@ p {
 }
 
 a {
-  color: var(--color-txt-inactive);
+  color: var(--color-accent);
   font-family: var(--font-family); 
 }
 
