@@ -10,7 +10,6 @@ export type Paragraph = {
 export type ContentAtom = {
     heading: string
     paragraphs: Paragraph[]
-    context: string
     embedding: number[]
 };
 
