@@ -15,6 +15,7 @@ function MyContentCompound(props: MyContentCompoundProps) {
     const extraListItemCss = props.index === (props.maxCompounds-1) 
         ? "" 
         : "mb-8";
+    const bgColour = "bg-" + compound?.colour;
 
     const stubbedTimeline = (props.index === 0) && props.finished 
         ? <div className="absolute w-3 h-1 bg-gray-500 rounded-full -start-1.5 border border-stone-50"/>
@@ -49,7 +50,7 @@ function MyContentCompound(props: MyContentCompoundProps) {
                     {subheadingHTML}
                 </div>
             </div>
-            <div className={`absolute w-3 h-3 bg-${compound?.colour} rounded-full -start-1.5 border border-stone-50`}/>
+            <div className={`absolute w-3 h-3 ${bgColour} rounded-full -start-1.5 border border-stone-50`}/>
         </li>
     );
 }
