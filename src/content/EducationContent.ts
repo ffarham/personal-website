@@ -4,7 +4,7 @@ import { ContentAtom, ContentCompound, ContentMolecule, HyperLink, Paragraph } f
 export const getEducationContent = (): ContentCompound[] => {
     return [
         {
-            colour: UniOfWarwickConfig.colour,
+            bgColour: UniOfWarwickConfig.bgColour,
             heading: UniOfWarwickConfig.name,
             subheading: "September 2020 - June 2024",
             molecules: [
@@ -74,7 +74,7 @@ export const getEducationContent = (): ContentCompound[] => {
             ]
         } as ContentCompound,
         {
-            colour: GlenthorneConfig.colour,
+            bgColour: GlenthorneConfig.bgColour,
             heading: GlenthorneConfig.name,
             subheading: "September 2018 - July 2020",
             molecules: [

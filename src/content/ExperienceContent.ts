@@ -5,7 +5,7 @@ export const getExperienceContent = () => {
     
     return [
         {
-            colour: VanguardConfig.colour,
+            bgColour: VanguardConfig.bgColour,
             heading: VanguardConfig.name,
             subheading: "September 2024 - Present",
             molecules: [
@@ -62,7 +62,7 @@ export const getExperienceContent = () => {
             ]
         } as ContentCompound,
         {
-            colour: UniOfWarwickConfig.colour,
+            bgColour: UniOfWarwickConfig.bgColour,
             heading: UniOfWarwickConfig.name,
             subheading: "January 2024 - March 2024",
             molecules: [
@@ -90,7 +90,7 @@ export const getExperienceContent = () => {
             ]
         } as ContentCompound,
         {
-            colour: VanguardConfig.colour,
+            bgColour: VanguardConfig.bgColour,
             heading: VanguardConfig.name,
             subheading: "June 2023 - August 2023",
             molecules: [

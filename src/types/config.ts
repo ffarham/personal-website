@@ -1,9 +1,9 @@
 export type OrganisationConfig = {
     name: string
-    colour: string
+    bgColour: string
 };
 
 export type ProjectsConfig = {
     title: string,
-    colour: string,
+    bgColour: string,
 };

@@ -21,7 +21,7 @@ export type ContentMolecule = {
 };
 
 export type ContentCompound = {
-    colour: string
+    bgColour: string
     heading: string
     subheading: string | HyperLink
     molecules: ContentMolecule[]

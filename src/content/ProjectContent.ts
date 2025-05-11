@@ -4,7 +4,7 @@ import { ContentMolecule, ContentAtom, HyperLink, ContentCompound, Paragraph } f
 export const getProjectsContent = (): ContentCompound[] => {
     return [
         {
-            colour: MyStudentLoanConfig.colour,
+            bgColour: MyStudentLoanConfig.bgColour,
             heading: MyStudentLoanConfig.title,
             subheading: {
                 text: "https://mystudentloan.uk",
