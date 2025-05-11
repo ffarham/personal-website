@@ -2,14 +2,14 @@ import React from "react";
 import { getProjectsContent } from "../content/ProjectContent";
 import MyContentCompound from "../ui/MyContentCompound";
 
-function ProjectComponent() {
+function ProjectComponent({ searchEmb }) {
     const content = getProjectsContent();
     const maxCompounds = content.length;
     const finished = false;
 
     return (
         <ol className="relative border-s border-gray-500">                  
-            {content.map( (compound, index) => <MyContentCompound key={index} {...{index, maxCompounds, finished, compound}} />)}
+            {content.map( (compound, index) => <MyContentCompound key={index} {...{index, maxCompounds, finished, compound, searchEmb}} />)}
         </ol>
     );
 }

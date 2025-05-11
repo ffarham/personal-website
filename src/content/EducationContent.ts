@@ -19,7 +19,7 @@ export const getEducationContent = (): ContentCompound[] => {
                                     content: [
                                         "Reproduced the results from the ",
                                         {
-                                            text: "SlideGraph⁺",
+                                            text: "SlideGraph",
                                             link: "https://www.sciencedirect.com/science/article/pii/S1361841522001335"
                                         } as HyperLink,
                                         " paper which representes While Slide Images of breast cancer patients as graphs; enabling easier training and classification using Graph Neural Networks (GNNs).",

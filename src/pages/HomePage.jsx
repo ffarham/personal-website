@@ -11,12 +11,13 @@ function HomePage() {
     const EDUCATION_TAB = 'education';
 
     const [activeTab, setActiveTab] = useState('home');
+    const [searchEmb, setSearchEmb] = useState([]);
 
     return (
     <>
         <div className="grid grid-cols-12">
             <div className="col-start-1 col-end-13 md:col-end-5 lg:col-end-4 flex flex-col gap-y-4">
-                <ProfileComponent />
+                <ProfileComponent onEmbUpdate={setSearchEmb} />
             </div>
             <div className="col-start-1 md:col-start-6 lg:col-start-5 col-end-13 mt-8 md:mt-0 flex flex-col gap-y-8 md:gap-y-12">
                 <div className="flex flex-row gap-x-4 md:gap-x-8 justify-center md:justify-start text-sm md:text-base font-medium">
@@ -40,7 +41,7 @@ function HomePage() {
                     </span>
                 </div>
 
-                { activeTab === HOME_TAB && <ExperienceComponent /> }
+                { activeTab === HOME_TAB && <ExperienceComponent searchEmb={searchEmb} /> }
                 { activeTab === PROJECTS_TAB && <ProjectComponent /> }
                 { activeTab === EDUCATION_TAB && <EducationComponent /> }
             </div>

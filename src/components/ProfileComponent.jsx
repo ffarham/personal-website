@@ -1,7 +1,7 @@
 import SearchComponent from "./SearchComponent";
 
 
-function ProfileComponent() {
+function ProfileComponent({ onEmbUpdate }) {
     return (
     <>
         <div className="flex flex-col items-center gap-y-4">
@@ -37,7 +37,7 @@ function ProfileComponent() {
                 </div>
             </div>
             <div className="w-full max-w-96">
-                <SearchComponent />
+                <SearchComponent onEmbUpdate={onEmbUpdate} />
             </div>
         </div>
     </> 

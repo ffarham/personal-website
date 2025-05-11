@@ -1,16 +1,43 @@
-import React from "react";
+import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { ContentMolecule } from "../types/content";
 import MyContentAtom from "./MyContentAtom";
 
-function MyContentMolecule( props: ContentMolecule ) {
+interface MyContentMoleculeProps {
+    index: number,
+    molecule: ContentMolecule;
+    searchEmb: number[];
+    setHiddenMoleculesArr: Dispatch<SetStateAction<boolean[]>>
+};
+
+function MyContentMolecule( props: MyContentMoleculeProps ) {
+    const {index, molecule, searchEmb, setHiddenMoleculesArr} = props;
+
+    let initialHiddenAtomsArr: boolean[] = []
+    for (let i = 0; i < molecule?.atoms.length; i++) {
+        initialHiddenAtomsArr.push(false);
+    }
+
+    const [isMoleculeHidden, setIsMoleculeHidden] = useState(false);
+    const [hiddenAtomsArr, setHiddenAtomsArr] = useState(initialHiddenAtomsArr);
+    
+    useEffect(() => {
+        const shouldHideMolecule = hiddenAtomsArr.every(value => value === true);
+        setIsMoleculeHidden(shouldHideMolecule);
+        setHiddenMoleculesArr(prevArr => {
+            const newArr = [...prevArr];
+            newArr[index] = shouldHideMolecule;
+            return newArr;
+        });
+    }, [hiddenAtomsArr]);
+
     return (
-        <div className="flex flex-col gap-y-2">
-            <div hidden={!(props?.heading || props?.subheading)} className="flex flex-col gap-y-1">
-                <span hidden={!props?.heading} className="block text-xs md:text-sm font-semibold">{ props.heading }</span>
-                <p hidden={!props?.subheading} className="text-xs md:text-sm mb-2">{ props?.subheading }</p>
+        <div hidden={isMoleculeHidden} className="flex flex-col gap-y-2">
+            <div hidden={!(molecule?.heading || molecule?.subheading)} className="flex flex-col gap-y-1">
+                <span hidden={!molecule?.heading} className="block text-xs md:text-sm font-semibold">{ molecule.heading }</span>
+                <p hidden={!molecule?.subheading} className="text-xs md:text-sm mb-2">{ molecule?.subheading }</p>
             </div>
             <div className="flex flex-col gap-y-4">
-                {props?.atoms.map((atom, index) => <MyContentAtom key={index} {...atom}/>)}
+                {molecule?.atoms.map((atom, index) => <MyContentAtom key={index} {...{index, atom, searchEmb, setHiddenAtomsArr}}/>)}
             </div>
         </div>
     );
