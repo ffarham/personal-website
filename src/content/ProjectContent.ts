@@ -1,9 +1,11 @@
+import { MyStudentLoanConfig } from "../config/projects";
 import { ContentMolecule, ContentAtom, HyperLink, ContentCompound, Paragraph } from "../types/content";
 
 export const getProjectsContent = (): ContentCompound[] => {
     return [
         {
-            heading: "My Student Loan",
+            colour: MyStudentLoanConfig.colour,
+            heading: MyStudentLoanConfig.title,
             subheading: {
                 text: "https://mystudentloan.uk",
                 link: "https://mystudentloan.uk"
