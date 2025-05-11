@@ -4,7 +4,6 @@ export type HyperLink = {
 };
 
 export type Paragraph = {
-    raw: string
     content: (string | HyperLink)[] 
 }
 
@@ -22,6 +21,7 @@ export type ContentMolecule = {
 };
 
 export type ContentCompound = {
+    colour: string
     heading: string
     subheading: string | HyperLink
     molecules: ContentMolecule[]
