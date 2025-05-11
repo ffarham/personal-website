@@ -2,35 +2,56 @@ import React from "react";
 import { ContentCompound } from "../types/content";
 import MyContentMolecule from "./MyContentMolecule";
 
-function MyContentCompound(props: ContentCompound) {
+interface MyContentCompoundProps {
+    index: number; 
+    maxCompounds: number;
+    finished: boolean;
+    compound: ContentCompound;
+}
+
+function MyContentCompound(props: MyContentCompoundProps) {
+    const compound = props.compound
+
+    const extraListItemCss = props.index === (props.maxCompounds-1) 
+        ? "" 
+        : "mb-8";
+    const extraTimelineDotCss = "bg-" + compound?.colour;
+
+    const stubbedTimeline = (props.index === 0) && props.finished 
+        ? <div className="absolute w-3 h-1 bg-gray-500 rounded-full -start-1.5 border border-stone-50"/>
+        : <></> 
 
     let subheadingHTML;
-    if (typeof props.subheading === 'string') {
+    if (typeof compound?.subheading === 'string') {
         subheadingHTML = (
             <time className="text-xs md:text-sm font-normal leading-none text-gray-500">
-                {props?.subheading}
+                {compound?.subheading}
             </time> 
         );
     } else {
         subheadingHTML = (
             <a
-                href={ props?.subheading?.link }
+                href={ compound?.subheading?.link }
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                    { props?.subheading?.text }
+                    { compound?.subheading?.text }
             </a>
         );
     }
 
     return (
-        <div className="flex flex-col gap-y-4">
-            {props?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...molecule}/>)}
-            <div className="flex flex-col">
-                <span className="block text-sm md:text-base font-semibold">{ props.heading }</span>    
-                {subheadingHTML}
+        <li className={"ms-4 " + extraListItemCss}>
+            {stubbedTimeline}
+            <div className="flex flex-col gap-y-4">
+                {compound?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...molecule}/>)}
+                <div className="flex flex-col">
+                    <span className="block text-sm md:text-base font-semibold">{ compound?.heading }</span>    
+                    {subheadingHTML}
+                </div>
             </div>
-        </div>
+            <div className={"absolute w-3 h-3 rounded-full -start-1.5 border border-stone-50 " + extraTimelineDotCss}/>
+        </li>
     );
 }
 
