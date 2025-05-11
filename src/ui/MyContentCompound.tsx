@@ -50,7 +50,7 @@ function MyContentCompound(props: MyContentCompoundProps) {
                     {subheadingHTML}
                 </div>
             </div>
-            <div className={"absolute w-3 h-3 rounded-full -start-1.5 border border-stone-50 " + extraTimelineDotCss}/>
+            <div className={"absolute w-3 h-3 " + extraTimelineDotCss + " rounded-full -start-1.5 border border-stone-50"}/>
         </li>
     );
 }
