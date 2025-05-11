@@ -42,8 +42,8 @@ function HomePage() {
                 </div>
 
                 { activeTab === HOME_TAB && <ExperienceComponent searchEmb={searchEmb} /> }
-                { activeTab === PROJECTS_TAB && <ProjectComponent /> }
-                { activeTab === EDUCATION_TAB && <EducationComponent /> }
+                { activeTab === PROJECTS_TAB && <ProjectComponent searchEmb={searchEmb} /> }
+                { activeTab === EDUCATION_TAB && <EducationComponent searchEmb={searchEmb} /> }
             </div>
         </div>
     </>
