@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { getTextEmbedding } from "../services/EmbeddingService";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faStopwatch } from '@fortawesome/free-solid-svg-icons';
 
 function SearchComponent({ onEmbUpdate }) {
     
@@ -7,11 +9,17 @@ function SearchComponent({ onEmbUpdate }) {
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
 
     const [searchContent, setSearchContent] = useState("");
+    const [searchable, setSearchable] = useState(true);
 
-    // TODO: make call to backend to get the embedding and return the promise
     const handleSubmit = async () => {
+        if (!searchable) return;
+
+        setSearchable(false);
         const embPromise = await getTextEmbedding(searchContent);
         onEmbUpdate(embPromise);
+        setTimeout(() => {
+            setSearchable(true);
+        }, 2000);
     };
 
     const handleContentChange = (e) => {
@@ -28,7 +36,12 @@ function SearchComponent({ onEmbUpdate }) {
     return (
     <>
         <div className="flex flex-col gap-y-2">
-            <span className="text-sm md:text-base">Search</span>
+            <div className="flex flex-row gap-x-2 items-center">
+                <span className="text-sm md:text-base">Search</span>
+                <div hidden={searchable}>
+                    <FontAwesomeIcon icon={faStopwatch} className="text-yellow-400 animate-pulse "/>
+                </div>
+            </div>
             <div className="flex flex-col gap-y-1">
                 <textarea
                     rows="2"

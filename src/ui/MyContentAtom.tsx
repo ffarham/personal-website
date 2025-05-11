@@ -16,11 +16,21 @@ function MyContentAtom( props: MyContentAtomProps) {
     const [isAtomHidden, setIsAtomHidden] = useState(false);
 
     useEffect(() => {
-        if (searchEmb?.length > 0 && !areEmbeddingsSimilar(searchEmb, atom?.embedding)) {
+       if (searchEmb?.length > 0 && !areEmbeddingsSimilar(searchEmb, atom?.embedding)) {
             setIsAtomHidden(true);
             setHiddenAtomsArr(prevArr => {
                 const newArr = [...prevArr];
                 newArr[index] = true;
+                return newArr;
+            });
+        } else {
+            // edge cases:
+            // - search embedding length is 0
+            // - changes in embedding similarity
+            setIsAtomHidden(false);
+            setHiddenAtomsArr(prevArr => {
+                const newArr = [...prevArr];
+                newArr[index] = false;
                 return newArr;
             });
         }
