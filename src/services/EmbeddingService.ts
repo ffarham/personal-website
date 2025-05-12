@@ -25,8 +25,7 @@ export const getTextEmbedding = async (query): Promise<number[]> => {
 
 export const areEmbeddingsSimilar = (emb1, emb2) => {
     const similarity = cosineSimilarity(emb1, emb2);
-    // console.log("similarity: ", similarity);
-    return similarity >= 0.6;
+    return similarity >= 0.67;
 };
 
 function cosineSimilarity(emb1, emb2) {

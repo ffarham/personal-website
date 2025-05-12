@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getTextEmbedding } from "../services/EmbeddingService";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faStopwatch } from '@fortawesome/free-solid-svg-icons';
+import { faHourglass3 } from '@fortawesome/free-solid-svg-icons';
 
 function SearchComponent({ onEmbUpdate }) {
     
@@ -33,13 +33,18 @@ function SearchComponent({ onEmbUpdate }) {
         }
     };
 
+    const onClearClick = () => {
+        setSearchContent("");
+        onEmbUpdate([]);
+    }
+
     return (
     <>
         <div className="flex flex-col gap-y-2">
             <div className="flex flex-row gap-x-2 items-center">
                 <span className="text-sm md:text-base">Search</span>
                 <div hidden={searchable}>
-                    <FontAwesomeIcon icon={faStopwatch} className="text-yellow-400 animate-pulse "/>
+                    <FontAwesomeIcon icon={faHourglass3} className="text-orange-300 animate-pulse "/>
                 </div>
             </div>
             <div className="flex flex-col gap-y-1">
@@ -52,8 +57,9 @@ function SearchComponent({ onEmbUpdate }) {
                     onKeyDown={handleOnKeyDown}
                     className="text-xs md:text-sm px-2 py-1 border md:border-2 rounded-sm placeholder-gray-500 max-h-18"
                 />
-                <div className="flex flex-row-reverse">
+                <div className="flex flex-row-reverse justify-between">
                     <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>
+                    <a hidden={searchContent === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick} href="#">Clear</a>
                 </div>
             </div>
         </div>

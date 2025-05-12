@@ -16,7 +16,7 @@ function MyContentAtom( props: MyContentAtomProps) {
     const [isAtomHidden, setIsAtomHidden] = useState(false);
 
     useEffect(() => {
-       if (searchEmb?.length > 0 && !areEmbeddingsSimilar(searchEmb, atom?.embedding)) {
+        if (searchEmb?.length > 0 && !areEmbeddingsSimilar(searchEmb, atom?.embedding)) {
             setIsAtomHidden(true);
             setHiddenAtomsArr(prevArr => {
                 const newArr = [...prevArr];
