@@ -67,7 +67,7 @@ function SearchComponent({ onEmbUpdate }) {
                 />
                 <div className="flex flex-row-reverse justify-between">
                     <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>
-                    <a hidden={searchContent === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick} href="#">Clear</a>
+                    <a hidden={searchContent === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
                 </div>
             </div>
             <div hidden={!displayError} className="flex flex-row gap-2 items-center">
