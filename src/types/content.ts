@@ -4,18 +4,21 @@ export type HyperLink = {
 };
 
 export type Paragraph = {
+    context: String
     content: (string | HyperLink)[] 
+    embedding: number[]
 }
 
 export type ContentAtom = {
     heading: string
+    context: string
     paragraphs: Paragraph[]
-    embedding: number[]
 };
 
 export type ContentMolecule = {
     heading: string
     subheading: string
+    context: string
     atoms: ContentAtom[]
 };
 

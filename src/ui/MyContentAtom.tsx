@@ -13,33 +13,28 @@ interface MyContentAtomProps {
 function MyContentAtom( props: MyContentAtomProps) {
     const { index, atom, searchEmb, setHiddenAtomsArr } = props;
 
-    const [isAtomHidden, setIsAtomHidden] = useState(false);
+    let initialHiddenParagraphsArr: boolean[] = []
+    for (let i = 0; i < atom?.paragraphs.length; i++) {
+        initialHiddenParagraphsArr.push(false);
+    }
 
-    useEffect(() => {
-        if (searchEmb?.length > 0 && !areEmbeddingsSimilar(searchEmb, atom?.embedding)) {
-            setIsAtomHidden(true);
-            setHiddenAtomsArr(prevArr => {
-                const newArr = [...prevArr];
-                newArr[index] = true;
-                return newArr;
-            });
-        } else {
-            // edge cases:
-            // - search embedding length is 0
-            // - changes in embedding similarity
-            setIsAtomHidden(false);
-            setHiddenAtomsArr(prevArr => {
-                const newArr = [...prevArr];
-                newArr[index] = false;
-                return newArr;
-            });
-        }
-    }, [searchEmb]);
+    const [isAtomHidden, setIsAtomHidden] = useState(false);
+    const [hiddenParagraphsArr, setHiddenParagraphsArr] = useState(initialHiddenParagraphsArr);
+
+     useEffect(() => {
+        const shouldHideAtom = hiddenParagraphsArr.every(value => value === true);
+        setIsAtomHidden(shouldHideAtom);
+        setHiddenAtomsArr(prevArr => {
+            const newArr = [...prevArr];
+            newArr[index] = shouldHideAtom;
+            return newArr;
+        });
+    }, [hiddenParagraphsArr]);
 
     return (
         <div hidden={isAtomHidden} className="flex flex-col gap-y-1">
             <p className="text-xs md:text-sm font-semibold">{ atom?.heading }</p>
-            {atom?.paragraphs?.map((paragraph, index) => <MyParagraph key={index} {...paragraph} />)}
+            {atom?.paragraphs?.map((paragraph, index) => <MyParagraph key={index} {...{index, paragraph, searchEmb, setHiddenParagraphsArr}} />)}
         </div>
     );
 };
