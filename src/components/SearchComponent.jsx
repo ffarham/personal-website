@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getTextEmbedding } from "../services/EmbeddingService";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHourglass3 } from '@fortawesome/free-solid-svg-icons';
+import { faHourglass3, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 function SearchComponent({ onEmbUpdate }) {
     
@@ -10,16 +10,22 @@ function SearchComponent({ onEmbUpdate }) {
 
     const [searchContent, setSearchContent] = useState("");
     const [searchable, setSearchable] = useState(true);
+    const [displayError, setDisplayError] = useState(false);
 
     const handleSubmit = async () => {
         if (!searchable) return;
 
         setSearchable(false);
-        const embPromise = await getTextEmbedding(searchContent);
-        onEmbUpdate(embPromise);
+        try {
+            const embPromise = await getTextEmbedding(searchContent);
+            onEmbUpdate(embPromise);
+        } catch {
+            setDisplayError(true);
+        }
         setTimeout(() => {
             setSearchable(true);
         }, 2000);
+
     };
 
     const handleContentChange = (e) => {
@@ -61,6 +67,12 @@ function SearchComponent({ onEmbUpdate }) {
                     <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>
                     <a hidden={searchContent === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick} href="#">Clear</a>
                 </div>
+            </div>
+            <div hidden={!displayError} className="flex flex-row gap-2 items-center">
+                <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
+                <span className="text-sm md:text-base !text-red-500">
+                    Oops! Something went wrong!
+                </span>
             </div>
         </div>
     </>

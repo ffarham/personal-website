@@ -18,7 +18,6 @@ export const getTextEmbedding = async (query): Promise<number[]> => {
         }
         return response.json();
     } catch (error) {
-        console.error("error: ", error)
         throw error;
     }
 };
