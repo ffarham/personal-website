@@ -30,6 +30,7 @@ function SearchComponent({ onEmbUpdate }) {
 
     const handleContentChange = (e) => {
         setSearchContent(e.target.value);
+        setDisplayError(false);
     };
 
     const handleOnKeyDown = (e) => {
@@ -42,6 +43,7 @@ function SearchComponent({ onEmbUpdate }) {
     const onClearClick = () => {
         setSearchContent("");
         onEmbUpdate([]);
+        setDisplayError(false);
     }
 
     return (
