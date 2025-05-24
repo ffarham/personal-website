@@ -1,7 +1,6 @@
 import { useState } from "react";
-// import { getTextEmbedding } from "../services/EmbeddingService";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHourglass3, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faHourglass1,faHourglass2, faHourglass3, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 function SearchComponent() {
     
@@ -11,22 +10,26 @@ function SearchComponent() {
     const [searchContent, setSearchContent] = useState("");
     const [searchable, setSearchable] = useState(true);
     const [displayError, setDisplayError] = useState(false);
+    const [hourglassIcon, setHourglassIcon] = useState(faHourglass1);
 
-    // const handleSubmit = async () => {
-    //     if (!searchable) return;
+    const handleSubmit = async () => {
+        if (!searchable) return;
 
-    //     setSearchable(false);
-    //     try {
-    //         const embPromise = await getTextEmbedding(searchContent);
-    //         onEmbUpdate(embPromise);
-    //     } catch {
-    //         setDisplayError(true);
-    //     }
-    //     setTimeout(() => {
-    //         setSearchable(true);
-    //     }, 2000);
+        setSearchable(false);
+        
+        setTimeout(() => {
+            setHourglassIcon(faHourglass2);
+        }, 750);
 
-    // };
+        setTimeout(() => {
+            setHourglassIcon(faHourglass3);
+        }, 1500);
+
+        setTimeout(() => {
+            setSearchable(true);
+            setHourglassIcon(faHourglass1);
+        }, 2000);
+    };
 
     const handleContentChange = (e) => {
         setSearchContent(e.target.value);
@@ -36,7 +39,7 @@ function SearchComponent() {
     const handleOnKeyDown = (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            // handleSubmit();
+            handleSubmit();
         }
     };
 
@@ -49,9 +52,9 @@ function SearchComponent() {
     <>
         <div className="flex flex-col gap-y-2">
             <div className="flex flex-row gap-x-2 items-center">
-                <span className="text-sm md:text-base">Search</span>
+                <span className="text-base md:text-lg">Search</span>
                 <div hidden={searchable}>
-                    <FontAwesomeIcon icon={faHourglass3} className="text-orange-300 animate-pulse "/>
+                    <FontAwesomeIcon icon={hourglassIcon} className="text-orange-300"/>
                 </div>
             </div>
             <div className="flex flex-col gap-y-1">
@@ -62,7 +65,7 @@ function SearchComponent() {
                     placeholder={textAreaPlaceholder}
                     onChange={handleContentChange}
                     onKeyDown={handleOnKeyDown}
-                    className="text-xs md:text-sm px-2 py-1 border md:border-2 rounded-sm placeholder-gray-500 max-h-18"
+                    className="text-xs md:text-sm px-2 py-2 border md:border-2 rounded-2xl placeholder-gray-500 resize-none overflow-hidden field-sizing-content min-h-12"
                 />
                 <div className="flex flex-row-reverse justify-between">
                     <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>

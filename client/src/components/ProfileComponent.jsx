@@ -1,11 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
-import SearchComponent from "./SearchComponent";
 
 
-function ProfileComponent({ isLoading }) {
-    const isSearchUnderMaintainance = true;
-
+function ProfileComponent() {
     return (
     <>
         <div className="flex flex-col items-center gap-y-4">
@@ -40,26 +35,6 @@ function ProfileComponent({ isLoading }) {
                     </a>
                 </div>
             </div>
-            {
-                !isLoading 
-                && <>
-                    {
-                        !isSearchUnderMaintainance
-                        ? <div className="w-full max-w-96">
-                            <SearchComponent />
-                        </div>
-                        : <div className="flex flex-col items-center w-full max-w-96">
-                            <div className="w-full max-w-96 pointer-events-none opacity-50">
-                                <SearchComponent />
-                            </div>
-                            <div className="flex flex-row gap-x-2 items-center w-full text-yellow-600">
-                                <FontAwesomeIcon icon={faTriangleExclamation} />
-                                <p className="text-xs md:text-sm !text-yellow-600">Search is being upgraded!</p>
-                            </div>
-                        </div>
-                    }
-                </>
-            }
         </div>
     </> 
     );
