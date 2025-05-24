@@ -20,7 +20,7 @@ function ProfileComponent() {
                     >
                         <img
                             src="/github-mark.png"
-                            className="h-6 w-6 md:h-8 md:w-8"
+                            className="h-7 w-7 md:h-8 md:w-8"
                         />
                     </a>
                     <a
@@ -30,7 +30,7 @@ function ProfileComponent() {
                     >
                         <img
                             src="/LI-In-Bug.png"
-                            className="h-6 w-7 md:h-8 md:w-9"
+                            className="h-7 w-8 md:h-8 md:w-9"
                         />
                     </a>
                 </div>
