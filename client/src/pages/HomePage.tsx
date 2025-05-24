@@ -18,7 +18,7 @@ type Contents = {
 
 function HomePage() {
 
-    const isSearchUnderMaintainance = false;
+    const isSearchUnderMaintainance = true;
 
     const HOME_TAB = 'home';
     const PROJECTS_TAB = 'projects';
