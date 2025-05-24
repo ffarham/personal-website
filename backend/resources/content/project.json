@@ -1,0 +1,52 @@
+[
+    {
+        "heading": {
+            "text": "My Student Loan"
+        },
+        "subheading": {
+            "text": "https://mystudentloan.uk",
+            "link": "https://mystudentloan.uk"
+        },
+        "molecules": [
+            {
+                "heading": {},
+                "subheading": {},
+                "context": "",
+                "atoms": [
+                    {
+                        "heading": {
+                            "text": "Project"
+                        },
+                        "context": "",
+                        "paragraphs": [
+                            {
+                                "context": "Overview of a full-stack project to help UK graduates make data driven decision about their student loan repayments.",
+                                "content": [
+                                    {
+                                        "text": "Faced with the question myself, I created a tool enabling UK graduates to make data driven decisions about their student loan repayments."
+                                    },
+                                    {
+                                        "text": " This project also served as a great opportunity to learn Angular for my second rotation at Vanguard, and Golang for backend development."
+                                    },
+                                    {
+                                        "text": " The backend was initially developed in Python using FastAPI to implement the business logic, and later ported to Golang for performance."
+                                    },
+                                    {
+                                        "text": " Developed a REST API "
+                                    },
+                                    {
+                                        "text": "load testing tool",
+                                        "link": "https://github.com/ffarham/load-tester"
+                                    },
+                                    {
+                                        "text": " in Golang and observed a 20x performance improvement over the Python version under high load." 
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

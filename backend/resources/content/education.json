@@ -1,0 +1,182 @@
+[
+    {
+        "heading": {
+            "text": "University of Warwick"
+        },
+        "subheading": {
+            "text": "September 2020 - June 2024"
+        },
+        "molecules": [
+            {
+                "heading": {
+                    "text": "MEng Computer Science"
+                },
+                "subheading": {
+                    "text": "First Class (with Honours)"
+                },
+                "context": "Studying Master of Engineering in Computer Science at the University of Warwick.",                    
+                "atoms": [
+                    {
+                        "heading": {
+                            "text": "Fourth Year Group Project - Graph Neural Networks for Computational Pathology"
+                        },
+                        "context": "Master's level group research project focusing on Graph Neural Networks for Computational Pathology.",
+                        "paragraphs": [
+                            {
+                                "context": "Overview of the project.",
+                                "content": [
+                                    {
+                                        "text": "In collaboration with four students, we tackled open questions in the field of Computational Pathology."
+                                    },
+                                    {
+                                        "text": " The work included reading and replicating research papers of Graph Neural Networks (GNNs) being applied to Whole Slide Images and Tissue Micro-Arrays for effective training and classification."
+                                    },
+                                    {
+                                        "text": " This was followed by hypothesising and conducting our own experiments."
+                                    },
+                                    {
+                                        "text": " We used Python with the PyTorch and PyTorch Geometric frameworks, as well as utilised WandB for analysing the training runs of our models."
+                                    }
+                                ]
+                            },
+                            {
+                                "context": "Key individual contributions.",
+                                "content": [
+                                    {
+                                        "text": "My key contributions include developing a rectangular multi-mesh data structure, in Python - insipired by the "
+                                    },
+                                    {
+                                        "text": "GraphCast",
+                                        "link": "https://www.science.org/stoken/author-tokens/ST-1550/full"
+                                    },
+                                    {
+                                        "text": " model, and utilised it as a hierarchical layer in the "
+                                    },
+                                    {
+                                        "text": "SlideGraph",
+                                        "link": "https://www.sciencedirect.com/science/article/pii/S1361841522001335"
+                                    },
+                                    {
+                                        "text": " graph construction process."
+                                    },
+                                    {
+                                        "text": " This allowed for multi-regional message passing and improved the state of the art (SOTA) by 0.03 AUC-ROC."
+                                    },
+                                    {
+                                        "text": " Secondly, I developed a learnable spatial auto-correlation index (based on "
+                                    },
+                                    {
+                                        "text": "Moran's I",
+                                        "link": "https://en.wikipedia.org/wiki/Moran%27s_I"
+                                    },
+                                    {
+                                        "text": ") to evaluate the effectiveness of the cellular ecosystem's spatial organisation in classifying mesothelioma cancer."
+                                    },
+                                    {
+                                        "text": " The model was 0.05 AUC-ROC shy of the SOTA achieved using GNNs."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "heading": {
+                            "text": "Third Year Thesis - Influence Maximisation in the De Groot Model of Social Networks"
+                        },
+                        "context": "Bachelor's thesis research on Influence Maximisation in the De Groot model of social networks.",
+                        "paragraphs": [
+                            {
+                                "context": "Overview of the research.",
+                                "content": [
+                                    {
+                                        "text": "Research problem aimed at finding k nodes that most affect the opinion of all agents in the network."
+                                    },
+                                    {
+                                        "text": " Proved this problem to be NP-hard in the "
+                                    },
+                                    {
+                                        "text": "De Groot",
+                                        "link": "https://en.wikipedia.org/wiki/DeGroot_learning"
+                                    },
+                                    {
+                                        "text": " model and further proved the influence function to be monotone and submodular."
+                                    },
+                                    {
+                                        "text": " This allowed for the use of the natural greedy hill-climbing algorithm, providing a (1-1/e)-approximation to the optimal solution."
+                                    },
+                                    {
+                                        "text": " Practical simulations were also conducted, in Python, on social networks generated using the Stochastic Block Model."
+                                    },
+                                    {
+                                        "text": " These simulations showcased the effectiveness of the greedy algorithm and my proposed enhancement on social networks varying from highly random to more organised."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "heading": {
+            "text": "Glenthorne High School"
+        },
+        "subheading": {
+            "text": "September 2018 - July 2020"
+        },
+        "molecules": [
+            {
+                "heading": {
+                    "text": "A-levels"
+                },
+                "context": "Studying A-levels at Glenthorne High School.",
+                "atoms": [
+                    {
+                        "heading": {},
+                        "context": "",
+                        "paragraphs": [
+                            {
+                                "context": "Subjects studied.",
+                                "content": [
+                                    {
+                                        "text": "Mathematics A*"
+                                    },
+                                    {
+                                        "text": "\n"
+                                    },
+                                    {
+                                        "text": "Further Mathematics A*"
+                                    },
+                                    {
+                                        "text": "\n"
+                                    },
+                                    {
+                                        "text": "Computer Science A"
+                                    },
+                                    {
+                                        "text": "\n"
+                                    },
+                                    {
+                                        "text": "Physics A"
+                                    }
+                                ]
+                            },
+                            {
+                                "context": "Tutoring and achievements.",
+                                "content": [
+                                    {
+                                        "text": "Volunteered to tutor Year 12 A-level Mathematics students at Glenthorne High School during my final year."
+                                    },
+                                    {
+                                        "text": " I also received annual awards in Further Mathematics and Computer Science."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
