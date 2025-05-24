@@ -23,7 +23,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handlers.HomeHandler)
-	mux.HandleFunc("GET /content", handlers.ContentHandler)
+	mux.HandleFunc("GET /api/v1/content", handlers.ContentHandler)
 
 	// Apply middleware
 	handler := middleware.ApplyMiddlewares(mux)
