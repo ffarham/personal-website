@@ -27,7 +27,7 @@ function HomePage() {
     const [isLoading, setIsLoading] = useState(true);
     const [contents, setContents] = useState({} as Contents);
     const [activeTab, setActiveTab] = useState('home');
-    const [searchToggle, setSearchToggle] = useState(true);
+    const [searchToggle, setSearchToggle] = useState(false);
 
     useEffect(() => {
         getContent()
