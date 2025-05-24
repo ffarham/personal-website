@@ -1,9 +1,4 @@
-export type OrganisationConfig = {
+export type CompoundConfig = {
     name: string
     bgColour: string
-};
-
-export type ProjectsConfig = {
-    title: string,
-    bgColour: string,
 };

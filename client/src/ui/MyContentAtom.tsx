@@ -1,7 +1,6 @@
 import React, { useState, Dispatch, SetStateAction, useEffect } from "react";
 import { ContentAtom } from "../types/content";
 import MyParagraph from "./MyParagraph";
-import { areEmbeddingsSimilar } from "../services/EmbeddingService";
 
 interface MyContentAtomProps {
     index: number;
@@ -14,7 +13,7 @@ function MyContentAtom( props: MyContentAtomProps) {
     const { index, atom, searchEmb, setHiddenAtomsArr } = props;
 
     let initialHiddenParagraphsArr: boolean[] = []
-    for (let i = 0; i < atom?.paragraphs.length; i++) {
+    for (let i = 0; i < atom.paragraphs.length; i++) {
         initialHiddenParagraphsArr.push(false);
     }
 
@@ -33,8 +32,8 @@ function MyContentAtom( props: MyContentAtomProps) {
 
     return (
         <div hidden={isAtomHidden} className="flex flex-col gap-y-1">
-            <p className="text-xs md:text-sm font-semibold">{ atom?.heading }</p>
-            {atom?.paragraphs?.map((paragraph, index) => <MyParagraph key={index} {...{index, paragraph, searchEmb, setHiddenParagraphsArr}} />)}
+            <p className="text-xs md:text-sm font-semibold">{ atom.heading.text }</p>
+            {atom.paragraphs.map((paragraph, index) => <MyParagraph key={index} {...{index, paragraph, searchEmb, setHiddenParagraphsArr}} />)}
         </div>
     );
 };

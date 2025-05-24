@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getTextEmbedding } from "../services/EmbeddingService";
+// import { getTextEmbedding } from "../services/EmbeddingService";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHourglass3, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
@@ -12,21 +12,21 @@ function SearchComponent({ onEmbUpdate }) {
     const [searchable, setSearchable] = useState(true);
     const [displayError, setDisplayError] = useState(false);
 
-    const handleSubmit = async () => {
-        if (!searchable) return;
+    // const handleSubmit = async () => {
+    //     if (!searchable) return;
 
-        setSearchable(false);
-        try {
-            const embPromise = await getTextEmbedding(searchContent);
-            onEmbUpdate(embPromise);
-        } catch {
-            setDisplayError(true);
-        }
-        setTimeout(() => {
-            setSearchable(true);
-        }, 2000);
+    //     setSearchable(false);
+    //     try {
+    //         const embPromise = await getTextEmbedding(searchContent);
+    //         onEmbUpdate(embPromise);
+    //     } catch {
+    //         setDisplayError(true);
+    //     }
+    //     setTimeout(() => {
+    //         setSearchable(true);
+    //     }, 2000);
 
-    };
+    // };
 
     const handleContentChange = (e) => {
         setSearchContent(e.target.value);

@@ -30,14 +30,16 @@ function MyContentMolecule( props: MyContentMoleculeProps ) {
         });
     }, [hiddenAtomsArr]);
 
+    console.log("Molecule hidden state:", molecule);
+
     return (
         <div hidden={isMoleculeHidden} className="flex flex-col gap-y-2">
-            <div hidden={!(molecule?.heading || molecule?.subheading)} className="flex flex-col gap-y-1">
-                <span hidden={!molecule?.heading} className="block text-xs md:text-sm font-semibold">{ molecule.heading }</span>
-                <p hidden={!molecule?.subheading} className="text-xs md:text-sm mb-2">{ molecule?.subheading }</p>
+            <div hidden={!(molecule.heading.text || molecule.subheading.text)} className="flex flex-col gap-y-1">
+                <span hidden={!molecule.heading.text} className="block text-xs md:text-sm font-semibold">{ molecule.heading.text }</span>
+                <p hidden={!molecule.subheading.text} className="text-xs md:text-sm mb-2">{ molecule.subheading.text }</p>
             </div>
             <div className="flex flex-col gap-y-4">
-                {molecule?.atoms.map((atom, index) => <MyContentAtom key={index} {...{index, atom, searchEmb, setHiddenAtomsArr}}/>)}
+                {molecule.atoms.map((atom, index) => <MyContentAtom key={index} {...{index, atom, searchEmb, setHiddenAtomsArr}}/>)}
             </div>
         </div>
     );

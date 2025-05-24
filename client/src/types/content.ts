@@ -1,30 +1,27 @@
-export type HyperLink = {
+export type Text = {
     text: string
     link: string
 };
 
 export type Paragraph = {
-    context: String
-    content: (string | HyperLink)[] 
-    embedding: number[]
+    content: Text[] 
 }
 
 export type ContentAtom = {
-    heading: string
-    context: string
+    heading: Text
     paragraphs: Paragraph[]
 };
 
 export type ContentMolecule = {
-    heading: string
-    subheading: string
-    context: string
+    heading: Text
+    subheading: Text
     atoms: ContentAtom[]
 };
 
 export type ContentCompound = {
-    bgColour: string
-    heading: string
-    subheading: string | HyperLink
+    heading: Text
+    subheading: Text
     molecules: ContentMolecule[]
 };
+
+

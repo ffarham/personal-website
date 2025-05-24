@@ -1,7 +1,11 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import SearchComponent from "./SearchComponent";
 
 
-function ProfileComponent({ onEmbUpdate }) {
+function ProfileComponent({ isLoading, onEmbUpdate }) {
+    const isSearchUnderMaintainance = true;
+
     return (
     <>
         <div className="flex flex-col items-center gap-y-4">
@@ -36,9 +40,26 @@ function ProfileComponent({ onEmbUpdate }) {
                     </a>
                 </div>
             </div>
-            <div className="w-full max-w-96">
-                <SearchComponent onEmbUpdate={onEmbUpdate} />
-            </div>
+            {
+                !isLoading 
+                && <>
+                    {
+                        !isSearchUnderMaintainance
+                        ? <div className="w-full max-w-96">
+                            <SearchComponent onEmbUpdate={onEmbUpdate} />
+                        </div>
+                        : <div className="flex flex-col items-center w-full max-w-96">
+                            <div className="w-full max-w-96 pointer-events-none opacity-50">
+                                <SearchComponent onEmbUpdate={onEmbUpdate} />
+                            </div>
+                            <div className="flex flex-row gap-x-2 items-center w-full text-yellow-600">
+                                <FontAwesomeIcon icon={faTriangleExclamation} />
+                                <p className="text-xs md:text-sm !text-yellow-600">Search is being upgraded!</p>
+                            </div>
+                        </div>
+                    }
+                </>
+            }
         </div>
     </> 
     );

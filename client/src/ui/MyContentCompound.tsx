@@ -1,17 +1,17 @@
 import React, {useState, useEffect} from "react";
 import { ContentCompound } from "../types/content";
 import MyContentMolecule from "./MyContentMolecule";
+import { getOrganisationConfig } from "../config/compoundConfigs";
 
 interface MyContentCompoundProps {
     index: number; 
     maxCompounds: number;
-    stubTimeline: boolean;
     compound: ContentCompound;
     searchEmb: number[]
 }
 
 function MyContentCompound(props: MyContentCompoundProps) {
-    const {index, maxCompounds, stubTimeline, compound, searchEmb} = props;
+    const {index, maxCompounds, compound, searchEmb} = props;
 
     let initialHiddenMoleculesArr: boolean[] = []
     for (let i = 0; i < compound.molecules.length; i++) {
@@ -26,14 +26,14 @@ function MyContentCompound(props: MyContentCompoundProps) {
     }, [hiddenMoleculesArr]);
 
     const extraListItemCss = index === (maxCompounds-1) ? "" : "mb-8";
-    const stubbedTimeline = (index === 0) && stubTimeline
+    const stubbedTimeline = (index === maxCompounds-1)
         ? <div className="absolute w-3 h-1 bg-gray-500 rounded-full -start-1.5 border border-stone-50"/>
         : <></> 
 
     let subheadingHTML;
-    if (typeof compound?.subheading === 'string') {
+    if (!compound.subheading.link) {
         subheadingHTML = <time className="text-xs md:text-sm font-normal leading-none text-gray-500">
-            {compound?.subheading}
+            {compound?.subheading?.text}
         </time>;
     } else {
         subheadingHTML = <a
@@ -47,15 +47,15 @@ function MyContentCompound(props: MyContentCompoundProps) {
 
     return (
         <li hidden={isCompoundHidden} className={"ms-4 " + extraListItemCss}>
-            {stubbedTimeline}
+            <div className={`absolute w-3 h-3 ${getOrganisationConfig(compound.heading.text).bgColour} rounded-full -start-1.5 border border-stone-50`}/>
             <div className="flex flex-col gap-y-4">
-                {compound?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...{index, molecule, searchEmb, setHiddenMoleculesArr}}/>)}
                 <div className="flex flex-col">
-                    <span className="block text-sm md:text-base font-semibold">{ compound?.heading }</span>    
+                    <span className="block text-sm md:text-base font-semibold">{ compound?.heading.text }</span>    
                     {subheadingHTML}
                 </div>
+                {compound?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...{index, molecule, searchEmb, setHiddenMoleculesArr}}/>)}
             </div>
-            <div className={`absolute w-3 h-3 ${compound?.bgColour} rounded-full -start-1.5 border border-stone-50`}/>
+            {stubbedTimeline}
         </li>
     );
 }
