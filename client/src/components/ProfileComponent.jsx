@@ -3,7 +3,7 @@ import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import SearchComponent from "./SearchComponent";
 
 
-function ProfileComponent({ isLoading, onEmbUpdate }) {
+function ProfileComponent({ isLoading }) {
     const isSearchUnderMaintainance = true;
 
     return (
@@ -46,11 +46,11 @@ function ProfileComponent({ isLoading, onEmbUpdate }) {
                     {
                         !isSearchUnderMaintainance
                         ? <div className="w-full max-w-96">
-                            <SearchComponent onEmbUpdate={onEmbUpdate} />
+                            <SearchComponent />
                         </div>
                         : <div className="flex flex-col items-center w-full max-w-96">
                             <div className="w-full max-w-96 pointer-events-none opacity-50">
-                                <SearchComponent onEmbUpdate={onEmbUpdate} />
+                                <SearchComponent />
                             </div>
                             <div className="flex flex-row gap-x-2 items-center w-full text-yellow-600">
                                 <FontAwesomeIcon icon={faTriangleExclamation} />

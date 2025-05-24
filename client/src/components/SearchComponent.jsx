@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHourglass3, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
-function SearchComponent({ onEmbUpdate }) {
+function SearchComponent() {
     
     const maxSearchLength = 100;
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
@@ -36,13 +36,12 @@ function SearchComponent({ onEmbUpdate }) {
     const handleOnKeyDown = (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            handleSubmit();
+            // handleSubmit();
         }
     };
 
     const onClearClick = () => {
         setSearchContent("");
-        onEmbUpdate([]);
         setDisplayError(false);
     }
 

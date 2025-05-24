@@ -39,7 +39,7 @@ function HomePage() {
     <>
         <div className="grid grid-cols-12">
             <div className="col-start-1 col-end-13 md:col-end-5 lg:col-end-4 flex flex-col gap-y-4">
-                <ProfileComponent onEmbUpdate={setSearchEmb} {...{isLoading}}/>
+                <ProfileComponent {...{isLoading}}/>
             </div>
             <div className="col-start-1 md:col-start-6 lg:col-start-5 col-end-13 mt-8 md:mt-0 flex flex-col gap-y-8 md:gap-y-12">
                 {
@@ -73,9 +73,9 @@ function HomePage() {
                             </span>
                         </div>
 
-                        { activeTab === HOME_TAB && <ExperienceComponent content={contents.experience} {...{searchEmb}} /> }
-                        { activeTab === PROJECTS_TAB && <ProjectComponent content={contents.project} searchEmb={searchEmb} /> }
-                        { activeTab === EDUCATION_TAB && <EducationComponent content={contents.education} searchEmb={searchEmb} /> }
+                        { activeTab === HOME_TAB && <ExperienceComponent content={contents.experience} /> }
+                        { activeTab === PROJECTS_TAB && <ProjectComponent content={contents.project} /> }
+                        { activeTab === EDUCATION_TAB && <EducationComponent content={contents.education} /> }
                     </>
                 }
             </div>

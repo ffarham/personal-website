@@ -1,7 +1,7 @@
 
 import MyContentCompound from "../ui/MyContentCompound";
 
-function ExperienceComponent({ content, searchEmb }) {
+function ExperienceComponent({ content }) {
 
     if (!content) {
         console.log("content is undefined or null", content);
@@ -15,7 +15,7 @@ function ExperienceComponent({ content, searchEmb }) {
     return (
         <ol className="relative border-s border-gray-500">  
             {content.map((compound, index) => {
-                return <MyContentCompound key={index} {...{index, maxCompounds, compound, searchEmb}} />
+                return <MyContentCompound key={index} {...{index, maxCompounds, compound}} />
             })}                
         </ol>
     );
