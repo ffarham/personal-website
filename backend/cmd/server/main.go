@@ -40,7 +40,7 @@ func main() {
 		log.Printf("Starting server on %s...\n", addr)
 		err := server.ListenAndServe()
 		if err != nil && err != http.ErrServerClosed {
-			log.Fatalf("Error starting server: %v\n", err)
+			log.Panicf("Error starting server: %v\n", err)
 		}
 	}()
 
@@ -55,7 +55,7 @@ func main() {
 	defer cancel() // releases resources held by the context
 
 	if err := server.Shutdown(ctx); err != nil {
-		log.Fatalf("Server forced to shutdown: %v\n", err)
+		log.Panicf("Server forced to shutdown: %v\n", err)
 	} else {
 		log.Println("Server gracefully stopped")
 	}

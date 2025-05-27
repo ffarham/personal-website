@@ -21,7 +21,7 @@ type AppConfig struct {
 func LoadAppConfig() *AppConfig {
 	port, err := strconv.Atoi(getEnv("PORT", DEFAULT_PORT))
 	if err != nil {
-		log.Fatalf("Invalid PORT value: %v", err)
+		log.Panicf("Invalid PORT value: %v", err)
 	}
 
 	return &AppConfig{
@@ -38,7 +38,7 @@ func getEnv(key, defaultValue string) string {
 	}
 
 	if defaultValue == "" {
-		log.Fatalf("Environment variable %s is not set and no default value is provided", key)
+		log.Panicf("Environment variable %s is not set and no default value is provided", key)
 	}
 	return defaultValue
 }

@@ -142,13 +142,13 @@ func (cg EducationContentGetter) GetContent() Content {
 func getContent(filename string) Content {
 	bytes, err := os.ReadFile(RESOURCE_DIR + filename)
 	if err != nil {
-		log.Fatalf("error reading %s: %v", filename, err)
+		log.Panicf("error reading %s: %v", filename, err)
 	}
 
 	var content Content
 	err = json.Unmarshal(bytes, &content)
 	if err != nil {
-		log.Fatalf("error unmarshalling the contents of %s: %v", filename, err)
+		log.Panicf("error unmarshalling the contents of %s: %v", filename, err)
 	}
 
 	log.Printf("successfully parsed %s", filename)
