@@ -28,10 +28,39 @@ type Atom struct {
 	Paragraphs []Paragraph `json:"paragraphs"`
 }
 
+// ParseToDocument converts an Atom into a slice of Atoms, each containing a single paragraph
+// from the original Atom.
+func (a *Atom) ParseToDocument() []*Atom {
+	var atoms []*Atom
+	for _, paragraph := range a.Paragraphs {
+		atoms = append(atoms, &Atom{
+			Heading:    a.Heading,
+			Paragraphs: []Paragraph{paragraph},
+		})
+	}
+	return atoms
+}
+
 type Molecule struct {
 	Heading    Text   `json:"heading"`
 	Subheading Text   `json:"subheading"`
 	Atoms      []Atom `json:"atoms"`
+}
+
+// ParseToDocument converts a Molecule into a slice of Molecules, each containing a single atom
+// from the original Molecule.
+func (m *Molecule) ParseToDocument() []*Molecule {
+	var molecules []*Molecule
+	for _, atom := range m.Atoms {
+		for _, parsedAtom := range atom.ParseToDocument() {
+			molecules = append(molecules, &Molecule{
+				Heading:    m.Heading,
+				Subheading: m.Subheading,
+				Atoms:      []Atom{*parsedAtom},
+			})
+		}
+	}
+	return molecules
 }
 
 type Compound struct {
@@ -40,23 +69,72 @@ type Compound struct {
 	Molecules  []Molecule `json:"molecules"`
 }
 
+// ParseToDocument converts a Compound into a slice of Compounds, each containing a single molecule
+// from the original Compound.
+func (c *Compound) ParseToDocument() []*Compound {
+	var documents []*Compound
+	for _, molecule := range c.Molecules {
+		for _, parsedMolecule := range molecule.ParseToDocument() {
+			documents = append(documents, &Compound{
+				Heading:    c.Heading,
+				Subheading: c.Subheading,
+				Molecules:  []Molecule{*parsedMolecule},
+			})
+		}
+	}
+	return documents
+}
+
 type Content []Compound
 
-// GetExperienceContent reads the experience content file and returns its content
-// as a Content struct.
-func GetExperienceContent() Content {
+// ParseToDocument converts the Content into a slice of Documents, each containing a single
+// Compound from the original Content. It starts assigning unique IDs to each document based on
+// the provided startId.
+func (c *Content) ParseToDocument(startDocId uint8) []*Document {
+	currDocId := startDocId
+	var documents []*Document
+	for _, compound := range *c {
+		for _, parsedCompound := range compound.ParseToDocument() {
+			documents = append(documents, &Document{
+				ID:       currDocId,
+				Compound: parsedCompound,
+			})
+			currDocId++
+		}
+	}
+	return documents
+}
+
+type ContentGetter interface {
+	GetContent() Content
+}
+
+func GetAllContentGetters() []ContentGetter {
+	return []ContentGetter{
+		ExperienceContentGetter{},
+		ProjectContentGetter{},
+		EducationContentGetter{},
+	}
+}
+
+// ExperienceContent is responsible for the experience content file.
+type ExperienceContentGetter struct{}
+
+func (cg ExperienceContentGetter) GetContent() Content {
 	return getContent(EXPERIENCE_FILE_NAME)
 }
 
-// GetProjectContent reads the project content file and returns its content
-// as a Content struct.
-func GetProjectContent() Content {
+// ProjectContent is responsible for the project content file.
+type ProjectContentGetter struct{}
+
+func (cg ProjectContentGetter) GetContent() Content {
 	return getContent(PROJECT_FILE_NAME)
 }
 
-// GetEducationContent reads the education content file and returns its content
-// as a Content struct.
-func GetEducationContent() Content {
+// GetEducationContent is responsible for the education content file.
+type EducationContentGetter struct{}
+
+func (cg EducationContentGetter) GetContent() Content {
 	return getContent(EDUCATION_FILE_NAME)
 }
 

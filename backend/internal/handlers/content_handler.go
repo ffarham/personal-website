@@ -9,9 +9,9 @@ import (
 )
 
 var (
-	experienceContent = models.GetExperienceContent()
-	projectContent    = models.GetProjectContent()
-	educationContent  = models.GetEducationContent()
+	experienceContent = models.ExperienceContentGetter{}.GetContent()
+	projectContent    = models.ProjectContentGetter{}.GetContent()
+	educationContent  = models.EducationContentGetter{}.GetContent()
 )
 
 func ContentHandler(w http.ResponseWriter, r *http.Request) {
