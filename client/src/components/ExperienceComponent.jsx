@@ -10,8 +10,6 @@ function ExperienceComponent({ content }) {
     
     const maxCompounds = content?.length;
 
-    console.log("ExperienceComponent content", content);
-
     return (
         <ol className="relative border-s border-gray-500">  
             {content.map((compound, index) => {
