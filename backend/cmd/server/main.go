@@ -10,16 +10,14 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ffarham/personal-website/internal/config"
 	"github.com/ffarham/personal-website/internal/handlers"
 	"github.com/ffarham/personal-website/internal/middleware"
 )
 
-const (
-	PORT     = 8103
-	HOSTNAME = "0.0.0.0"
-)
-
 func main() {
+
+	appConfig := config.LoadAppConfig()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handlers.HomeHandler)
@@ -29,7 +27,7 @@ func main() {
 	handler := middleware.ApplyMiddlewares(mux)
 
 	// Server
-	addr := fmt.Sprintf("%s:%d", HOSTNAME, PORT)
+	addr := fmt.Sprintf("%s:%d", appConfig.Hostname, appConfig.Port)
 	server := &http.Server{
 		Addr:         addr,
 		Handler:      handler,
