@@ -25,7 +25,11 @@ type Paragraph struct {
 
 // GetTextRepresentation returns the text representation of the Paragraph.
 func (p *Paragraph) GetTextRepresentation() string {
-	text := p.Context + "\n"
+	var text string
+
+	if p.Context != "" {
+		text += p.Context + "\n"
+	}
 	for _, content := range p.Content {
 		text += content.Text
 	}
@@ -45,8 +49,11 @@ func (a *Atom) GetTextRepresentation() string {
 		text += a.Heading.Text + "\n"
 	}
 
-	for _, paragraph := range a.Paragraphs {
-		text += paragraph.GetTextRepresentation() + "\n"
+	for index, paragraph := range a.Paragraphs {
+		text += paragraph.GetTextRepresentation()
+		if index != len(a.Paragraphs)-1 {
+			text += "\n"
+		}
 	}
 	return text
 }
@@ -81,8 +88,11 @@ func (m *Molecule) GetTextRepresentation() string {
 		text += m.Subheading.Text + "\n"
 	}
 
-	for _, atom := range m.Atoms {
-		text += atom.GetTextRepresentation() + "\n"
+	for index, atom := range m.Atoms {
+		text += atom.GetTextRepresentation()
+		if index != len(m.Atoms)-1 {
+			text += "\n"
+		}
 	}
 	return text
 }
@@ -119,8 +129,11 @@ func (c *Compound) GetTextRepresentation() string {
 		text += c.Subheading.Text + "\n"
 	}
 
-	for _, molecule := range c.Molecules {
-		text += molecule.GetTextRepresentation() + "\n"
+	for index, molecule := range c.Molecules {
+		text += molecule.GetTextRepresentation()
+		if index != len(c.Molecules)-1 {
+			text += "\n"
+		}
 	}
 	return text
 }
