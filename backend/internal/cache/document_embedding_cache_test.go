@@ -1,9 +1,12 @@
 package cache
 
 import (
+	"net/http/httptest"
 	"testing"
 
+	"github.com/ffarham/personal-website/internal/clients"
 	"github.com/ffarham/personal-website/internal/models"
+	"github.com/ffarham/personal-website/internal/testutils"
 )
 
 func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
@@ -58,7 +61,19 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 	collection := models.Collection{}
 	collection.AddDocuments(content.ParseToDocument(0))
 
+	// setup mock server
+	originalBaseURL := clients.EmbServiceConfig.BaseURL
+	t.Cleanup(func() {
+		clients.EmbServiceConfig.BaseURL = originalBaseURL
+	})
+	server := httptest.NewServer(testutils.GetMockEmbeddingServer(t))
+	defer server.Close()
+	clients.EmbServiceConfig.BaseURL = server.URL
+
 	dec := make(DocumentEmbeddingCache)
 	dec.InitialiseCache(collection)
 
+	if len(dec) != 2 {
+		t.Errorf("Expected cache size to be 2, got %d", len(dec))
+	}
 }
