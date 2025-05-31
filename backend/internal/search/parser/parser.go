@@ -33,22 +33,21 @@ func (p *Parser) ParseDocument(document models.Document) *sModels.ParsedDocument
 		return nil
 	}
 
-	tokens := p.Tokenise(text)
-	tokens = p.RemoveStopWords(tokens)
+	terms := p.Tokenise(text)
 
 	return &sModels.ParsedDocument{
-		DocID:  document.DocID,
-		Tokens: tokens,
+		DocID: document.DocID,
+		Terms: terms,
 	}
 }
 
 // method to tokenise the given string.
-func (p *Parser) Tokenise(text string) []sModels.Token {
+func (p *Parser) Tokenise(text string) []sModels.Term {
 	if len(text) == 0 {
-		return []sModels.Token{}
+		return []sModels.Term{}
 	}
 
-	tokens := []sModels.Token{}
+	terms := []sModels.Term{}
 
 	pattern := regexp.MustCompile(`[a-zA-Z0-9]+`)
 	words := p.tokeniser.Split(text, -1)
@@ -57,20 +56,19 @@ func (p *Parser) Tokenise(text string) []sModels.Token {
 		wordArr := pattern.FindAllString(word, -1)
 		token := sModels.Token(strings.Join(wordArr, ""))
 
-		token.Normalise()
-		tokens = append(tokens, token)
+		if p.isStopWord(token) {
+			continue
+		}
+
+		term := token.Normalise()
+		terms = append(terms, term)
 	}
 
-	return tokens
+	return terms
 }
 
-// method to remove stop words from the lsit of tokens.
-func (p *Parser) RemoveStopWords(tokens []sModels.Token) []sModels.Token {
-	filteredTokens := []sModels.Token{}
-	for _, token := range tokens {
-		if !p.stopWords[token] {
-			filteredTokens = append(filteredTokens, token)
-		}
-	}
-	return filteredTokens
+// method to determine if the given token is a stop word.
+func (p *Parser) isStopWord(token sModels.Token) bool {
+	_, ok := p.stopWords[token]
+	return ok
 }

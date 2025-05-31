@@ -12,39 +12,69 @@ type PositionalIndexPosting struct {
 	Positions []Position
 }
 
-type PositionalIndex map[sModels.Token][]PositionalIndexPosting
+type PositionalIndex map[sModels.Term][]PositionalIndexPosting
 
 func NewPositionalIndex() PositionalIndex {
 	return make(PositionalIndex)
 }
 
 // method to add a parsed document to the positional index.
-func (pi *PositionalIndex) Add(parsedDoc sModels.ParsedDocument) {
-	if doesUniquePositionPropertyBreak(len(parsedDoc.Tokens)) {
+func (pi *PositionalIndex) Add(parsedDoc *sModels.ParsedDocument) {
+	log.Printf("adding doc %d to the positional index", parsedDoc.DocID)
+
+	if doesUniquePositionPropertyBreak(len(parsedDoc.Terms)) {
 		log.Panicf(
 			"unqiue position property breaks when constructing the positional index for doc %d",
 			parsedDoc.DocID,
 		)
 	}
 
-	tracker := make(map[sModels.Token][]Position)
+	tracker := make(map[sModels.Term][]Position)
 
-	for index, token := range parsedDoc.Tokens {
-		if _, ok := tracker[token]; !ok {
-			tracker[token] = make([]Position, 0)
+	for index, term := range parsedDoc.Terms {
+		if _, ok := tracker[term]; !ok {
+			tracker[term] = make([]Position, 0)
 		}
-		tracker[token] = append(tracker[token], Position(index))
+		tracker[term] = append(tracker[term], Position(index))
 	}
 
-	for token, positions := range tracker {
+	for term, positions := range tracker {
 		newPosting := PositionalIndexPosting{
 			DocID:     parsedDoc.DocID,
 			Positions: positions,
 		}
 
-		if _, ok := (*pi)[token]; !ok {
-			(*pi)[token] = make([]PositionalIndexPosting, 0)
+		if _, ok := (*pi)[term]; !ok {
+			(*pi)[term] = make([]PositionalIndexPosting, 0)
 		}
-		(*pi)[token] = append((*pi)[token], newPosting)
+		(*pi)[term] = append((*pi)[term], newPosting)
 	}
+}
+
+// method to determing the frequency of the given term in specified document.
+func (pi *PositionalIndex) GetTermFrequency(term sModels.Term, docID models.DocID) int {
+	postingsList, ok := (*pi)[term]
+	if !ok {
+		log.Printf("term %s does not exists in positional index", term)
+		return 0
+	}
+
+	for _, posting := range postingsList {
+		if posting.DocID == docID {
+			return len(posting.Positions)
+		}
+	}
+
+	log.Printf("term %s does not exists in document %d", term, docID)
+	return 0
+}
+
+// method to determine the document frequency of the given term.
+func (pi *PositionalIndex) GetDocumentFrequency(term sModels.Term) int {
+	postingsList, ok := (*pi)[term]
+	if !ok {
+		log.Printf("term %s does not exists in positional index", term)
+		return 0
+	}
+	return len(postingsList)
 }

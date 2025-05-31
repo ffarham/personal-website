@@ -35,7 +35,7 @@ func TestParseDocument(t *testing.T) {
 			},
 		},
 	}
-	doc1Tokens := []sModels.Token{
+	doc1Terms := []sModels.Term{
 		"heading1", "heading2", "heading3",
 		"this", "is", "the", "paragraph", "context",
 		"this", "is", "the", "text",
@@ -57,8 +57,8 @@ func TestParseDocument(t *testing.T) {
 			testName: "document",
 			document: doc1,
 			expected: &sModels.ParsedDocument{
-				DocID:  1,
-				Tokens: doc1Tokens,
+				DocID: 1,
+				Terms: doc1Terms,
 			},
 		},
 	}
@@ -86,12 +86,12 @@ func areProcessedDocumentsEqual(a, b sModels.ParsedDocument) bool {
 		return false
 	}
 
-	if len(a.Tokens) != len(b.Tokens) {
+	if len(a.Terms) != len(b.Terms) {
 		return false
 	}
 
-	for i := range a.Tokens {
-		if a.Tokens[i] != b.Tokens[i] {
+	for i := range a.Terms {
+		if a.Terms[i] != b.Terms[i] {
 			return false
 		}
 	}

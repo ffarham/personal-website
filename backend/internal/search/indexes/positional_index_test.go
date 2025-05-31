@@ -3,6 +3,7 @@ package indexes
 import (
 	"testing"
 
+	"github.com/ffarham/personal-website/internal/models"
 	sModels "github.com/ffarham/personal-website/internal/search/models"
 )
 
@@ -15,19 +16,19 @@ func TestPositionalIndexAdd(t *testing.T) {
 		{
 			testName: "empty parsed document",
 			parsedDocument: sModels.ParsedDocument{
-				DocID:  0,
-				Tokens: []sModels.Token{},
+				DocID: 0,
+				Terms: []sModels.Term{},
 			},
 			expectedPositionalIndex: PositionalIndex{},
 		},
 		{
-			testName: "single token",
+			testName: "single term",
 			parsedDocument: sModels.ParsedDocument{
-				DocID:  0,
-				Tokens: []sModels.Token{"test"},
+				DocID: 0,
+				Terms: []sModels.Term{"test"},
 			},
 			expectedPositionalIndex: PositionalIndex{
-				sModels.Token("test"): []PositionalIndexPosting{
+				"test": []PositionalIndexPosting{
 					{
 						DocID:     0,
 						Positions: []Position{0},
@@ -36,21 +37,21 @@ func TestPositionalIndexAdd(t *testing.T) {
 			},
 		},
 		{
-			testName: "multiple tokens",
+			testName: "multiple terms",
 			parsedDocument: sModels.ParsedDocument{
 				DocID: 0,
-				Tokens: []sModels.Token{
+				Terms: []sModels.Term{
 					"hello", "world", "hello",
 				},
 			},
 			expectedPositionalIndex: PositionalIndex{
-				sModels.Token("hello"): []PositionalIndexPosting{
+				"hello": []PositionalIndexPosting{
 					{
 						DocID:     0,
 						Positions: []Position{0, 2},
 					},
 				},
-				sModels.Token("world"): []PositionalIndexPosting{
+				"world": []PositionalIndexPosting{
 					{
 						DocID:     0,
 						Positions: []Position{1},
@@ -63,13 +64,101 @@ func TestPositionalIndexAdd(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.testName, func(t *testing.T) {
 			positionalIndex := NewPositionalIndex()
-			positionalIndex.Add(test.parsedDocument)
+			positionalIndex.Add(&test.parsedDocument)
 			if !arePositionalIndexesEqual(positionalIndex, test.expectedPositionalIndex) {
 				t.Errorf(
 					"expected positional index to be %v, got %v",
 					test.expectedPositionalIndex, positionalIndex,
 				)
 			}
+		})
+	}
+}
+
+func TestGetTermFrequency(t *testing.T) {
+
+	positionalIndex := PositionalIndex{
+		"hello": []PositionalIndexPosting{
+			{
+				0,
+				[]Position{1, 3, 5, 7},
+			},
+		},
+	}
+
+	tests := []struct {
+		testName   string
+		term       sModels.Term
+		docID      models.DocID
+		expectedTF int
+	}{
+		{
+			testName:   "term not in positional index",
+			term:       "EMPTY",
+			docID:      0,
+			expectedTF: 0,
+		},
+		{
+			testName:   "term in positional index",
+			term:       "hello",
+			docID:      0,
+			expectedTF: 4,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.testName, func(t *testing.T) {
+			actualTF := positionalIndex.GetTermFrequency(test.term, test.docID)
+			if actualTF != test.expectedTF {
+				t.Errorf("expecting tf to be %d, but got %d", test.expectedTF, actualTF)
+			}
+
+		})
+	}
+}
+
+func TestGetDocumentFrequency(t *testing.T) {
+
+	positionalIndex := PositionalIndex{
+		"hello": []PositionalIndexPosting{
+			{
+				0,
+				[]Position{0},
+			},
+			{
+				1,
+				[]Position{0},
+			},
+		},
+	}
+
+	tests := []struct {
+		testName   string
+		term       sModels.Term
+		docID      models.DocID
+		expectedTF int
+	}{
+		{
+			testName:   "term not in positional index",
+			term:       "EMPTY",
+			docID:      0,
+			expectedTF: 0,
+		},
+		{
+			testName:   "term in positional index",
+			term:       "hello",
+			docID:      0,
+			expectedTF: 2,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.testName, func(t *testing.T) {
+			actualTF := positionalIndex.GetDocumentFrequency(test.term)
+			if actualTF != test.expectedTF {
+				t.Errorf("expecting tf to be %d, but got %d", test.expectedTF, actualTF)
+			}
+
 		})
 	}
 }
