@@ -9,9 +9,9 @@ import (
 func TestInitialiseDocumentCache(t *testing.T) {
 	dc := make(DocumentCache)
 
-	documents := []*models.Document{
-		{ID: 0, Compound: &models.Compound{}},
-		{ID: 1, Compound: &models.Compound{}},
+	documents := []models.Document{
+		{ID: 0, Compound: models.Compound{}},
+		{ID: 1, Compound: models.Compound{}},
 	}
 
 	dc.InitialiseCache(documents)

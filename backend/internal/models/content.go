@@ -23,17 +23,40 @@ type Paragraph struct {
 	Content []Text `json:"content"`
 }
 
+// GetTextRepresentation returns the text representation of the Paragraph.
+func (p *Paragraph) GetTextRepresentation() string {
+	text := p.Context + "\n"
+	for _, content := range p.Content {
+		text += content.Text
+	}
+	return text
+}
+
 type Atom struct {
 	Heading    Text        `json:"heading"`
 	Paragraphs []Paragraph `json:"paragraphs"`
 }
 
+// GetTextRepresentation returns the text representation of the Atom.
+func (a *Atom) GetTextRepresentation() string {
+	text := ""
+
+	if a.Heading.Text != "" {
+		text += a.Heading.Text + "\n"
+	}
+
+	for _, paragraph := range a.Paragraphs {
+		text += paragraph.GetTextRepresentation() + "\n"
+	}
+	return text
+}
+
 // ParseToDocument converts an Atom into a slice of Atoms, each containing a single paragraph
 // from the original Atom.
-func (a *Atom) ParseToDocument() []*Atom {
-	var atoms []*Atom
+func (a *Atom) ParseToDocument() []Atom {
+	var atoms []Atom
 	for _, paragraph := range a.Paragraphs {
-		atoms = append(atoms, &Atom{
+		atoms = append(atoms, Atom{
 			Heading:    a.Heading,
 			Paragraphs: []Paragraph{paragraph},
 		})
@@ -47,16 +70,33 @@ type Molecule struct {
 	Atoms      []Atom `json:"atoms"`
 }
 
+// GetTextRepresentation returns the text representation of the Molecule.
+func (m *Molecule) GetTextRepresentation() string {
+	text := ""
+
+	if m.Heading.Text != "" {
+		text += m.Heading.Text + "\n"
+	}
+	if m.Subheading.Text != "" {
+		text += m.Subheading.Text + "\n"
+	}
+
+	for _, atom := range m.Atoms {
+		text += atom.GetTextRepresentation() + "\n"
+	}
+	return text
+}
+
 // ParseToDocument converts a Molecule into a slice of Molecules, each containing a single atom
 // from the original Molecule.
-func (m *Molecule) ParseToDocument() []*Molecule {
-	var molecules []*Molecule
+func (m *Molecule) ParseToDocument() []Molecule {
+	var molecules []Molecule
 	for _, atom := range m.Atoms {
 		for _, parsedAtom := range atom.ParseToDocument() {
-			molecules = append(molecules, &Molecule{
+			molecules = append(molecules, Molecule{
 				Heading:    m.Heading,
 				Subheading: m.Subheading,
-				Atoms:      []Atom{*parsedAtom},
+				Atoms:      []Atom{parsedAtom},
 			})
 		}
 	}
@@ -69,16 +109,32 @@ type Compound struct {
 	Molecules  []Molecule `json:"molecules"`
 }
 
+func (c *Compound) GetTextRepresentation() string {
+	text := ""
+
+	if c.Heading.Text != "" {
+		text += c.Heading.Text + "\n"
+	}
+	if c.Subheading.Text != "" {
+		text += c.Subheading.Text + "\n"
+	}
+
+	for _, molecule := range c.Molecules {
+		text += molecule.GetTextRepresentation() + "\n"
+	}
+	return text
+}
+
 // ParseToDocument converts a Compound into a slice of Compounds, each containing a single molecule
 // from the original Compound.
-func (c *Compound) ParseToDocument() []*Compound {
-	var documents []*Compound
+func (c *Compound) ParseToDocument() []Compound {
+	var documents []Compound
 	for _, molecule := range c.Molecules {
 		for _, parsedMolecule := range molecule.ParseToDocument() {
-			documents = append(documents, &Compound{
+			documents = append(documents, Compound{
 				Heading:    c.Heading,
 				Subheading: c.Subheading,
-				Molecules:  []Molecule{*parsedMolecule},
+				Molecules:  []Molecule{parsedMolecule},
 			})
 		}
 	}
@@ -87,15 +143,15 @@ func (c *Compound) ParseToDocument() []*Compound {
 
 type Content []Compound
 
-// ParseToDocument converts the Content into a slice of Documents, each containing a single
-// Compound from the original Content. It starts assigning unique IDs to each document based on
+// ParseToDocument converts the Content into a slice of Documents.
+// It starts assigning unique IDs to each document based on
 // the provided startId.
-func (c *Content) ParseToDocument(startDocId uint8) []*Document {
+func (c *Content) ParseToDocument(startDocId uint8) []Document {
 	currDocId := startDocId
-	var documents []*Document
+	var documents []Document
 	for _, compound := range *c {
 		for _, parsedCompound := range compound.ParseToDocument() {
-			documents = append(documents, &Document{
+			documents = append(documents, Document{
 				ID:       currDocId,
 				Compound: parsedCompound,
 			})

@@ -6,21 +6,19 @@ import (
 	"github.com/ffarham/personal-website/internal/models"
 )
 
-type Cache[T any] interface {
-	InitialiseCache([]T)
-}
-
+// DocumentCache maps document IDs to a pointer to the corresponding document.
 type DocumentCache map[uint8]*models.Document
 
-func (dc *DocumentCache) InitialiseCache(documents []*models.Document) {
-	if len(documents) == 0 {
+// InitialiseCache initializes the DocumentCache.
+func (dc *DocumentCache) InitialiseCache(collection models.Collection) {
+	if len(collection) == 0 {
 		return
 	}
 
-	for _, doc := range documents {
+	for _, doc := range collection {
 		if _, exists := (*dc)[doc.ID]; exists {
-			log.Panicf("Document with ID %d already exists in the cache", doc.ID)
+			log.Panicf("document with ID %d already exists in the cache", doc.ID)
 		}
-		(*dc)[doc.ID] = doc
+		(*dc)[doc.ID] = &doc
 	}
 }

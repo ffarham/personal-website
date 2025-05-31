@@ -10,13 +10,17 @@ import (
 // atoms are of length 1.
 type Document struct {
 	ID uint8
-	*Compound
+	Compound
 }
 
-type Collection []*Document
+func (d *Document) GetTextRepresentation() string {
+	return d.Compound.GetTextRepresentation()
+}
+
+type Collection []Document
 
 // AddDocuments adds a slice of Documents to the Collection.
-func (c *Collection) AddDocuments(documents []*Document) {
+func (c *Collection) AddDocuments(documents []Document) {
 	if len(documents) == 0 {
 		return
 	}

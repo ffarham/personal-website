@@ -12,13 +12,11 @@
                     "text": "Graduate Software Engineer"
                 },
                 "subheading": {},
-                "context": "Graduate software engineer at Vanguard Asset Management.",
                 "atoms": [
                     {
                         "heading": {
                             "text": "Rotation 2"
                         },
-                        "context": "Second rotation in the grad scheme.",
                         "paragraphs": [
                             {
                                 "context": "Collaborative web development.",
@@ -72,10 +70,9 @@
                         "heading": {
                             "text": "Rotation 1"
                         },
-                        "context": "First rotation in the grad scheme.",
                         "paragraphs": [
                             {
-                                "context": "Project.",
+                                "context": "Proof of concept (PoC)",
                                 "content": [
                                     {
                                         "text": "Developed a Java-based AWS ECS service to reconcile trades reported to multiple financial regulators via a third-party."
@@ -86,7 +83,7 @@
                                 ]
                             },
                             {
-                                "context": "",
+                                "context": "Typical day",
                                 "content": [
                                     {
                                         "text": "Contributed to PR reviews and several production deployments of the team's Java-based AWS ECS services to reflect changes in the business rules."
@@ -112,11 +109,9 @@
                     "text": "Graduate Teaching Assistant"
                 },
                 "subheading": {},
-                "context": "Teaching assistant at the University of Warwick.",
                 "atoms": [
                     {
                         "heading": {},
-                        "context": "",
                         "paragraphs": [
                             
                             {
@@ -149,11 +144,9 @@
                     "text": "Software Engineer Intern"
                 },
                 "subheading": {},
-                "context": "Software Engineer internship at Vanguard Asset Management.",
                 "atoms": [
                     {
                         "heading": {},
-                        "context": "",
                         "paragraphs": [
                             {
                                 "context": "Project.",

@@ -6,13 +6,13 @@ import (
 
 func TestAddDocuments(t *testing.T) {
 	collection := Collection{
-		&Document{ID: 1, Compound: &Compound{Heading: Text{"Document 1", ""}}},
+		Document{ID: 1, Compound: Compound{Heading: Text{"Document 1", ""}}},
 	}
 
-	doc1 := &Document{ID: 2, Compound: &Compound{Heading: Text{"Document 2", ""}}}
-	doc2 := &Document{ID: 3, Compound: &Compound{Heading: Text{"Document 3", ""}}}
+	doc1 := Document{ID: 2, Compound: Compound{Heading: Text{"Document 2", ""}}}
+	doc2 := Document{ID: 3, Compound: Compound{Heading: Text{"Document 3", ""}}}
 
-	collection.AddDocuments([]*Document{doc1, doc2})
+	collection.AddDocuments([]Document{doc1, doc2})
 
 	if len(collection) != 3 {
 		t.Errorf("Expected collection length to be 2, got %d", len(collection))
@@ -65,18 +65,9 @@ func TestInitialiseCollection(t *testing.T) {
 	}
 
 	for index, doc := range collection {
-		if doc == nil {
-			t.Errorf("expected document at index %d to not be nil", index)
-			break
-		}
 
 		if int(doc.ID) != index {
 			t.Error("expected document ID to match index, got", doc.ID, "at index", index)
-			break
-		}
-
-		if doc.Compound == nil {
-			t.Errorf("expected compound in the document at index %d to not be nil", index)
 			break
 		}
 
