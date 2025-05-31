@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/ffarham/personal-website/internal/config"
-	"github.com/ffarham/personal-website/internal/handlers"
 	"github.com/ffarham/personal-website/internal/middleware"
+	"github.com/ffarham/personal-website/internal/routes"
 )
 
 func main() {
@@ -20,8 +20,7 @@ func main() {
 	appConfig := config.LoadAppConfig()
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /{$}", handlers.HomeHandler)
-	mux.HandleFunc("GET /api/v1/content", handlers.ContentHandler)
+	routes.SetRoutes(mux)
 
 	// Apply middleware
 	handler := middleware.ApplyMiddlewares(mux)
