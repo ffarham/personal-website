@@ -19,7 +19,7 @@ func TestParseDocument(t *testing.T) {
 		},
 	}
 	doc1 := models.Document{
-		ID: 1,
+		DocID: 1,
 		Compound: models.Compound{
 			Heading: models.Text{Text: "Heading1", Link: ""},
 			Molecules: []models.Molecule{
@@ -35,7 +35,7 @@ func TestParseDocument(t *testing.T) {
 			},
 		},
 	}
-	doc1Tokens := []string{
+	doc1Tokens := []sModels.Token{
 		"heading1", "heading2", "heading3",
 		"this", "is", "the", "paragraph", "context",
 		"this", "is", "the", "text",
@@ -57,7 +57,7 @@ func TestParseDocument(t *testing.T) {
 			testName: "document",
 			document: doc1,
 			expected: &sModels.ParsedDocument{
-				ID:     1,
+				DocID:  1,
 				Tokens: doc1Tokens,
 			},
 		},
@@ -68,7 +68,7 @@ func TestParseDocument(t *testing.T) {
 			actual := parser.ParseDocument(tt.document)
 			if tt.expected == nil {
 				if actual != nil {
-					t.Errorf("expected nil when parsing document %v", tt.document.ID)
+					t.Errorf("expected nil when parsing document %v", tt.document.DocID)
 					return
 				}
 			} else {
@@ -82,7 +82,7 @@ func TestParseDocument(t *testing.T) {
 }
 
 func areProcessedDocumentsEqual(a, b sModels.ParsedDocument) bool {
-	if a.ID != b.ID {
+	if a.DocID != b.DocID {
 		return false
 	}
 

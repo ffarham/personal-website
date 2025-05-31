@@ -159,13 +159,13 @@ type Content []Compound
 // ParseToDocument converts the Content into a slice of Documents.
 // It starts assigning unique IDs to each document based on
 // the provided startId.
-func (c *Content) ParseToDocument(startDocId uint8) []Document {
+func (c *Content) ParseToDocument(startDocId DocID) []Document {
 	currDocId := startDocId
 	var documents []Document
 	for _, compound := range *c {
 		for _, parsedCompound := range compound.ParseToDocument() {
 			documents = append(documents, Document{
-				ID:       currDocId,
+				DocID:    currDocId,
 				Compound: parsedCompound,
 			})
 			currDocId++

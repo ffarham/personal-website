@@ -5,11 +5,13 @@ import (
 	"math"
 )
 
+type DocID uint8
+
 // Document represents a document that can be searched by the search engine.
 // The compound of the document only contains a sinple paragraph, thus molecules and
 // atoms are of length 1.
 type Document struct {
-	ID uint8
+	DocID
 	Compound
 }
 
@@ -29,7 +31,7 @@ func (c *Collection) AddDocuments(documents []Document) {
 
 // GetCollection creates a collection from all content files.
 func InitialiseCollection(contentGetters []ContentGetter) Collection {
-	uniqueDocId := uint8(0)
+	uniqueDocId := DocID(0)
 	collection := Collection{}
 
 	for _, contentGetter := range contentGetters {
@@ -45,14 +47,14 @@ func InitialiseCollection(contentGetters []ContentGetter) Collection {
 		}
 
 		collection.AddDocuments(documents)
-		uniqueDocId += uint8(len(documents))
+		uniqueDocId += DocID(len(documents))
 	}
 	return collection
 }
 
 // doesUniqueDocIdPropertyBreak checks if the unique document ID property is broken
 // by adding a n new documents to the collection.
-func doesUniqueDocIdPropertyBreak(uniqueId uint8, n int) bool {
+func doesUniqueDocIdPropertyBreak(uniqueId DocID, n int) bool {
 	maxDocId := int(math.MaxUint8)
 	return int(uniqueId)+n > int(maxDocId)
 }

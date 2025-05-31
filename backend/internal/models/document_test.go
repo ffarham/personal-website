@@ -6,11 +6,11 @@ import (
 
 func TestAddDocuments(t *testing.T) {
 	collection := Collection{
-		Document{ID: 1, Compound: Compound{Heading: Text{"Document 1", ""}}},
+		Document{DocID: 1, Compound: Compound{Heading: Text{"Document 1", ""}}},
 	}
 
-	doc1 := Document{ID: 2, Compound: Compound{Heading: Text{"Document 2", ""}}}
-	doc2 := Document{ID: 3, Compound: Compound{Heading: Text{"Document 3", ""}}}
+	doc1 := Document{DocID: 2, Compound: Compound{Heading: Text{"Document 2", ""}}}
+	doc2 := Document{DocID: 3, Compound: Compound{Heading: Text{"Document 3", ""}}}
 
 	collection.AddDocuments([]Document{doc1, doc2})
 
@@ -18,8 +18,8 @@ func TestAddDocuments(t *testing.T) {
 		t.Errorf("Expected collection length to be 2, got %d", len(collection))
 	}
 
-	if collection[0].ID != 1 || collection[1].ID != 2 || collection[2].ID != 3 {
-		t.Errorf("Expected IDs to be 1 and 2, got %d and %d", collection[0].ID, collection[1].ID)
+	if collection[0].DocID != 1 || collection[1].DocID != 2 || collection[2].DocID != 3 {
+		t.Errorf("Expected IDs to be 1 and 2, got %d and %d", collection[0].DocID, collection[1].DocID)
 	}
 }
 
@@ -66,8 +66,8 @@ func TestInitialiseCollection(t *testing.T) {
 
 	for index, doc := range collection {
 
-		if int(doc.ID) != index {
-			t.Error("expected document ID to match index, got", doc.ID, "at index", index)
+		if int(doc.DocID) != index {
+			t.Error("expected document ID to match index, got", doc.DocID, "at index", index)
 			break
 		}
 

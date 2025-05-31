@@ -7,7 +7,7 @@ import (
 )
 
 // DocumentCache maps document IDs to a pointer to the corresponding document.
-type DocumentCache map[uint8]*models.Document
+type DocumentCache map[models.DocID]*models.Document
 
 // InitialiseCache initializes the DocumentCache.
 func (dc *DocumentCache) InitialiseCache(collection models.Collection) {
@@ -16,9 +16,9 @@ func (dc *DocumentCache) InitialiseCache(collection models.Collection) {
 	}
 
 	for _, doc := range collection {
-		if _, exists := (*dc)[doc.ID]; exists {
-			log.Panicf("document with ID %d already exists in the cache", doc.ID)
+		if _, exists := (*dc)[doc.DocID]; exists {
+			log.Panicf("document with ID %d already exists in the cache", doc.DocID)
 		}
-		(*dc)[doc.ID] = &doc
+		(*dc)[doc.DocID] = &doc
 	}
 }
