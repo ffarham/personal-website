@@ -1,4 +1,4 @@
-package indexes
+package index
 
 import (
 	"testing"
