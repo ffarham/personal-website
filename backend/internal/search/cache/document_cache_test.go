@@ -7,7 +7,7 @@ import (
 )
 
 func TestInitialiseDocumentCache(t *testing.T) {
-	dc := make(DocumentCache)
+	dc := NewDocumentCache()
 
 	documents := []models.Document{
 		{DocID: 0, Compound: models.Compound{}},
