@@ -19,8 +19,6 @@ func NewPositionalIndex() PositionalIndex {
 }
 
 func (pi *PositionalIndex) Add(parsedDoc *sModels.ParsedDocument) {
-	log.Printf("adding doc %d to the positional index", parsedDoc.DocID)
-
 	if doesUniquePositionPropertyBreak(len(parsedDoc.Terms)) {
 		log.Panicf(
 			"unqiue position property breaks when constructing the positional index for doc %d",
@@ -47,6 +45,17 @@ func (pi *PositionalIndex) Add(parsedDoc *sModels.ParsedDocument) {
 			(*pi)[term] = make([]PositionalIndexPosting, 0)
 		}
 		(*pi)[term] = append((*pi)[term], newPosting)
+	}
+}
+
+func (pi *PositionalIndex) InitialiseIndex(parsedCollection sModels.ParsedCollection) {
+	if len(parsedCollection) == 0 {
+		log.Printf("attempted to initialise positional index with an empty parsed collection")
+		return
+	}
+
+	for _, parsedDoc := range parsedCollection {
+		pi.Add(parsedDoc)
 	}
 }
 

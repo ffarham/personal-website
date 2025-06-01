@@ -75,6 +75,74 @@ func TestPositionalIndexAdd(t *testing.T) {
 	}
 }
 
+func TestInitialiseIndex(t *testing.T) {
+	tests := []struct {
+		testName         string
+		parsedCollection sModels.ParsedCollection
+		expectedIndex    PositionalIndex
+	}{
+		{
+			testName:         "empty parsed collection",
+			parsedCollection: sModels.ParsedCollection{},
+			expectedIndex:    PositionalIndex{},
+		},
+		{
+			testName: "non empty parsed collection",
+			parsedCollection: sModels.ParsedCollection{
+				&sModels.ParsedDocument{
+					DocID: 0,
+					Terms: []sModels.Term{
+						"hello", "world",
+					},
+				},
+				&sModels.ParsedDocument{
+					DocID: 1,
+					Terms: []sModels.Term{
+						"new", "world",
+					},
+				},
+			},
+			expectedIndex: PositionalIndex{
+				"hello": []PositionalIndexPosting{
+					{
+						DocID:     0,
+						Positions: []Position{0},
+					},
+				},
+				"world": []PositionalIndexPosting{
+					{
+						DocID:     0,
+						Positions: []Position{1},
+					},
+					{
+						DocID:     1,
+						Positions: []Position{1},
+					},
+				},
+				"new": []PositionalIndexPosting{
+					{
+						DocID:     1,
+						Positions: []Position{0},
+					},
+				},
+			},
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.testName, func(t *testing.T) {
+			positionalIndex := NewPositionalIndex()
+			positionalIndex.InitialiseIndex(test.parsedCollection)
+			if !arePositionalIndexesEqual(positionalIndex, test.expectedIndex) {
+				t.Errorf(
+					"expected positional index to be %v, got %v",
+					test.expectedIndex, positionalIndex,
+				)
+			}
+		})
+	}
+}
+
 func TestGetTermFrequency(t *testing.T) {
 
 	positionalIndex := PositionalIndex{
