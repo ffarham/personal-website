@@ -8,7 +8,7 @@ import (
 	"github.com/ffarham/personal-website/internal/models"
 )
 
-func GetMockEmbeddingServer(t *testing.T) http.HandlerFunc {
+func GetMockEmbeddingServer(t *testing.T, embedding []float32) http.HandlerFunc {
 	t.Helper()
 
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -27,6 +27,6 @@ func GetMockEmbeddingServer(t *testing.T) http.HandlerFunc {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(models.EmbeddingResponse{Embedding: []float32{0.1, 0.2, 0.3}})
+		json.NewEncoder(w).Encode(models.EmbeddingResponse{embedding})
 	}
 }
