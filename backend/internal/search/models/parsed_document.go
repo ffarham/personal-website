@@ -22,3 +22,5 @@ type ParsedDocument struct {
 	models.DocID
 	Terms []Term
 }
+
+type ParsedCollection []*ParsedDocument
