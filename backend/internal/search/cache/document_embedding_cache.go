@@ -10,9 +10,13 @@ import (
 // DocumentEmbeddingCache maps document IDs to the embeddings of the corresponding document.
 type DocumentEmbeddingCache map[models.DocID][]float32
 
-// InitialiseCache initializes the DocumentEmbeddingCache.
+func NewDocumentEmbeddingCache() DocumentEmbeddingCache {
+	return make(DocumentEmbeddingCache)
+}
+
 func (dec *DocumentEmbeddingCache) InitialiseCache(collection models.Collection) {
 	if len(collection) == 0 {
+		log.Printf("attempted to initialise document embedding cache with an empty collection")
 		return
 	}
 

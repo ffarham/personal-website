@@ -70,7 +70,7 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 	defer server.Close()
 	clients.EmbServiceConfig.BaseURL = server.URL
 
-	dec := make(DocumentEmbeddingCache)
+	dec := NewDocumentEmbeddingCache()
 	dec.InitialiseCache(collection)
 
 	if len(dec) != 2 {
