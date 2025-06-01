@@ -25,6 +25,12 @@ func NewParser() *Parser {
 	}
 }
 
+// TODO: consider security aspects to a fre text query
+func (p *Parser) ParseQuery(query string) sModels.ParsedQuery {
+	terms := p.Tokenise(query)
+	return terms
+}
+
 func (p *Parser) ParseDocument(document models.Document) *sModels.ParsedDocument {
 	text := document.GetTextRepresentation()
 	if text == "" {
