@@ -7,10 +7,11 @@ import (
 
 func CosineSimilarity(a, b []float32) float32 {
 	if len(a) != len(b) {
-		log.Panicf(
+		log.Printf(
 			"embedding dimensions %d and %d do not match when trying to calculate "+
 				"cosine similarity", len(a), len(b),
 		)
+		return 0
 	}
 	var dotProduct, normA, normB float32
 
@@ -24,7 +25,8 @@ func CosineSimilarity(a, b []float32) float32 {
 	normB = float32(math.Sqrt(float64(normB)))
 
 	if normA == 0 || normB == 0 {
-		log.Panicf("norm of embedding vector %v or %v is 0", a, b)
+		log.Printf("norm of embedding vector %v or %v is 0", a, b)
+		return 0
 	}
 
 	return dotProduct / (normA * normB)
