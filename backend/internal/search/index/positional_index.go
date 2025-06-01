@@ -18,7 +18,6 @@ func NewPositionalIndex() PositionalIndex {
 	return make(PositionalIndex)
 }
 
-// method to add a parsed document to the positional index.
 func (pi *PositionalIndex) Add(parsedDoc *sModels.ParsedDocument) {
 	log.Printf("adding doc %d to the positional index", parsedDoc.DocID)
 
@@ -51,7 +50,6 @@ func (pi *PositionalIndex) Add(parsedDoc *sModels.ParsedDocument) {
 	}
 }
 
-// method to determing the frequency of the given term in specified document.
 func (pi *PositionalIndex) GetTermFrequency(term sModels.Term, docID models.DocID) int {
 	postingsList, ok := (*pi)[term]
 	if !ok {
@@ -69,7 +67,6 @@ func (pi *PositionalIndex) GetTermFrequency(term sModels.Term, docID models.DocI
 	return 0
 }
 
-// method to determine the document frequency of the given term.
 func (pi *PositionalIndex) GetDocumentFrequency(term sModels.Term) int {
 	postingsList, ok := (*pi)[term]
 	if !ok {

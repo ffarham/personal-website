@@ -25,7 +25,6 @@ func NewParser() *Parser {
 	}
 }
 
-// method to parse the models.Document.
 func (p *Parser) ParseDocument(document models.Document) *sModels.ParsedDocument {
 	text := document.GetTextRepresentation()
 	if text == "" {
@@ -41,7 +40,6 @@ func (p *Parser) ParseDocument(document models.Document) *sModels.ParsedDocument
 	}
 }
 
-// method to tokenise the given string.
 func (p *Parser) Tokenise(text string) []sModels.Term {
 	if len(text) == 0 {
 		return []sModels.Term{}
@@ -67,7 +65,6 @@ func (p *Parser) Tokenise(text string) []sModels.Term {
 	return terms
 }
 
-// method to determine if the given token is a stop word.
 func (p *Parser) isStopWord(token sModels.Token) bool {
 	_, ok := p.stopWords[token]
 	return ok
