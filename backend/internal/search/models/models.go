@@ -11,3 +11,5 @@ type Token string
 func (t *Token) Normalise() Term {
 	return Term(strings.ToLower(string(*t)))
 }
+
+type Query string

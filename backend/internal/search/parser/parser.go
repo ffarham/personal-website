@@ -26,8 +26,8 @@ func NewParser() *Parser {
 }
 
 // TODO: consider security aspects to a fre text query
-func (p *Parser) ParseQuery(query string) sModels.ParsedQuery {
-	terms := p.Tokenise(query)
+func (p *Parser) ParseQuery(query sModels.Query) sModels.ParsedQuery {
+	terms := p.Tokenise(string(query))
 	return terms
 }
 
