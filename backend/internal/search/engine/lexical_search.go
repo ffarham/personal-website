@@ -1,6 +1,8 @@
 package engine
 
 import (
+	"log"
+
 	"github.com/ffarham/personal-website/internal/models"
 	"github.com/ffarham/personal-website/internal/search/indexes"
 	sModels "github.com/ffarham/personal-website/internal/search/models"
@@ -9,12 +11,12 @@ import (
 type LexicalSearchResult map[models.DocID]map[sModels.Term][]indexes.Position
 
 type LexicalSearch struct {
-	indexes.PositionalIndex
+	positionalIndex indexes.PositionalIndex
 }
 
 func NewLexicalSearch(pi indexes.PositionalIndex) *LexicalSearch {
 	return &LexicalSearch{
-		PositionalIndex: pi,
+		positionalIndex: pi,
 	}
 }
 
@@ -22,6 +24,11 @@ func NewLexicalSearch(pi indexes.PositionalIndex) *LexicalSearch {
 // TODO: look at removing adjacent terms that are similar
 func (ls *LexicalSearch) Search(terms []sModels.Term) LexicalSearchResult {
 	if len(terms) == 0 {
+		log.Printf("attempted to perform lexical search with empty list of terms")
+		return LexicalSearchResult{}
+	}
+	if len(ls.positionalIndex) == 0 {
+		log.Printf("attempted to perform lexical search with empty positional index")
 		return LexicalSearchResult{}
 	}
 
@@ -33,7 +40,7 @@ func (ls *LexicalSearch) Search(terms []sModels.Term) LexicalSearchResult {
 		}
 		visited[term] = true
 
-		postingsList, ok := ls.PositionalIndex[term]
+		postingsList, ok := ls.positionalIndex[term]
 		if !ok {
 			continue
 		}
