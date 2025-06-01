@@ -4,7 +4,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/ffarham/personal-website/internal/client"
+	"github.com/ffarham/personal-website/internal/clients"
 	"github.com/ffarham/personal-website/internal/models"
 	"github.com/ffarham/personal-website/internal/testutils"
 )
@@ -62,13 +62,13 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 	collection.AddDocuments(content.ParseToDocument(0))
 
 	// setup mock server
-	originalBaseURL := client.EmbServiceConfig.BaseURL
+	originalBaseURL := clients.EmbServiceConfig.BaseURL
 	t.Cleanup(func() {
-		client.EmbServiceConfig.BaseURL = originalBaseURL
+		clients.EmbServiceConfig.BaseURL = originalBaseURL
 	})
-	server := httptest.NewServer(testutils.GetMockEmbeddingServer(t))
+	server := httptest.NewServer(testutils.GetMockEmbeddingServer(t, []float32{0.1, 0.2, 0.3}))
 	defer server.Close()
-	client.EmbServiceConfig.BaseURL = server.URL
+	clients.EmbServiceConfig.BaseURL = server.URL
 
 	dec := NewDocumentEmbeddingCache()
 	dec.InitialiseCache(collection)

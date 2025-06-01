@@ -178,7 +178,7 @@ func TestGetTermFrequency(t *testing.T) {
 		t.Run(test.testName, func(t *testing.T) {
 			actualTF := positionalIndex.GetTermFrequency(test.term, test.docID)
 			if actualTF != test.expectedTF {
-				t.Errorf("expecting tf to be %d, but got %d", test.expectedTF, actualTF)
+				t.Errorf("expecting tf to be %d, got %d", test.expectedTF, actualTF)
 			}
 
 		})
@@ -224,7 +224,7 @@ func TestGetDocumentFrequency(t *testing.T) {
 		t.Run(test.testName, func(t *testing.T) {
 			actualTF := positionalIndex.GetDocumentFrequency(test.term)
 			if actualTF != test.expectedTF {
-				t.Errorf("expecting tf to be %d, but got %d", test.expectedTF, actualTF)
+				t.Errorf("expecting tf to be %d, got %d", test.expectedTF, actualTF)
 			}
 
 		})

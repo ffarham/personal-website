@@ -1,4 +1,4 @@
-package client
+package clients
 
 import (
 	"bytes"
@@ -25,7 +25,7 @@ func TestGetTextEmbedding(t *testing.T) {
 	}{
 		{
 			testName:          "successful embedding retrieval",
-			handler:           testutils.GetMockEmbeddingServer(t),
+			handler:           testutils.GetMockEmbeddingServer(t, []float32{0.1, 0.2, 0.3}),
 			inputText:         "test",
 			expectedEmbedding: []float32{0.1, 0.2, 0.3},
 			expectedErr:       false,
@@ -86,7 +86,7 @@ func TestGetTextEmbedding(t *testing.T) {
 				return
 			}
 
-			if !floatSlicesEqual(actualEmbedding, tt.expectedEmbedding) {
+			if !areFloatSlicesEqual(actualEmbedding, tt.expectedEmbedding) {
 				t.Errorf(
 					"GetTextEmbedding() gotEmbedding = %v, want %v",
 					actualEmbedding, tt.expectedEmbedding,
@@ -148,8 +148,7 @@ func TestCreatePayload(t *testing.T) {
 	}
 }
 
-// floatSlicesEqual compares two float32 slices for equality.
-func floatSlicesEqual(a, b []float32) bool {
+func areFloatSlicesEqual(a, b []float32) bool {
 	if len(a) != len(b) {
 		return false
 	}

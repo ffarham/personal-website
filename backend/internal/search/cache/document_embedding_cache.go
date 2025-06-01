@@ -3,7 +3,7 @@ package cache
 import (
 	"log"
 
-	"github.com/ffarham/personal-website/internal/client"
+	"github.com/ffarham/personal-website/internal/clients"
 	"github.com/ffarham/personal-website/internal/models"
 )
 
@@ -27,7 +27,7 @@ func (dec *DocumentEmbeddingCache) InitialiseCache(collection models.Collection)
 
 		docText := doc.GetTextRepresentation()
 
-		emb, err := client.GetTextEmbedding(docText)
+		emb, err := clients.GetTextEmbedding(docText)
 		if err != nil {
 			log.Panicf("failed to get the embedding for the document with ID %d: %v", doc.DocID, err)
 		}

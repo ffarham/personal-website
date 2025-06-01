@@ -25,7 +25,7 @@ func TestNormaliseToken(t *testing.T) {
 			term := tt.token.Normalise()
 			if term != tt.expectedTerm {
 				t.Errorf(
-					"expected normalised token to be %s, but got %s",
+					"expected normalised token to be %s, got %s",
 					tt.expectedTerm, tt.token,
 				)
 			}

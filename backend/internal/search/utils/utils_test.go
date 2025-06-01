@@ -73,7 +73,7 @@ func TestCosineSimilarity(t *testing.T) {
 
 		if math.Abs(float64(similarity-test.expectedSimilarity)) > 0.0001 {
 			t.Errorf(
-				"expected consine similarity to be %f, but got %f",
+				"expected consine similarity to be %f, got %f",
 				test.expectedSimilarity, similarity,
 			)
 			return
