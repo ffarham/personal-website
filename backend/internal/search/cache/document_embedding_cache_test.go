@@ -58,7 +58,7 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 			},
 		},
 	}
-	collection := models.Collection{}
+	collection := models.NewCollection()
 	collection.AddDocuments(content.ParseToDocument(0))
 
 	// setup mock server

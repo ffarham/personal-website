@@ -69,7 +69,7 @@ func (se *SearchEngine) Search(query sModels.Query) SearchResult {
 	}
 
 	output := SearchResult{}
-	for docID := range docIDs {
+	for _, docID := range docIDs {
 		doc, ok := se.documentCache[models.DocID(docID)]
 		if !ok {
 			log.Printf("failed to get docID %d from document cache", docID)

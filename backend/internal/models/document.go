@@ -21,7 +21,10 @@ func (d *Document) GetTextRepresentation() string {
 
 type Collection []Document
 
-// AddDocuments adds a slice of Documents to the Collection.
+func NewCollection() Collection {
+	return Collection{}
+}
+
 func (c *Collection) AddDocuments(documents []Document) {
 	if len(documents) == 0 {
 		return
@@ -29,10 +32,9 @@ func (c *Collection) AddDocuments(documents []Document) {
 	*c = append(*c, documents...)
 }
 
-// GetCollection creates a collection from all content files.
 func InitialiseCollection(contentGetters []ContentGetter) Collection {
 	uniqueDocId := DocID(0)
-	collection := Collection{}
+	collection := NewCollection()
 
 	for _, contentGetter := range contentGetters {
 		content := contentGetter.GetContent()

@@ -27,6 +27,6 @@ func GetMockEmbeddingServer(t *testing.T, embedding []float32) http.HandlerFunc 
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(models.EmbeddingResponse{embedding})
+		json.NewEncoder(w).Encode(models.EmbeddingResponse{Embedding: embedding})
 	}
 }
