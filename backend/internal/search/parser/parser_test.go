@@ -13,7 +13,7 @@ func TestParseDocument(t *testing.T) {
 		Context: "This is the paragraph context",
 		Content: []models.Text{
 			{
-				Text: "This is the text",
+				Text: "Delivered Python-based AWS Lambdas.",
 				Link: "",
 			},
 		},
@@ -38,7 +38,7 @@ func TestParseDocument(t *testing.T) {
 	doc1Terms := []sModels.Term{
 		"heading1", "heading2", "heading3",
 		"this", "is", "the", "paragraph", "context",
-		"this", "is", "the", "text",
+		"delivered", "python", "based", "aws", "lambdas",
 	}
 
 	parser := NewParser()

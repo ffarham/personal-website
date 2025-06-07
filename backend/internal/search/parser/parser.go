@@ -25,7 +25,6 @@ func NewParser() *Parser {
 	}
 }
 
-// TODO: consider security aspects to a fre text query
 func (p *Parser) ParseQuery(query sModels.Query) sModels.ParsedQuery {
 	terms := p.Tokenise(string(query))
 	return terms
@@ -57,15 +56,19 @@ func (p *Parser) Tokenise(text string) []sModels.Term {
 	words := p.tokeniser.Split(text, -1)
 	for _, word := range words {
 
-		wordArr := pattern.FindAllString(word, -1)
-		token := sModels.Token(strings.Join(wordArr, ""))
+		// seperate out hyphenated words
+		word = strings.Replace(word, "-", " ", -1)
+		hyphenatedWordArr := pattern.FindAllString(word, -1)
 
-		if p.isStopWord(token) {
-			continue
+		for _, word := range hyphenatedWordArr {
+			wordArr := pattern.FindAllString(word, -1)
+			token := sModels.Token(strings.Join(wordArr, ""))
+			if p.isStopWord(token) {
+				continue
+			}
+			term := token.Normalise()
+			terms = append(terms, term)
 		}
-
-		term := token.Normalise()
-		terms = append(terms, term)
 	}
 
 	return terms
