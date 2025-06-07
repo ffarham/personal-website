@@ -43,12 +43,12 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 
 	resultsJSON, err := json.Marshal(searchResults)
 	if err != nil {
-		log.Printf("Error marshalling search results: %v", err)
-		fmt.Fprintf(w, "event: error\ndata: {\"message\": \"Error processing search results\"}\n\n")
+		log.Printf("error marshalling search results: %v", err)
+		fmt.Fprintf(w, "event: error\ndata: {\"message\": \"internal server error\"}\n\n")
 		flusher.Flush()
 		return
 	}
-	fmt.Fprintf(w, "event: searchResults\ndata: %s\n\n", string(resultsJSON))
+	fmt.Fprintf(w, "event: results\ndata: %s\n\n", string(resultsJSON))
 	flusher.Flush()
 
 }
