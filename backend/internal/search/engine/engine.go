@@ -63,7 +63,7 @@ func (se *SearchEngine) Search(query sModels.Query) SearchResult {
 
 	lsResult, ssResult := se.retrieval(query, queryEmb)
 	log.Printf(
-		"for user query %s\n%d lexical results\n%d semantic results",
+		"user query `%s` produces\n%d lexical results\n%d semantic results",
 		query, len(lsResult), len(ssResult),
 	)
 	docIDs := se.ranking(queryEmb, lsResult, ssResult)
