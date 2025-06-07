@@ -1,6 +1,6 @@
 import { ContentCompound } from "../types/content";
 
-const SEARCH_URL = "http://0.0.0.0:8103/api/v1/search";
+const SEARCH_URL = "https://api.farhamahmad.com/personal-website/api/v1/search";
 const searchDocumentsEvent = "documents"
 const searchSummaryEvent = "summary"
 
