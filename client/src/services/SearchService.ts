@@ -10,7 +10,7 @@ export const getSearchResults = async (
 ): Promise<void> => {
 
     return new Promise((resolve, reject) => {
-        const url = SEARCH_URL + "?query=" + encodeURI(query);
+        const url = SEARCH_URL + "?query=" + encodeURIComponent(query);
         const eventSource = new EventSource(url);
         
         eventSource.addEventListener(searchDocumentsEvent, (e) => {
