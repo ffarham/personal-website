@@ -75,7 +75,8 @@ function SearchComponent( props: SearchComponentProps ) {
 
     const onClearClick = () => {
         setSearchQuery("");
-        setSearchErrorMessage("")
+        setSearchedDocuments([]);
+        setSearchErrorMessage("");
         setHasSearched(false);
     }
 
@@ -98,7 +99,7 @@ function SearchComponent( props: SearchComponentProps ) {
                 />
                 <div className="flex flex-row-reverse justify-between">
                     <p className="text-xs md:text-sm">Characters remaining: {maxQueryLength - searchQuery.length}</p>
-                    <a hidden={searchQuery === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
+                    <a hidden={searchQuery === '' && searchedDocuments.length === 0} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
                 </div>
             </div>
             {
