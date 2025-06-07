@@ -31,6 +31,7 @@ function MyContentCompound(props: MyContentCompoundProps) {
             href={ compound?.subheading?.link }
             target="_blank"
             rel="noopener noreferrer"
+            className="text-xs md:text-sm font-normal leading-none"
         >
                 { compound?.subheading?.text }
         </a>;
@@ -44,7 +45,7 @@ function MyContentCompound(props: MyContentCompoundProps) {
                     <span className="block text-sm md:text-base font-semibold">{ compound?.heading.text }</span>    
                     {subheadingHTML}
                 </div>
-                {compound?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...{index, molecule}}/>)}
+                {compound?.molecules?.map((molecule, index) => <MyContentMolecule key={index} {...{molecule}}/>)}
             </div>
             {stubbedTimeline}
         </li>
