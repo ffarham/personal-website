@@ -1,22 +1,35 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { getSearchResults } from "../services/SearchService";
 import MyContentCompound from "../ui/MyContentCompound";
 import { ContentCompound } from "../types/content";
 
-function SearchComponent() {
+interface SearchComponentProps {
+    searchQuery: string;
+    setSearchQuery: (query: string) => void;
+    searchedDocuments: ContentCompound[];
+    setSearchedDocuments: (documents: ContentCompound[]) => void;
+    hasSearched: boolean;
+    setHasSearched: (hasSearched: boolean) => void;
+    errorMessage: string;
+    setErrorMessage: (errorMessage: string) => void;
+
+}
+
+function SearchComponent( props: SearchComponentProps ) {
+    const {
+        searchQuery, setSearchQuery,
+        searchedDocuments, setSearchedDocuments,
+        hasSearched, setHasSearched,
+        errorMessage, setErrorMessage,    
+    } = props;
     
     const minQueryLength = 3
     const maxQueryLength = 100;
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
     const invalidSearchQueryErrMsg = "Please enter at least three characters.";
     const failedSearchErrorMessage = "Oops! Something went wrong!";
-
-    const [searchQuery, setSearchQuery] = useState("");
-    const [hasSearched, setHasSearched] = useState(false);
-    const [documents, setDocuments] = useState([] as ContentCompound[]);
-    const [errorMessage, setErrorMessage] = useState("");
     
     const [isSearchLoading, setIsSearchLoading] = useState(false);
     const isLoading = useMemo(() => {
@@ -38,7 +51,7 @@ function SearchComponent() {
             await getSearchResults(
                 trimmedQuery,
                 (documents: ContentCompound[]) => {
-                    setDocuments(documents);
+                    setSearchedDocuments(documents);
                 }
             );
             setHasSearched(true);
@@ -105,15 +118,15 @@ function SearchComponent() {
                     </div>
                     : !hasSearched 
                         ? <></>
-                        : documents.length === 0
+                        : searchedDocuments.length === 0
                             ? <div className="text-sm md:text-base mt-8">
                                 No results found for your query.
                             </div>
                             : <div className="flex flex-col gap-y-8 mt-8">
                                 <div hidden={true}> this is the summary section</div>
                                 <ol className="relative border-s border-gray-500">
-                                    {documents.map((compound, index) => {
-                                        return <MyContentCompound key={index} {...{index, maxCompounds: documents.length, compound}} />
+                                    {searchedDocuments.map((compound, index) => {
+                                        return <MyContentCompound key={index} {...{index, maxCompounds: searchedDocuments.length, compound}} />
                                     })}
                                 </ol>
                             </div> 

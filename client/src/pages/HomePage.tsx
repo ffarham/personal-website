@@ -18,7 +18,7 @@ type Contents = {
 
 function HomePage() {
 
-    const isSearchUnderMaintainance = true;
+    const isSearchUnderMaintainance = false;
 
     const HOME_TAB = 'home';
     const PROJECTS_TAB = 'projects';
@@ -27,7 +27,13 @@ function HomePage() {
     const [isLoading, setIsLoading] = useState(true);
     const [contents, setContents] = useState({} as Contents);
     const [activeTab, setActiveTab] = useState('home');
-    const [searchToggle, setSearchToggle] = useState(false);
+    const [searchToggle, setSearchToggle] = useState(true);
+
+    // search component states
+    const [searchQuery, setSearchQuery] = useState("");
+    const [searchedDocuments, setSearchedDocuments] = useState([] as ContentCompound[]);
+    const [hasSearched, setHasSearched] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
 
     useEffect(() => {
         getContent()
@@ -72,11 +78,21 @@ function HomePage() {
                                 {
                                     !isSearchUnderMaintainance
                                     ? <div className="w-full max-w-196">
-                                        <SearchComponent />
+                                        <SearchComponent {...{
+                                            searchQuery, setSearchQuery,
+                                            searchedDocuments, setSearchedDocuments,
+                                            hasSearched, setHasSearched,
+                                            errorMessage, setErrorMessage
+                                            }} />
                                     </div>
                                     : <div className="flex flex-col items-center w-full">
                                         <div className="w-full max-w-196 pointer-events-none opacity-50">
-                                            <SearchComponent />
+                                            <SearchComponent {...{
+                                                searchQuery, setSearchQuery,
+                                                searchedDocuments, setSearchedDocuments,
+                                                hasSearched, setHasSearched,
+                                                errorMessage, setErrorMessage
+                                                }} />
                                         </div>
                                         <div className="flex flex-row gap-x-2 items-center w-full max-w-196 text-yellow-600">
                                             <FontAwesomeIcon icon={faTriangleExclamation} />
