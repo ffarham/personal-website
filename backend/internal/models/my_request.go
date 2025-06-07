@@ -15,6 +15,7 @@ type MyRequest struct {
 }
 
 // Execute executes the request using the given http client.
+// TODO: add retry mechanism
 func (v *MyRequest) Execute() (*http.Response, error) {
 	req, err := http.NewRequest(v.Method, v.Url, bytes.NewReader(v.Payload))
 	if err != nil {
