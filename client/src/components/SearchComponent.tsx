@@ -12,8 +12,8 @@ interface SearchComponentProps {
     setSearchedDocuments: (documents: ContentCompound[]) => void;
     hasSearched: boolean;
     setHasSearched: (hasSearched: boolean) => void;
-    errorMessage: string;
-    setErrorMessage: (errorMessage: string) => void;
+    searchErrorMessage: string;
+    setSearchErrorMessage: (errorMessage: string) => void;
 
 }
 
@@ -22,7 +22,7 @@ function SearchComponent( props: SearchComponentProps ) {
         searchQuery, setSearchQuery,
         searchedDocuments, setSearchedDocuments,
         hasSearched, setHasSearched,
-        errorMessage, setErrorMessage,    
+        searchErrorMessage, setSearchErrorMessage,    
     } = props;
     
     const minQueryLength = 3
@@ -42,7 +42,7 @@ function SearchComponent( props: SearchComponentProps ) {
         setSearchQuery(trimmedQuery);
 
         if (trimmedQuery.length < minQueryLength) {
-            setErrorMessage(invalidSearchQueryErrMsg);
+            setSearchErrorMessage(invalidSearchQueryErrMsg);
             return;
         }
         
@@ -56,14 +56,14 @@ function SearchComponent( props: SearchComponentProps ) {
             );
             setHasSearched(true);
         } catch (error) {
-            setErrorMessage(failedSearchErrorMessage)
+            setSearchErrorMessage(failedSearchErrorMessage)
         }
         setIsSearchLoading(false);
     };
 
     const handleQueryChange = (e) => {
         setSearchQuery(e.target.value);
-        setErrorMessage("")
+        setSearchErrorMessage("")
     };
 
     const handleOnKeyDown = (e) => {
@@ -75,7 +75,7 @@ function SearchComponent( props: SearchComponentProps ) {
 
     const onClearClick = () => {
         setSearchQuery("");
-        setErrorMessage("")
+        setSearchErrorMessage("")
         setHasSearched(false);
     }
 
@@ -109,11 +109,11 @@ function SearchComponent( props: SearchComponentProps ) {
                         <span className="text-sm md:text-base">Tokenising Farham's life...</span>
                     </div>
                 </div>
-                : errorMessage.length > 0
+                : searchErrorMessage.length > 0
                     ? <div className="flex flex-row gap-2 items-center">
                         <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
                         <span className="text-sm md:text-base !text-red-500">
-                            {errorMessage}
+                            {searchErrorMessage}
                         </span>
                     </div>
                     : !hasSearched 
