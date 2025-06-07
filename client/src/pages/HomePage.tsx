@@ -74,7 +74,7 @@ function HomePage() {
                                         searchedDocuments, setSearchedDocuments,
                                         hasSearched, setHasSearched,
                                         searchErrorMessage, setSearchErrorMessage
-                                        }} />
+                                    }} />
                                 </div>
                                 : <div className="flex flex-col items-center w-full">
                                     <div className="w-full max-w-196 pointer-events-none opacity-50">
@@ -83,7 +83,7 @@ function HomePage() {
                                             searchedDocuments, setSearchedDocuments,
                                             hasSearched, setHasSearched,
                                             searchErrorMessage, setSearchErrorMessage
-                                            }} />
+                                        }} />
                                     </div>
                                     <div className="flex flex-row gap-x-2 items-center w-full max-w-196 text-yellow-600">
                                         <FontAwesomeIcon icon={faTriangleExclamation} />
