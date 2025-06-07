@@ -28,7 +28,7 @@ function HomePage() {
     const [hasFetchContentFailed, setHasFetchContentFailed] = useState(false);
     const [contents, setContents] = useState({} as Contents);
     const [activeTab, setActiveTab] = useState('home');
-    const [searchToggle, setSearchToggle] = useState(false);
+    const [searchToggle, setSearchToggle] = useState(true);
 
     // search component states
     const [searchQuery, setSearchQuery] = useState("");
