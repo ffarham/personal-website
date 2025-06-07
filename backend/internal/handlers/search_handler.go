@@ -48,7 +48,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		flusher.Flush()
 		return
 	}
-	fmt.Fprintf(w, "event: results\ndata: %s\n\n", string(resultsJSON))
+	fmt.Fprintf(w, "event: documents\ndata: %s\n\n", string(resultsJSON))
 	flusher.Flush()
 
 }
