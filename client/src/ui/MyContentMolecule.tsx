@@ -2,18 +2,17 @@ import { ContentMolecule } from "../types/content";
 import MyContentAtom from "./MyContentAtom";
 
 interface MyContentMoleculeProps {
-    index: number,
     molecule: ContentMolecule;
 };
 
 function MyContentMolecule( props: MyContentMoleculeProps ) {
-    const {index, molecule} = props;
+    const {molecule} = props;
 
     return (
         <div className="flex flex-col gap-y-2">
             <div className="flex flex-col gap-y-1">
-                <span className="block text-xs md:text-sm font-semibold">{ molecule.heading.text }</span>
-                <p className="text-xs md:text-sm mb-2">{ molecule.subheading.text }</p>
+                <span hidden={molecule.heading.text === ""} className="block text-xs md:text-sm font-semibold">{ molecule.heading.text }</span>
+                <p hidden={molecule.subheading.text === ""} className="text-xs md:text-sm mb-2">{ molecule.subheading.text }</p>
             </div>
             <div className="flex flex-col gap-y-4">
                 {molecule.atoms.map((atom, index) => <MyContentAtom key={index} {...{index, atom}}/>)}
