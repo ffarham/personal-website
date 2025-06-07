@@ -9,7 +9,10 @@ import (
 	sUtils "github.com/ffarham/personal-website/internal/search/utils"
 )
 
-const threhsold = 0.67
+const (
+	threhsold        = 0.67
+	relaxedThreshold = 0.55
+)
 
 // map of docID and the similarity score of the query with the doc
 type SemanticSearchResult map[models.DocID]float32
@@ -47,7 +50,7 @@ func (ss *SemanticSearch) Search(queryEmb []float32) SemanticSearchResult {
 		}
 	}
 
-	if len(output) == 0 {
+	if len(output) == 0 && highestSimilarityScore >= relaxedThreshold {
 		log.Printf(
 			"not enough search results produced, adding most similar document %d "+
 				"to output with similarity score %f",
