@@ -7,50 +7,50 @@ import { ContentCompound } from "../types/content";
 
 function SearchComponent() {
     
-    const maxSearchLength = 100;
+    const minQueryLength = 3
+    const maxQueryLength = 100;
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
+    const invalidSearchQueryErrMsg = "Please enter at least three characters.";
+    const failedSearchErrorMessage = "Oops! Something went wrong!";
 
-    const [searchContent, setSearchContent] = useState("");
-
-    const [isSearchLoading, setIsSearchLoading] = useState(false);
-
+    const [searchQuery, setSearchQuery] = useState("");
     const [hasSearched, setHasSearched] = useState(false);
     const [documents, setDocuments] = useState([] as ContentCompound[]);
-    
     const [errorMessage, setErrorMessage] = useState("");
-    const [searchFailed, setSearchFailed] = useState(false);
-
+    
+    const [isSearchLoading, setIsSearchLoading] = useState(false);
     const isLoading = useMemo(() => {
-        console.log("use memo: ", isSearchLoading);
         return isSearchLoading;
     }, [isSearchLoading]);
     
     const handleSubmit = async () => {
         if (isLoading) return;
+        const trimmedQuery = searchQuery.trim();
+        setSearchQuery(trimmedQuery);
 
-        // TODO: validate the search content, returning and showcasing an error if invalid
-        // trim + length (min 2) + utf8
-        // semi colons dont work
+        if (trimmedQuery.length < minQueryLength) {
+            setErrorMessage(invalidSearchQueryErrMsg);
+            return;
+        }
         
         try {
             setIsSearchLoading(true);
-            const searchResults = await getSearchResults(
-                searchContent,
+            await getSearchResults(
+                trimmedQuery,
                 (documents: ContentCompound[]) => {
                     setDocuments(documents);
                 }
             );
             setHasSearched(true);
         } catch (error) {
-            setSearchFailed(true);
+            setErrorMessage(failedSearchErrorMessage)
         }
         setIsSearchLoading(false);
     };
 
-    const handleContentChange = (e) => {
-        setSearchContent(e.target.value);
-        setSearchFailed(false);
-        setHasSearched(false);
+    const handleQueryChange = (e) => {
+        setSearchQuery(e.target.value);
+        setErrorMessage("")
     };
 
     const handleOnKeyDown = (e) => {
@@ -61,8 +61,8 @@ function SearchComponent() {
     };
 
     const onClearClick = () => {
-        setSearchContent("");
-        setSearchFailed(false);
+        setSearchQuery("");
+        setErrorMessage("")
         setHasSearched(false);
     }
 
@@ -76,16 +76,16 @@ function SearchComponent() {
                 <textarea
                     rows={2}
                     disabled={isLoading}
-                    maxLength={maxSearchLength}
-                    value={searchContent}
+                    maxLength={maxQueryLength}
+                    value={searchQuery}
                     placeholder={textAreaPlaceholder}
-                    onChange={handleContentChange}
+                    onChange={handleQueryChange}
                     onKeyDown={handleOnKeyDown}
                     className="text-xs md:text-sm px-2 py-2 border md:border-2 rounded-2xl placeholder-gray-500 resize-none overflow-hidden field-sizing-content min-h-12"
                 />
                 <div className="flex flex-row-reverse justify-between">
-                    <p className="text-xs md:text-sm">Characters remaining: {maxSearchLength - searchContent.length}</p>
-                    <a hidden={searchContent === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
+                    <p className="text-xs md:text-sm">Characters remaining: {maxQueryLength - searchQuery.length}</p>
+                    <a hidden={searchQuery === ''} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
                 </div>
             </div>
             {
@@ -96,11 +96,11 @@ function SearchComponent() {
                         <span className="text-sm md:text-base">Tokenising Farham's life...</span>
                     </div>
                 </div>
-                : searchFailed
+                : errorMessage.length > 0
                     ? <div className="flex flex-row gap-2 items-center">
                         <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
                         <span className="text-sm md:text-base !text-red-500">
-                            Oops! Something went wrong!
+                            {errorMessage}
                         </span>
                     </div>
                     : !hasSearched 
