@@ -12,9 +12,8 @@ const (
 )
 
 type AppConfig struct {
-	Port         int
-	Hostname     string
-	GeminiAPIKey string
+	Port     int
+	Hostname string
 }
 
 // LoadAppConfig loads the application configuration from environment variables.
@@ -25,9 +24,8 @@ func LoadAppConfig() *AppConfig {
 	}
 
 	return &AppConfig{
-		Port:         port,
-		Hostname:     getEnv("HOSTNAME", DEFAULT_HOSTNAME),
-		GeminiAPIKey: getEnv("GEMINI_API_KEY", ""),
+		Port:     port,
+		Hostname: getEnv("HOSTNAME", DEFAULT_HOSTNAME),
 	}
 }
 
