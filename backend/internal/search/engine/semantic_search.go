@@ -9,7 +9,7 @@ import (
 	sUtils "github.com/ffarham/personal-website/internal/search/utils"
 )
 
-const threhsold = 0.5
+const threhsold = 0.67
 
 // map of docID and the similarity score of the query with the doc
 type SemanticSearchResult map[models.DocID]float32
