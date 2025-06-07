@@ -1,6 +1,14 @@
 package models
 
-import "strings"
+import (
+	"strings"
+	"unicode/utf8"
+)
+
+const (
+	minQueryLength = 3
+	maxQueryLength = 512
+)
 
 type Term string // normalised token
 
@@ -13,3 +21,11 @@ func (t *Token) Normalise() Term {
 }
 
 type Query string
+
+func (q *Query) Validate() bool {
+	s := string(*q)
+	length := utf8.RuneCountInString(s)
+	return length >= minQueryLength &&
+		length <= maxQueryLength &&
+		utf8.ValidString(s)
+}
