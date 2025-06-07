@@ -51,7 +51,7 @@ function HomePage() {
     return (
     <>
         <div className="grid grid-cols-12">
-            <div className="col-start-1 col-end-13 md:col-end-5 lg:col-end-4 flex flex-col gap-y-4 items-center">
+            <div className="col-start-1 col-end-13 md:col-end-5 lg:col-end-4 flex flex-col gap-y-4 items-center md:self-start md:sticky md:top-12">
                 <ProfileComponent />
             </div>
             <div className="col-start-1 md:col-start-6 lg:col-start-5 col-end-13 mt-8 md:mt-0 flex flex-col gap-y-8 md:gap-y-12">
