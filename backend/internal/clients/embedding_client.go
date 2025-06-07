@@ -61,7 +61,6 @@ func GetTextEmbedding(text string) ([]float32, error) {
 	return embRes.Embedding, nil
 }
 
-// createPayload creates the payload for the request.
 func createPayload(text string) ([]byte, error) {
 	if text == "" {
 		return nil, fmt.Errorf("attempting to generate embedding of an empty string")
