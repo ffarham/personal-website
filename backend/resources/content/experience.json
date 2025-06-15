@@ -15,25 +15,29 @@
                 "atoms": [
                     {
                         "heading": {
+                            "text": "Rotation 3"
+                        },
+                        "paragraphs": [
+                            {
+                                "context": "",
+                                "content": [
+                                    {
+                                        "text": "Tackling problems in the fraud and anti-money laundering domain."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "heading": {
                             "text": "Rotation 2"
                         },
                         "paragraphs": [
                             {
-                                "context": "Collaborative web development.",
+                                "context": "Collaborative web development using Angular with JavaScript/TypeScript, HTML, CSS, rxjs, .",
                                 "content": [
                                     {
-                                        "text": "Collaborating with a senior engineer to develop a new web-page for the Vanguard UK Personal Investor onboarding journeys using Angular right now."
-                                    }
-                                ]
-                            },
-                            {
-                                "context": "Vanguard AI hackathon.",
-                                "content": [
-                                    {
-                                        "text": "Collaborated with six engineers to prototype a production support chatbot, in Python, aimed at quicker diagnosis and resolution of production issues."
-                                    },
-                                    {
-                                        "text": " The chatbot employed a Retrieval-Augmented Generation (RAG) approach, leveraging runbooks, application logs, and emails to answer the production analysts’ queries."
+                                        "text": "Collaborated with a senior engineer to develop a new web-page for the Vanguard UK Personal Investor onboarding journeys using Angular."
                                     }
                                 ]
                             },
@@ -41,7 +45,7 @@
                                 "context": "Solving an ambiguous business problem.",
                                 "content": [
                                     {
-                                        "text": "Formulated regular expressions, from ambiguous business rules, to validate the nationality identifier format of the client (accounting for every country), and developed a REST API in Java to provide these validation rules to three cross-functional teams."
+                                        "text": "Formulated regular expressions to validate the nationality identifier formats of clients, and developed a REST API in Java to provide these validation rules to three cross-functional teams."
                                     },
                                     {
                                         "text": " Provided documentation of the details using confluence and swagger."
@@ -61,6 +65,24 @@
                                 "content": [
                                     {
                                         "text": "Contributed to PR reviews and several production deployments of the team's Java-based AWS ECS services to reflect changes in the business rules."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "heading": {
+                            "text": "Vanguard Hackathon"
+                        },
+                        "paragraphs": [
+                            {
+                                "context": "Aritficial Intelligence (AI), vibe coding",
+                                "content": [
+                                    {
+                                        "text": "Collaborated with six engineers to prototype a production support chatbot in Python, aimed at quicker diagnosis and resolution of production issues."
+                                    },
+                                    {
+                                        "text": " The chatbot employed a Retrieval-Augmented Generation (RAG) approach, leveraging runbooks, application logs, and emails to answer the production analysts’ queries."
                                     }
                                 ]
                             }

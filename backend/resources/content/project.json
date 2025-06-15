@@ -1,6 +1,56 @@
 [
     {
         "heading": {
+            "text": "Search Engine"
+        },
+        "subheading": {
+            "text": "https://farhamahmad.com",
+            "link": "https://farhamahmad.com"
+        },
+        "molecules": [
+            {
+                "heading": {},
+                "subheading": {},
+                "context": "",
+                "atoms": [
+                    {
+                        "heading": {
+                            "text": ""
+                        },
+                        "context": "",
+                        "paragraphs": [
+                            {
+                                "context": "full-stack project using React, typescript/javascript, HTML, tailwindcss, CSS, and go/golang.",
+                                "content": [
+                                    {
+                                        "text": "Curious about how search engines work, I read the "
+                                    },
+                                    {
+                                        "text": " Introduction to Information Retrieval",
+                                        "link": "https://nlp.stanford.edu/IR-book/information-retrieval-book.html"
+                                    },
+                                    {
+                                        "text": " book and implemented a simple search engine for my personal website."
+                                    },
+                                    {
+                                        "text": " The website is built using React with TypeScript and TailwindCSS."
+                                    },
+                                    {
+                                        "text": " The search engine is developed in Go, and it retrieves relevent documents by utilising a positional index for lexical search, and embeddings generated using Gemini for semantic search."
+                                    },
+                                    {
+                                        "text": " The retrieved documents are then ranked using cosine similarity with the query."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "heading": {
             "text": "My Student Loan"
         },
         "subheading": {
@@ -15,24 +65,24 @@
                 "atoms": [
                     {
                         "heading": {
-                            "text": "Project"
+                            "text": ""
                         },
                         "context": "",
                         "paragraphs": [
                             {
-                                "context": "Overview of a full-stack project to help UK graduates make data driven decision about their student loan repayments.",
+                                "context": "Full-stack project in Angular, TypeScipt, JavaScript, HTML, tailwindcss, CSS, Python, FastAPI, Go/Golang.",
                                 "content": [
                                     {
                                         "text": "Faced with the question myself, I created a tool enabling UK graduates to make data driven decisions about their student loan repayments."
                                     },
                                     {
-                                        "text": " This project also served as a great opportunity to learn Angular for my second rotation at Vanguard, and Golang for backend development."
+                                        "text": " This project also served as a great opportunity to learn Angular for my second rotation at Vanguard, and Go for backend development."
                                     },
                                     {
-                                        "text": " The backend was initially developed in Python using FastAPI to implement the business logic, and later ported to Golang for performance."
+                                        "text": " The backend was initially developed in Python using FastAPI to implement the business logic, and later ported to Go for performance."
                                     },
                                     {
-                                        "text": " Developed a REST API "
+                                        "text": " Also developed a REST API "
                                     },
                                     {
                                         "text": "load testing tool",

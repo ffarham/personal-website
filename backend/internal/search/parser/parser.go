@@ -10,7 +10,15 @@ import (
 )
 
 var stopWords = map[sModels.Token]bool{
-	"farham": true,
+	"farham": true, "where": true, "the": true, "and": true,
+	"to": true, "of": true, "a": true, "in": true,
+	"for": true, "is": true, "on": true, "with": true,
+	"this": true, "that": true, "it": true, "as": true,
+	"by": true, "at": true, "an": true, "be": true,
+	"are": true, "was": true, "were": true, "not": true,
+	"from": true, "or": true, "but": true, "all": true,
+	"any": true, "if": true, "so": true, "can": true,
+	"do": true, "has": true, "have": true, "had": true,
 }
 
 type Parser struct {
