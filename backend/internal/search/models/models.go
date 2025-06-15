@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	minQueryLength = 3
+	minQueryLength = 2
 	maxQueryLength = 512
 )
 

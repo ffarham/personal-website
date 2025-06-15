@@ -19,6 +19,9 @@ var stopWords = map[sModels.Token]bool{
 	"from": true, "or": true, "but": true, "all": true,
 	"any": true, "if": true, "so": true, "can": true,
 	"do": true, "has": true, "have": true, "had": true,
+	"used": true, "more": true, "than": true, "about": true,
+	"like": true, "just": true, "such": true, "no": true,
+	"yes": true, "my": true, "your": true, "his": true,
 }
 
 type Parser struct {
