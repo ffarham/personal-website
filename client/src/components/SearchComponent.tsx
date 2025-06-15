@@ -25,10 +25,10 @@ function SearchComponent( props: SearchComponentProps ) {
         searchErrorMessage, setSearchErrorMessage,    
     } = props;
     
-    const minQueryLength = 3
+    const minQueryLength = 2
     const maxQueryLength = 100;
     const textAreaPlaceholder = "E.g., Where has Farham used Python?";
-    const invalidSearchQueryErrMsg = "Please enter at least three characters.";
+    const invalidSearchQueryErrMsg = "Please enter at least two characters.";
     const failedSearchErrorMessage = "Oops! Something went wrong!";
     
     const [isSearchLoading, setIsSearchLoading] = useState(false);
