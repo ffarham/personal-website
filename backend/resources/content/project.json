@@ -70,7 +70,7 @@
                         "context": "",
                         "paragraphs": [
                             {
-                                "context": "Full-stack project in Angular, TypeScipt, JavaScript, HTML, tailwindcss, CSS, Python, FastAPI, Go/Golang.",
+                                "context": "Full-stack project in Angular, TypeScript/JavaScript, HTML, tailwindcss, CSS, Python, FastAPI, Go/Golang.",
                                 "content": [
                                     {
                                         "text": "Faced with the question myself, I created a tool enabling UK graduates to make data driven decisions about their student loan repayments."
