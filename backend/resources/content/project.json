@@ -39,7 +39,7 @@
                                         "text": " The search engine is developed in Go, and it retrieves relevent documents by utilising a positional index for lexical search, and embeddings generated using Gemini for semantic search."
                                     },
                                     {
-                                        "text": " The retrieved documents are then ranked using cosine similarity with the query."
+                                        "text": " The retrieved documents are then ranked using cosine similarity."
                                     }
                                 ]
                             }
