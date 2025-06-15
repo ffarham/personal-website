@@ -30,7 +30,7 @@
                                         "link": "https://nlp.stanford.edu/IR-book/information-retrieval-book.html"
                                     },
                                     {
-                                        "text": " book and implemented a simple search engine for my personal website."
+                                        "text": " book by C. D. Manning et al. and implemented a simple search engine for my personal website."
                                     },
                                     {
                                         "text": " The website is built using React with TypeScript and TailwindCSS."
