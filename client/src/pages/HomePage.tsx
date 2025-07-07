@@ -33,8 +33,13 @@ function HomePage() {
     // search component states
     const [searchQuery, setSearchQuery] = useState("");
     const [searchedDocuments, setSearchedDocuments] = useState([] as ContentCompound[]);
+    const [generatedSummary, setGeneratedSummary] = useState("");
     const [hasSearched, setHasSearched] = useState(false);
-    const [searchErrorMessage, setSearchErrorMessage] = useState("");
+    const [hasGeneratedSummary, setHasGeneratedSummary] = useState(false);
+    const [hasSearchedDocuments, setHasSearchedDocuments] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+    const [documentErrorMessage, setDocumentErrorMessage] = useState("");
+    const [generationErrorMessage, setGenerationErrorMessage] = useState("");
 
     useEffect(() => {
         getContent()
@@ -72,8 +77,13 @@ function HomePage() {
                                     <SearchComponent {...{
                                         searchQuery, setSearchQuery,
                                         searchedDocuments, setSearchedDocuments,
+                                        generatedSummary, setGeneratedSummary,
                                         hasSearched, setHasSearched,
-                                        searchErrorMessage, setSearchErrorMessage
+                                        hasGeneratedSummary, setHasGeneratedSummary,
+                                        hasSearchedDocuments, setHasSearchedDocuments,
+                                        errorMessage, setErrorMessage,
+                                        documentErrorMessage, setDocumentErrorMessage,
+                                        generationErrorMessage, setGenerationErrorMessage
                                     }} />
                                 </div>
                                 : <div className="flex flex-col items-center w-full">
@@ -81,8 +91,13 @@ function HomePage() {
                                         <SearchComponent {...{
                                             searchQuery, setSearchQuery,
                                             searchedDocuments, setSearchedDocuments,
+                                            generatedSummary, setGeneratedSummary,
                                             hasSearched, setHasSearched,
-                                            searchErrorMessage, setSearchErrorMessage
+                                            hasGeneratedSummary, setHasGeneratedSummary,
+                                            hasSearchedDocuments, setHasSearchedDocuments,
+                                            errorMessage, setErrorMessage,
+                                            documentErrorMessage, setDocumentErrorMessage,
+                                            generationErrorMessage, setGenerationErrorMessage
                                         }} />
                                     </div>
                                     <div className="flex flex-row gap-x-2 items-center w-full max-w-196 text-yellow-600">

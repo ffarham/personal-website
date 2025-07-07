@@ -7,22 +7,30 @@ import { ContentCompound } from "../types/content";
 
 interface SearchComponentProps {
     searchQuery: string;
-    setSearchQuery: (query: string) => void;
+    setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
     searchedDocuments: ContentCompound[];
-    setSearchedDocuments: (documents: ContentCompound[]) => void;
+    setSearchedDocuments: React.Dispatch<React.SetStateAction<ContentCompound[]>>;
+    generatedSummary: string;
+    setGeneratedSummary: React.Dispatch<React.SetStateAction<string>>;
     hasSearched: boolean;
-    setHasSearched: (hasSearched: boolean) => void;
-    searchErrorMessage: string;
-    setSearchErrorMessage: (errorMessage: string) => void;
-
+    setHasSearched: React.Dispatch<React.SetStateAction<boolean>>;
+    hasGeneratedSummary: boolean;
+    setHasGeneratedSummary: React.Dispatch<React.SetStateAction<boolean>>;
+    hasSearchedDocuments: boolean;
+    setHasSearchedDocuments: React.Dispatch<React.SetStateAction<boolean>>;
+    errorMessage: string;
+    setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
 }
 
 function SearchComponent( props: SearchComponentProps ) {
     const {
         searchQuery, setSearchQuery,
         searchedDocuments, setSearchedDocuments,
+        generatedSummary, setGeneratedSummary,
         hasSearched, setHasSearched,
-        searchErrorMessage, setSearchErrorMessage,    
+        hasGeneratedSummary, setHasGeneratedSummary,
+        hasSearchedDocuments, setHasSearchedDocuments,
+        errorMessage, setErrorMessage,
     } = props;
     
     const minQueryLength = 2
@@ -31,10 +39,11 @@ function SearchComponent( props: SearchComponentProps ) {
     const invalidSearchQueryErrMsg = "Please enter at least two characters.";
     const failedSearchErrorMessage = "Oops! Something went wrong!";
     
-    const [isSearchLoading, setIsSearchLoading] = useState(false);
+    const [isDocumentLoading, setIsDocumentLoading] = useState(false);
+    const [isGenerationLoading, setIsGenerationLoading] = useState(false);
     const isLoading = useMemo(() => {
-        return isSearchLoading;
-    }, [isSearchLoading]);
+        return isDocumentLoading || isGenerationLoading;
+    }, [isDocumentLoading, isGenerationLoading]);
     
     const handleSubmit = async () => {
         if (isLoading) return;
@@ -42,28 +51,38 @@ function SearchComponent( props: SearchComponentProps ) {
         setSearchQuery(trimmedQuery);
 
         if (trimmedQuery.length < minQueryLength) {
-            setSearchErrorMessage(invalidSearchQueryErrMsg);
+            setErrorMessage(invalidSearchQueryErrMsg);
             return;
         }
         
         try {
-            setIsSearchLoading(true);
+            setHasSearched(false);
+            setGeneratedSummary("");
+            setIsDocumentLoading(true);
+            setIsGenerationLoading(true);
             await getSearchResults(
                 trimmedQuery,
                 (documents: ContentCompound[]) => {
                     setSearchedDocuments(documents);
+                    setIsDocumentLoading(false);
+                    setHasSearchedDocuments(true);
+                },
+                (summaryContent: string) => {
+                    setGeneratedSummary((curr) => curr + summaryContent);
+                    setIsGenerationLoading(false);
+                    setHasGeneratedSummary(true);
                 }
             );
-            setHasSearched(true);
         } catch (error) {
-            setSearchErrorMessage(failedSearchErrorMessage)
+            setErrorMessage(failedSearchErrorMessage)
+            setIsDocumentLoading(false);
+            setIsGenerationLoading(false);
         }
-        setIsSearchLoading(false);
     };
 
     const handleQueryChange = (e) => {
         setSearchQuery(e.target.value);
-        setSearchErrorMessage("")
+        setErrorMessage("")
     };
 
     const handleOnKeyDown = (e) => {
@@ -76,8 +95,10 @@ function SearchComponent( props: SearchComponentProps ) {
     const onClearClick = () => {
         setSearchQuery("");
         setSearchedDocuments([]);
-        setSearchErrorMessage("");
-        setHasSearched(false);
+        setGeneratedSummary("");
+        setErrorMessage("");
+        setHasGeneratedSummary(false);
+        setHasSearchedDocuments(false);
     }
 
     return (
@@ -97,40 +118,79 @@ function SearchComponent( props: SearchComponentProps ) {
                     onKeyDown={handleOnKeyDown}
                     className="text-xs md:text-sm px-2 py-2 border md:border-2 rounded-2xl placeholder-gray-500 resize-none overflow-hidden field-sizing-content min-h-12"
                 />
-                <div className="flex flex-row-reverse justify-between">
+                <div
+                    className={"flex flex-row-reverse justify-between" + (isLoading ? " pointer-events-none": "")}
+                >
                     <p className="text-xs md:text-sm">Characters remaining: {maxQueryLength - searchQuery.length}</p>
-                    <a hidden={searchQuery === '' && searchedDocuments.length === 0} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
+                    <a hidden={searchQuery === '' && (searchedDocuments.length === 0)} className="text-xs md:text-sm cursor-pointer" onClick={onClearClick}>Clear</a>
                 </div>
             </div>
             {
-                isLoading
+                isDocumentLoading && isGenerationLoading
                 ? <div className="flex flex-col gap-y-8 justify-center items-center pt-12">
                     <div className="animate-spin rounded-full h-8 w-8 md:h-12 md:w-12 border-b-2 border-blue-500" />
                      <div className="flex flex-col gap-y-2 items-center">
                         <span className="text-sm md:text-base">Tokenising Farham's life...</span>
                     </div>
                 </div>
-                : searchErrorMessage.length > 0
+                : errorMessage.length > 0 || (hasSearched && searchedDocuments.length === 0 && generatedSummary.length === 0)
                     ? <div className="flex flex-row gap-2 items-center">
                         <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
                         <span className="text-sm md:text-base !text-red-500">
-                            {searchErrorMessage}
+                            {errorMessage}
                         </span>
                     </div>
-                    : !hasSearched 
-                        ? <></>
-                        : searchedDocuments.length === 0
-                            ? <div className="text-sm md:text-base mt-8">
-                                No results found for your query.
+                    : <div>
+                        {
+                            isGenerationLoading
+                            ? <div className="flex flex-row gap-x-4 items-center pt-6">
+                                <div className="animate-spin rounded-full h-4 w-4 md:h-6 md:w-6 border-b-2 border-blue-500" />
+                                <span className="text-sm md:text-base">Generating a summary</span>
                             </div>
-                            : <div className="flex flex-col gap-y-8 mt-8">
-                                <div hidden={true}> this is the summary section</div>
-                                <ol className="relative border-s border-gray-500">
-                                    {searchedDocuments.map((compound, index) => {
-                                        return <MyContentCompound key={index} {...{index, maxCompounds: searchedDocuments.length, compound}} />
-                                    })}
-                                </ol>
-                            </div> 
+                            : generatedSummary.length == 0
+                                ? hasGeneratedSummary
+                                    ? <div className="flex flex-row gap-2 items-center">
+                                        <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
+                                        <span className="text-sm md:text-base !text-red-500">
+                                            Unable to generate a summary for your query.
+                                        </span>
+                                    </div>
+                                    : <></>
+                                : <div className="text-sm md:text-base mt-8">
+                                    {generatedSummary}
+                                </div>
+                        }
+                        {
+                            hasSearched || hasGeneratedSummary || hasSearchedDocuments
+                            ? <hr className="m-4"/>
+                            : <></>
+                        }
+                        {
+                            isDocumentLoading
+                            ? <div className="flex flex-col gap-y-8 justify-center items-center pt-12">
+                                <div className="animate-spin rounded-full h-8 w-8 md:h-12 md:w-12 border-b-2 border-blue-500" />
+                                <div className="flex flex-col gap-y-2 items-center">
+                                    <span className="text-sm md:text-base">Getting relevant documents...</span>
+                                </div>
+                            </div>
+                            : searchedDocuments.length === 0
+                                ? hasSearchedDocuments
+                                    ? <div className="flex flex-row gap-2 items-center">
+                                        <FontAwesomeIcon icon={faTriangleExclamation} className="text-red-500"/>
+                                        <span className="text-sm md:text-base !text-red-500">
+                                            No documents found for your query.
+                                        </span>
+                                    </div>
+                                    : <></>
+                                : <div className="flex flex-col gap-y-8 mt-8">
+                                    <ol className="relative border-s border-gray-500">
+                                        {searchedDocuments.map((compound, index) => {
+                                            return <MyContentCompound key={index} {...{index, maxCompounds: searchedDocuments.length, compound}} />
+                                        })}
+                                    </ol>
+                                </div>  
+                        }
+                    </div>
             }
         </div>
     </>
