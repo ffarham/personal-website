@@ -48,6 +48,7 @@ func (p *Parser) ParseDocument(document models.Document) *sModels.ParsedDocument
 		return nil
 	}
 
+	text = strings.ToLower(text)
 	terms := p.Tokenise(text)
 
 	return &sModels.ParsedDocument{

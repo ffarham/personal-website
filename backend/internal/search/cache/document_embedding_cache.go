@@ -27,7 +27,7 @@ func (dec *DocumentEmbeddingCache) InitialiseCache(collection models.Collection)
 
 		docText := doc.GetTextRepresentation()
 
-		emb, err := clients.GetTextEmbedding(docText)
+		emb, err := clients.GetTextEmbedding(docText, "document")
 		if err != nil {
 			log.Panicf("failed to get the embedding for the document with ID %d: %v", doc.DocID, err)
 		}

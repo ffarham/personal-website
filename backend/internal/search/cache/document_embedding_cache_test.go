@@ -62,13 +62,13 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 	collection.AddDocuments(content.ParseToDocument(0))
 
 	// setup mock server
-	originalBaseURL := clients.EmbServiceConfig.BaseURL
+	originalBaseURL := clients.AiServiceConfig.BaseURL
 	t.Cleanup(func() {
-		clients.EmbServiceConfig.BaseURL = originalBaseURL
+		clients.AiServiceConfig.BaseURL = originalBaseURL
 	})
 	server := httptest.NewServer(testutils.GetMockEmbeddingServer(t, []float32{0.1, 0.2, 0.3}))
 	defer server.Close()
-	clients.EmbServiceConfig.BaseURL = server.URL
+	clients.AiServiceConfig.BaseURL = server.URL
 
 	dec := NewDocumentEmbeddingCache()
 	dec.InitialiseCache(collection)

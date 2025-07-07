@@ -28,7 +28,7 @@ func NewSearchEngine() *SearchEngine {
 
 	parser := parser.NewParser()
 
-	collection := getCollection()
+	collection := GetCollection()
 	parsedCollection := parseCollection(parser, collection)
 
 	documentCache, documentEmbeddingCache := initialiseCaches(collection)
@@ -53,7 +53,7 @@ func (se *SearchEngine) Search(query sModels.Query) SearchResult {
 		return SearchResult{}
 	}
 
-	queryEmb, err := clients.GetTextEmbedding(string(query))
+	queryEmb, err := clients.GetTextEmbedding(string(query), "query")
 	if err != nil {
 		log.Printf(
 			"failed to get text embedding for query `%s`, skipping semantic retrieval",
@@ -146,7 +146,7 @@ func (se *SearchEngine) ranking(
 	return docIDs
 }
 
-func getCollection() (collection models.Collection) {
+func GetCollection() (collection models.Collection) {
 	contentGetters := models.GetAllContentGetters()
 	collection = models.InitialiseCollection(contentGetters)
 	return

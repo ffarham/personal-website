@@ -36,8 +36,7 @@ func TestParseDocument(t *testing.T) {
 		},
 	}
 	doc1Terms := []sModels.Term{
-		"heading1", "heading2", "heading3",
-		"this", "is", "the", "paragraph", "context",
+		"heading1", "heading2", "heading3", "paragraph", "context",
 		"delivered", "python", "based", "aws", "lambdas",
 	}
 

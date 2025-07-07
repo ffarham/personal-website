@@ -54,6 +54,20 @@ func InitialiseCollection(contentGetters []ContentGetter) Collection {
 	return collection
 }
 
+func (c Collection) GetTextRepresentation() string {
+	if len(c) == 0 {
+		log.Printf("attempted to get text representation of an empty collection")
+		return ""
+	}
+
+	text := ""
+	for _, document := range c {
+		text += document.GetTextRepresentation()
+		text += "\n"
+	}
+	return text
+}
+
 // doesUniqueDocIdPropertyBreak checks if the unique document ID property is broken
 // by adding a n new documents to the collection.
 func doesUniqueDocIdPropertyBreak(uniqueId DocID, n int) bool {

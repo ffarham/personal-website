@@ -11,9 +11,9 @@ import (
 )
 
 func TestGetTextEmbedding(t *testing.T) {
-	originalBaseURL := EmbServiceConfig.BaseURL
+	originalBaseURL := AiServiceConfig.BaseURL
 	t.Cleanup(func() {
-		EmbServiceConfig.BaseURL = originalBaseURL
+		AiServiceConfig.BaseURL = originalBaseURL
 	})
 
 	tests := []struct {
@@ -77,9 +77,9 @@ func TestGetTextEmbedding(t *testing.T) {
 			server := httptest.NewServer(tt.handler)
 			defer server.Close()
 
-			EmbServiceConfig.BaseURL = server.URL
+			AiServiceConfig.BaseURL = server.URL
 
-			actualEmbedding, err := GetTextEmbedding(tt.inputText)
+			actualEmbedding, err := GetTextEmbedding(tt.inputText, "")
 
 			if (err != nil) != tt.expectedErr {
 				t.Errorf("GetTextEmbedding() error = %v, wantErr %v", err, tt.expectedErr)
@@ -99,10 +99,10 @@ func TestGetTextEmbedding(t *testing.T) {
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			t.Fatal("test server was unexpectedly called for network error test")
 		}))
-		EmbServiceConfig.BaseURL = server.URL
+		AiServiceConfig.BaseURL = server.URL
 		server.Close()
 
-		_, err := GetTextEmbedding("network test")
+		_, err := GetTextEmbedding("network test", "")
 		if err == nil {
 			t.Errorf("GetTextEmbedding expected an error for network issue, got nil")
 		}
@@ -126,14 +126,14 @@ func TestCreatePayload(t *testing.T) {
 		{
 			testName:        "valid text",
 			text:            "hello world",
-			expectedPayload: []byte(`{"text":"hello world"}`),
+			expectedPayload: []byte(`{"text":"hello world","type":""}`),
 			expectedErr:     false,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.testName, func(t *testing.T) {
-			actualPayload, err := createPayload(tt.text)
+			actualPayload, err := createPayload(tt.text, "")
 			if (err != nil) != tt.expectedErr {
 				t.Errorf("expected createPayload to produce an error")
 				return

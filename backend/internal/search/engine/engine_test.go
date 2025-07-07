@@ -15,9 +15,9 @@ import (
 
 func TestSearch(t *testing.T) {
 
-	originalBaseURL := clients.EmbServiceConfig.BaseURL
+	originalBaseURL := clients.AiServiceConfig.BaseURL
 	t.Cleanup(func() {
-		clients.EmbServiceConfig.BaseURL = originalBaseURL
+		clients.AiServiceConfig.BaseURL = originalBaseURL
 	})
 
 	paragraph1 := models.Paragraph{

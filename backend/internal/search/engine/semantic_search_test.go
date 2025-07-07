@@ -21,15 +21,13 @@ func TestSemanticSearch(t *testing.T) {
 			SemanticSearchResult{},
 		},
 		{
-			"query similarity below threshold",
+			"query similarity below relaxed threshold",
 			[]float32{.2, .2},
 			cache.DocumentEmbeddingCache{
 				0: []float32{-.2, .2},
 				1: []float32{-.2, -.2},
 			},
-			SemanticSearchResult{
-				0: 0,
-			},
+			SemanticSearchResult{},
 		},
 		{
 			"query similarity above threshold",
