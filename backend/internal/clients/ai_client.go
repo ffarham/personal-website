@@ -19,9 +19,8 @@ const (
 
 var (
 	AiServiceConfig = &config.WebServiceClientConfig{
-		Name:    "embedding-service",
-		BaseURL: "http://0.0.0.0:8102",
-		// BaseURL:             "http://49.13.238.251:8102",
+		Name:                "embedding-service",
+		BaseURL:             "http://49.13.238.251:8102",
 		RequestTimeout:      2 * time.Second,
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
@@ -30,9 +29,8 @@ var (
 	}
 
 	AiServiceSSEConfig = &config.WebServiceClientConfig{
-		Name:    "embedding-service",
-		BaseURL: "http://0.0.0.0:8102",
-		// BaseURL:             "http://49.13.238.251:8102",
+		Name:                "embedding-service",
+		BaseURL:             "http://49.13.238.251:8102",
 		RequestTimeout:      10 * time.Second,
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
