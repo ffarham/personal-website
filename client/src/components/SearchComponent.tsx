@@ -156,8 +156,13 @@ function SearchComponent( props: SearchComponentProps ) {
                                         </span>
                                     </div>
                                     : <></>
-                                : <div className="text-sm md:text-base mt-8">
-                                    {generatedSummary}
+                                : <div className="flex flex-col gap-y-2 md:gap-y-4 mt-8 ">
+                                    <span className="text-sm md:text-base font-semibold">
+                                        Summary
+                                    </span>
+                                     <p className="text-xs md:text-sm">
+                                        {generatedSummary}
+                                    </p>
                                 </div>
                         }
                         {
