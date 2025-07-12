@@ -1,6 +1,6 @@
 import { ContentCompound } from "../types/content";
 
-const SEARCH_URL = "https://api.farhamahmad.com/personal-website/api/v1/search";
+const SEARCH_URL = import.meta.env.VITE_SEARCH_API_URL;
 const searchDocumentsEvent = "documents";
 const searchSummaryEvent = "summary";
 const completeEvent = "complete";
@@ -40,7 +40,7 @@ export const getSearchResults = async (
         });
 
         // error events
-        eventSource.onerror = (err) => {
+        eventSource.onerror = () => {
             reject(new Error("failed to get search results"));
             eventSource.close(); 
         };

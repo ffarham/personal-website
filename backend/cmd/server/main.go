@@ -17,8 +17,6 @@ import (
 
 func main() {
 
-	appConfig := config.LoadAppConfig()
-
 	mux := http.NewServeMux()
 	routes.SetRoutes(mux)
 
@@ -26,7 +24,7 @@ func main() {
 	handler := middleware.ApplyMiddlewares(mux)
 
 	// Server
-	addr := fmt.Sprintf("%s:%d", appConfig.Hostname, appConfig.Port)
+	addr := fmt.Sprintf("%s:%d", config.MyAppConfig.Hostname, config.MyAppConfig.Port)
 	server := &http.Server{
 		Addr:         addr,
 		Handler:      handler,

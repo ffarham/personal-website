@@ -25,6 +25,23 @@
                                         "text": "Tackling problems in the fraud and anti-money laundering domain."
                                     }
                                 ]
+                            },
+                            {
+                                "context": "data engineering, CI/CD, SQL",
+                                "content": [
+                                    {
+                                        "text": "Delivered a PySpark AWS Glue job to perform quality checks on large volumes of client data."
+                                    },
+                                    {
+                                        "text": " The Python script leverages the great-expectations library which produces a comprehensive report of the data quality checks."
+                                    },
+                                    {
+                                        "text": " The necessary AWS resources were provisioned using AWS CloudFormation."
+                                    },
+                                    {
+                                        "text": " A cumbersome development experience led me to optimise the GitHub Actions workflow to package the Python project; making all changes automatically accessible in AWS Glue."
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -36,19 +53,22 @@
                             {
                                 "context": "Collaborative web development using Angular with JavaScript/TypeScript, HTML, CSS, rxjs, .",
                                 "content": [
-                                    {
-                                        "text": "Collaborated with a senior engineer to develop a new web-page for the Vanguard UK Personal Investor onboarding journeys using Angular."
-                                    }
                                 ]
                             },
                             {
-                                "context": "Solving an ambiguous business problem.",
+                                "context": "Solving an ambiguous business problem. Full stack development using Java, Spring Boot, regex/regexes, Angular, JavaScript/TypeScript, HTML, CSS, rxjs.",
                                 "content": [
                                     {
-                                        "text": "Formulated regular expressions to validate the nationality identifier formats of clients, and developed a REST API in Java to provide these validation rules to three cross-functional teams."
+                                        "text": "Engaged with the business stakeholders to scope the requirements for a regulatory-compliant PII entry webpage."
+                                    },
+                                    {
+                                        "text": " Implemented regular expressions to validate the nationality identifiers formats of clients, and developed a REST API in Java to provide these validation rules to cross-functional teams."
                                     },
                                     {
                                         "text": " Provided documentation of the details using confluence and swagger."
+                                    },
+                                    {
+                                        "text": " I then developed a new webpage for the Vanguard UK Personal Investor onboarding journeys, using Angular, that enforced regulatory-compliant PII entry."
                                     }
                                 ]
                             },
@@ -97,10 +117,10 @@
                                 "context": "Proof of concept (PoC)",
                                 "content": [
                                     {
-                                        "text": "Developed a Java-based AWS ECS service to reconcile trades reported to multiple financial regulators via a third-party."
+                                        "text": "Delivered a Java-based AWS ECS service to reconcile trades reported to multiple financial regulators via a third-party."
                                     },
                                     {
-                                        "text": " The service interacts with a Windows fileshare as well as AWS: S3, Secrets Manager, and IAM."
+                                        "text": " The necessary AWS resources were provisioned using AWS CloudFormation."
                                     }
                                 ]
                             },

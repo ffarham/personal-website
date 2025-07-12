@@ -1,5 +1,5 @@
 
-const CONTENT_URL = "https://api.farhamahmad.com/personal-website/api/v1/content";
+const CONTENT_URL = import.meta.env.VITE_CONTENT_API_URL;
 
 export const getContent = async () => {
     try {

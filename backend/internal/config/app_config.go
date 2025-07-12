@@ -6,6 +6,8 @@ import (
 	"strconv"
 )
 
+var MyAppConfig = loadAppConfig()
+
 const (
 	DEFAULT_PORT     = "8103"
 	DEFAULT_HOSTNAME = "0.0.0.0"
@@ -14,10 +16,10 @@ const (
 type AppConfig struct {
 	Port     int
 	Hostname string
+	ServerIP string
 }
 
-// LoadAppConfig loads the application configuration from environment variables.
-func LoadAppConfig() *AppConfig {
+func loadAppConfig() *AppConfig {
 	port, err := strconv.Atoi(getEnv("PORT", DEFAULT_PORT))
 	if err != nil {
 		log.Panicf("Invalid PORT value: %v", err)
@@ -26,10 +28,10 @@ func LoadAppConfig() *AppConfig {
 	return &AppConfig{
 		Port:     port,
 		Hostname: getEnv("HOSTNAME", DEFAULT_HOSTNAME),
+		ServerIP: getEnv("SERVER_IP", ""),
 	}
 }
 
-// getEnv retrieves the value of the environment variable named by key.
 func getEnv(key, defaultValue string) string {
 	if value := os.Getenv(key); value != "" {
 		return value

@@ -20,7 +20,7 @@ const (
 var (
 	AiServiceConfig = &config.WebServiceClientConfig{
 		Name:                "embedding-service",
-		BaseURL:             "http://49.13.238.251:8102",
+		BaseURL:             fmt.Sprintf("http://%s:8102", config.MyAppConfig.ServerIP),
 		RequestTimeout:      2 * time.Second,
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
@@ -30,7 +30,7 @@ var (
 
 	AiServiceSSEConfig = &config.WebServiceClientConfig{
 		Name:                "embedding-service",
-		BaseURL:             "http://49.13.238.251:8102",
+		BaseURL:             fmt.Sprintf("http://%s:8102", config.MyAppConfig.ServerIP),
 		RequestTimeout:      10 * time.Second,
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
