@@ -24,4 +24,3 @@ jobs:
         context: backend
         push: true
         tags: ghcr.io/${{ github.repository_owner }}/personal-website:latest
-        platforms: linux/arm64
