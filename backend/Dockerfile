@@ -1,5 +1,5 @@
 # Build stage
-FROM --platform=linux/arm64 golang:1.24.2-bookworm AS build-stage
+FROM golang:1.24.2-bookworm AS build-stage
 WORKDIR /app
 COPY . .
 RUN go mod download
