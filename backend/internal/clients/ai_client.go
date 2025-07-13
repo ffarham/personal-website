@@ -31,7 +31,7 @@ var (
 	AiServiceSSEConfig = &config.WebServiceClientConfig{
 		Name:                "embedding-service",
 		BaseURL:             fmt.Sprintf("http://%s:8102", config.MyAppConfig.ServerIP),
-		RequestTimeout:      10 * time.Second,
+		RequestTimeout:      0, // no timeout
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
 		IdleConnTimeout:     0, // enforces no limit
