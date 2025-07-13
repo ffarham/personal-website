@@ -206,5 +206,36 @@
                 ]
             }
         ]
+    },
+    {
+        "heading": {
+            "text": "Relaxgo"
+        },
+        "subheading": {
+            "text": "July 2021 - September 2021"
+        },
+        "molecules": [
+            {
+                "heading": {
+                    "text": "Software Engineer Intern"
+                },
+                "subheading": {},
+                "atoms": [
+                    {
+                        "heading": {},
+                        "paragraphs": [
+                            {
+                                "context": "startup, mobile dev/development, flutter, dart",
+                                "content": [
+                                    {
+                                        "text": "Proposed and curated a user journey in the Flutter mobile app to improve the onboarding of new users."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 ]

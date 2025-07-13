@@ -15,6 +15,11 @@ const glenthorneConfig = {
     bgColour: "bg-green-700"
 } as CompoundConfig;
 
+const relaxgoConfig = {
+    name: "Relaxgo",
+    bgColour: "bg-cyan-300"
+}
+
 const myStudentLoanConfig = {
     name: "My Student Loan",
     bgColour: "bg-blue-500"
@@ -26,6 +31,8 @@ export const getOrganisationConfig = (orgName: string): CompoundConfig => {
             return vanguardConfig;
         case "University of Warwick":
             return warwickConfig;
+        case "Relaxgo":
+            return relaxgoConfig;
         case "Glenthorne High School":
             return glenthorneConfig;
         case "My Student Loan":
