@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { getSearchResults } from "../services/SearchService";
@@ -12,6 +12,10 @@ interface SearchComponentProps {
     setSearchedDocuments: React.Dispatch<React.SetStateAction<ContentCompound[]>>;
     generatedSummary: string;
     setGeneratedSummary: React.Dispatch<React.SetStateAction<string>>;
+    isDocumentLoading: boolean;
+    setIsDocumentLoading: React.Dispatch<React.SetStateAction<boolean>>;
+    isGenerationLoading: boolean;
+    setIsGenerationLoading: React.Dispatch<React.SetStateAction<boolean>>;
     hasSearched: boolean;
     setHasSearched: React.Dispatch<React.SetStateAction<boolean>>;
     hasGeneratedSummary: boolean;
@@ -27,6 +31,8 @@ function SearchComponent( props: SearchComponentProps ) {
         searchQuery, setSearchQuery,
         searchedDocuments, setSearchedDocuments,
         generatedSummary, setGeneratedSummary,
+        isDocumentLoading, setIsDocumentLoading,
+        isGenerationLoading, setIsGenerationLoading,
         hasSearched, setHasSearched,
         hasGeneratedSummary, setHasGeneratedSummary,
         hasSearchedDocuments, setHasSearchedDocuments,
@@ -39,8 +45,6 @@ function SearchComponent( props: SearchComponentProps ) {
     const invalidSearchQueryErrMsg = "Please enter at least two characters.";
     const failedSearchErrorMessage = "Oops! Something went wrong!";
     
-    const [isDocumentLoading, setIsDocumentLoading] = useState(false);
-    const [isGenerationLoading, setIsGenerationLoading] = useState(false);
     const isLoading = useMemo(() => {
         return isDocumentLoading || isGenerationLoading;
     }, [isDocumentLoading, isGenerationLoading]);

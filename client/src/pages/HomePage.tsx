@@ -34,6 +34,8 @@ function HomePage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [searchedDocuments, setSearchedDocuments] = useState([] as ContentCompound[]);
     const [generatedSummary, setGeneratedSummary] = useState("");
+    const [isDocumentLoading, setIsDocumentLoading] = useState(false);
+    const [isGenerationLoading, setIsGenerationLoading] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
     const [hasGeneratedSummary, setHasGeneratedSummary] = useState(false);
     const [hasSearchedDocuments, setHasSearchedDocuments] = useState(false);
@@ -78,6 +80,8 @@ function HomePage() {
                                         searchQuery, setSearchQuery,
                                         searchedDocuments, setSearchedDocuments,
                                         generatedSummary, setGeneratedSummary,
+                                        isDocumentLoading, setIsDocumentLoading,
+                                        isGenerationLoading, setIsGenerationLoading,
                                         hasSearched, setHasSearched,
                                         hasGeneratedSummary, setHasGeneratedSummary,
                                         hasSearchedDocuments, setHasSearchedDocuments,
@@ -92,6 +96,8 @@ function HomePage() {
                                             searchQuery, setSearchQuery,
                                             searchedDocuments, setSearchedDocuments,
                                             generatedSummary, setGeneratedSummary,
+                                            isDocumentLoading, setIsDocumentLoading,
+                                            isGenerationLoading, setIsGenerationLoading,
                                             hasSearched, setHasSearched,
                                             hasGeneratedSummary, setHasGeneratedSummary,
                                             hasSearchedDocuments, setHasSearchedDocuments,
