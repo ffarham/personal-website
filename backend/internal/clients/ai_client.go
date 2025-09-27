@@ -19,7 +19,7 @@ const (
 
 var (
 	AiServiceConfig = &config.WebServiceClientConfig{
-		Name:                "embedding-service",
+		Name:                "ai-service",
 		BaseURL:             "https://ai.farhamahmad.com",
 		RequestTimeout:      5 * time.Second,
 		MaxIdleConns:        50,
@@ -29,7 +29,7 @@ var (
 	}
 
 	AiServiceSSEConfig = &config.WebServiceClientConfig{
-		Name:                "embedding-service",
+		Name:                "ai-sse-service",
 		BaseURL:             "https://ai.farhamahmad.com",
 		RequestTimeout:      0, // no timeout
 		MaxIdleConns:        50,
