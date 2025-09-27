@@ -13,7 +13,6 @@ const (
 	RATE_LIMITER_BURST_SIZE        = 37
 )
 
-// rateLimitMiddleware throttles requests based on the configured limiter.
 func rateLimitMiddleware(next http.Handler) http.Handler {
 	limiter := rate.NewLimiter(
 		rate.Every(RATE_LIMITER_MIN_TIME_INTERVAL),

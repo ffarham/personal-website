@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { getSearchResults } from "../services/SearchService";
@@ -78,7 +78,9 @@ function SearchComponent( props: SearchComponentProps ) {
                 }
             );
         } catch (error) {
-            setErrorMessage(failedSearchErrorMessage)
+            if (isLoading) {
+                setErrorMessage(failedSearchErrorMessage)
+            }
             setIsDocumentLoading(false);
             setIsGenerationLoading(false);
         }

@@ -7,7 +7,7 @@ import (
 )
 
 // SetRoutes initialises server routing.
-func SetRoutes(mux *http.ServeMux) {
+func SetupRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /{$}", handlers.HomeHandler)
 
 	mux.HandleFunc("GET /api/v1/content", handlers.ContentHandler)

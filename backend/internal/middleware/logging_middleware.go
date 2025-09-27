@@ -8,8 +8,6 @@ import (
 	"github.com/ffarham/personal-website/internal/models"
 )
 
-// loggingMiddleware logs request details including method, URI, status code, remote address,
-// and duration.
 func loggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()

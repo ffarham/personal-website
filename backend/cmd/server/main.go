@@ -18,7 +18,7 @@ import (
 func main() {
 
 	mux := http.NewServeMux()
-	routes.SetRoutes(mux)
+	routes.SetupRoutes(mux)
 
 	// Apply middleware
 	handler := middleware.ApplyMiddlewares(mux)

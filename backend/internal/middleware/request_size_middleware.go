@@ -11,13 +11,11 @@ const (
 	MAX_SIZE_PAYLOAD = 0 * 1024 // 0 KB
 )
 
-// requestSizeMiddleware ensures the request does not exceed the maximum size.
 func requestSizeMiddleware(next http.Handler) http.Handler {
 	next = requestHeaderSizeMiddleware(next)
 	return requestPayloadSizeMiddleware(next)
 }
 
-// requestHeaderSizeMiddleware ensures the header does not exceed the maximum size.
 func requestHeaderSizeMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		numOfHeaders := len(r.Header)
@@ -50,8 +48,6 @@ func requestHeaderSizeMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-// requestBodySizeLimitMiddleware ensures the request payload does not exceed the maximum size.
-// The limit is enforced when reading the payload.
 func requestPayloadSizeMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		r.Body = http.MaxBytesReader(w, r.Body, MAX_SIZE_PAYLOAD)

@@ -16,7 +16,6 @@ const (
 type AppConfig struct {
 	Port     int
 	Hostname string
-	ServerIP string
 }
 
 func loadAppConfig() *AppConfig {
@@ -28,7 +27,6 @@ func loadAppConfig() *AppConfig {
 	return &AppConfig{
 		Port:     port,
 		Hostname: getEnv("HOSTNAME", DEFAULT_HOSTNAME),
-		ServerIP: getEnv("SERVER_IP", ""),
 	}
 }
 
