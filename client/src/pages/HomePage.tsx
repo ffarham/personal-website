@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import ProfileComponent from "../components/ProfileComponent";
 import ExperienceComponent from '../components/ExperienceComponent';
 import EducationComponent from '../components/EducationComponent';
-import ProjectComponent from '../components/ProjectComponent';
 import SearchComponent from '../components/SearchComponent';
 import { getContent } from '../services/ContentService';
 import { ContentCompound } from '../types/content';
@@ -12,7 +11,6 @@ import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 type Contents = {
     experience: ContentCompound[],
-    project: ContentCompound[],
     education: ContentCompound[]
 }
 
