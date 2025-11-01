@@ -4,42 +4,76 @@
             "text": "Vanguard Asset Management"
         },
         "subheading": {
-            "text": "September 2024 - Present"
+            "text": "Sep 2024 - Present"
         },
         "molecules": [
             {
                 "heading": {
+                    "text": "Software Engineer"
+                },
+                "subheading": {
+                    "text": "Oct 2025 - Present"
+                },
+                "atoms": [
+                    {
+                        "heading": {
+                            "text": ""
+                        },
+                        "paragraphs": [
+                            {
+                                "context": "Tech used: Java, Sprint Boot, AWS: [ECS, Athena, S3, GraphQL], Splunk, GitHub",
+                                "content": [
+                                    {
+                                        "text": "Building financial solutions in the regulatory reporting domain."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "heading": {
                     "text": "Graduate Software Engineer"
                 },
-                "subheading": {},
+                "subheading": {
+                    "text": "Sep 2024 - Sep 2025 · 1 yr"
+                },
                 "atoms": [
+                    {
+                        "heading": {
+                            "text": "Vanguard Hackathon"
+                        },
+                        "paragraphs": [
+                            {
+                                "context": "Tech used: vibe coding, Python, REST API, AWS: Bedrock, React, Retrieval-Augmented Generation (RAG)",
+                                "content": [
+                                    {
+                                        "text": "Won the European FinTech Hackathon with a pitch for a state-of-the-art AI-powered Fraud and Anti-Money Laundering (AML) prevention platform."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "heading": {
                             "text": "Rotation 3"
                         },
                         "paragraphs": [
                             {
-                                "context": "",
+                                "context": "data engineering, Tech used: Python, pytest/unittest, PySpark, SQL, SQLAlchemy, ORM, AWS: [Glue, Lambda, Athena, S3, RDS, Neptune, SQS, EventBridge, IAM, Cloudformation, CI/CD, Github Actions]",
                                 "content": [
                                     {
-                                        "text": "Tackling problems in the fraud and anti-money laundering domain."
-                                    }
-                                ]
-                            },
-                            {
-                                "context": "data engineering, CI/CD, SQL",
-                                "content": [
-                                    {
-                                        "text": "Delivered a PySpark AWS Glue job to perform quality checks on large volumes of client data."
+                                        "text": "Developed business critical data engineering solutions for Fraud and AML detection."
                                     },
                                     {
-                                        "text": " The Python script leverages the great-expectations library which produces a comprehensive report of the data quality checks."
+                                        "text": " Delivered a PySpark AWS Glue job which automated quality checks on 100,000+ new data points per day, and produced a comprehensive report of the results."
                                     },
                                     {
-                                        "text": " The necessary AWS resources were provisioned using AWS CloudFormation."
+                                        "text": " A cumbersome development experience led me to optimise the team's GitHub Actions workflow to package the Python project; making all changes automatically accessible in AWS Glue."
                                     },
                                     {
-                                        "text": " A cumbersome development experience led me to optimise the GitHub Actions workflow to package the Python project; making all changes automatically accessible in AWS Glue."
+                                        "text": " I also introduced a new data ingestion pattern for the Fraud network database; connecting the AWS RDS in the full-stack layer to the AWS Neptune in the data engineering layer. "
                                     }
                                 ]
                             }
@@ -51,24 +85,16 @@
                         },
                         "paragraphs": [
                             {
-                                "context": "Collaborative web development using Angular with JavaScript/TypeScript, HTML, CSS, rxjs, .",
-                                "content": [
-                                ]
-                            },
-                            {
-                                "context": "Solving an ambiguous business problem. Full stack development using Java, Spring Boot, regex/regexes, Angular, JavaScript/TypeScript, HTML, CSS, rxjs.",
+                                "context": "Ambiguous business problem. Full stack development using Java, Spring Boot, Angular, JavaScript/TypeScript, HTML, CSS, rxjs. Other tools used: Splunk, Bruno, Figma, Confluence, Swagger, Github.",
                                 "content": [
                                     {
-                                        "text": "Engaged with the business stakeholders to scope the requirements for a regulatory-compliant PII entry webpage."
+                                        "text": "Developed client's PII format validation rules which enabled the sub-org to deliver a high priority business capability."
                                     },
                                     {
-                                        "text": " Implemented regular expressions to validate the nationality identifiers formats of clients, and developed a REST API in Java to provide these validation rules to cross-functional teams."
+                                        "text": " Implemented a REST API in Java to provide these validation rules to cross-functional teams, and provided documentation of the details using Confluence and Swagger."
                                     },
                                     {
-                                        "text": " Provided documentation of the details using confluence and swagger."
-                                    },
-                                    {
-                                        "text": " I then developed a new webpage for the Vanguard UK Personal Investor onboarding journeys, using Angular, that enforced regulatory-compliant PII entry."
+                                        "text": " I then developed a new webpage, using Angular, for the Vanguard UK Personal Investor onboarding journeys that enforced regulatory-compliant PII entry."
                                     }
                                 ]
                             },
@@ -77,14 +103,6 @@
                                 "content": [
                                     {
                                         "text": "Upgraded a legacy Java 8 AWS ECS service to Java 21 with Spring 6 and Spring Boot 3, remediating multiple critical security vulnerabilities and addressing dependency conflicts with internal libraries in the process."
-                                    }
-                                ]
-                            },
-                            {
-                                "context": "",
-                                "content": [
-                                    {
-                                        "text": "Contributed to PR reviews and several production deployments of the team's Java-based AWS ECS services to reflect changes in the business rules."
                                     }
                                 ]
                             }
@@ -96,13 +114,10 @@
                         },
                         "paragraphs": [
                             {
-                                "context": "Aritficial Intelligence (AI), vibe coding",
+                                "context": "Aritficial Intelligence (AI), vibe coding, Retrieval-Augmented Generation (RAG)",
                                 "content": [
                                     {
-                                        "text": "Collaborated with six engineers to prototype a production support chatbot in Python, aimed at quicker diagnosis and resolution of production issues."
-                                    },
-                                    {
-                                        "text": " The chatbot employed a Retrieval-Augmented Generation (RAG) approach, leveraging runbooks, application logs, and emails to answer the production analysts’ queries."
+                                        "text": "Prototyped an AI-powered production support chatbot in Python for quicker diagnosis and resolution of production issues."
                                     }
                                 ]
                             }
@@ -114,21 +129,10 @@
                         },
                         "paragraphs": [
                             {
-                                "context": "Proof of concept (PoC)",
+                                "context": "Proof of concept (PoC). Tech used: Java, Spring Boot, AWS: [ECS, S3, Secrets Manager, IAM, Cloudformation], Splunk, and GitHub Actions.",
                                 "content": [
                                     {
                                         "text": "Delivered a Java-based AWS ECS service to reconcile trades reported to multiple financial regulators via a third-party."
-                                    },
-                                    {
-                                        "text": " The necessary AWS resources were provisioned using AWS CloudFormation."
-                                    }
-                                ]
-                            },
-                            {
-                                "context": "Typical day",
-                                "content": [
-                                    {
-                                        "text": "Contributed to PR reviews and several production deployments of the team's Java-based AWS ECS services to reflect changes in the business rules."
                                     }
                                 ]
                             }
@@ -143,7 +147,7 @@
             "text": "University of Warwick"
         },
         "subheading": {
-            "text": "January 2024 - March 2024"
+            "text": "Jan 2024 - Mar 2024 · 3 mos"
         },
         "molecules": [
             {
@@ -161,9 +165,6 @@
                                 "content": [
                                     {
                                         "text": "Helped first-year Computer Science students in their Java-based labs for the Design of Information Structures module."
-                                    },
-                                    {
-                                        "text": " It was particularly very rewarding helping students understand recursion."
                                     }
                                 ]
                             }
@@ -178,7 +179,7 @@
             "text": "Vanguard Asset Management"
         },
         "subheading": {
-            "text": "June 2023 - August 2023"
+            "text": "Jun 2023 - Aug 2023 · 3 mos"
         },
         "molecules": [
             {
@@ -212,7 +213,7 @@
             "text": "Relaxgo"
         },
         "subheading": {
-            "text": "July 2021 - September 2021"
+            "text": "Jul 2021 - Sep 2021 · 3 mos"
         },
         "molecules": [
             {
