@@ -23,7 +23,6 @@ type Paragraph struct {
 	Content []Text `json:"content"`
 }
 
-// GetTextRepresentation returns the text representation of the Paragraph.
 func (p *Paragraph) GetTextRepresentation() string {
 	var text string
 
@@ -38,15 +37,18 @@ func (p *Paragraph) GetTextRepresentation() string {
 
 type Atom struct {
 	Heading    Text        `json:"heading"`
+	Context    string      `json:"context"`
 	Paragraphs []Paragraph `json:"paragraphs"`
 }
 
-// GetTextRepresentation returns the text representation of the Atom.
 func (a *Atom) GetTextRepresentation() string {
 	text := ""
 
 	if a.Heading.Text != "" {
 		text += a.Heading.Text + "\n"
+	}
+	if a.Context != "" {
+		text += a.Context + "\n"
 	}
 
 	for index, paragraph := range a.Paragraphs {
@@ -58,26 +60,31 @@ func (a *Atom) GetTextRepresentation() string {
 	return text
 }
 
-// ParseToDocument converts an Atom into a slice of Atoms, each containing a single paragraph
-// from the original Atom.
-func (a *Atom) ParseToDocument() []Atom {
-	var atoms []Atom
+func (a *Atom) ParseToDocument() (atoms []Atom) {
+	if len(a.Paragraphs) == 0 {
+		atoms = append(atoms, Atom{
+			Heading: a.Heading,
+			Context: a.Context,
+		})
+		return
+	}
+
 	for _, paragraph := range a.Paragraphs {
 		atoms = append(atoms, Atom{
 			Heading:    a.Heading,
 			Paragraphs: []Paragraph{paragraph},
 		})
 	}
-	return atoms
+	return
 }
 
 type Molecule struct {
 	Heading    Text   `json:"heading"`
 	Subheading Text   `json:"subheading"`
+	Context    string `json:"context"`
 	Atoms      []Atom `json:"atoms"`
 }
 
-// GetTextRepresentation returns the text representation of the Molecule.
 func (m *Molecule) GetTextRepresentation() string {
 	text := ""
 
@@ -86,6 +93,9 @@ func (m *Molecule) GetTextRepresentation() string {
 	}
 	if m.Subheading.Text != "" {
 		text += m.Subheading.Text + "\n"
+	}
+	if m.Context != "" {
+		text += m.Context + "\n"
 	}
 
 	for index, atom := range m.Atoms {
@@ -97,20 +107,27 @@ func (m *Molecule) GetTextRepresentation() string {
 	return text
 }
 
-// ParseToDocument converts a Molecule into a slice of Molecules, each containing a single atom
-// from the original Molecule.
-func (m *Molecule) ParseToDocument() []Molecule {
-	var molecules []Molecule
+func (m *Molecule) ParseToDocument() (molecules []Molecule) {
+	if len(m.Atoms) == 0 {
+		molecules = append(molecules, Molecule{
+			Heading:    m.Heading,
+			Subheading: m.Subheading,
+			Context:    m.Context,
+		})
+		return
+	}
+
 	for _, atom := range m.Atoms {
 		for _, parsedAtom := range atom.ParseToDocument() {
 			molecules = append(molecules, Molecule{
 				Heading:    m.Heading,
 				Subheading: m.Subheading,
+				Context:    m.Context,
 				Atoms:      []Atom{parsedAtom},
 			})
 		}
 	}
-	return molecules
+	return
 }
 
 type Compound struct {
@@ -119,9 +136,7 @@ type Compound struct {
 	Molecules  []Molecule `json:"molecules"`
 }
 
-func (c *Compound) GetTextRepresentation() string {
-	text := ""
-
+func (c *Compound) GetTextRepresentation() (text string) {
 	if c.Heading.Text != "" {
 		text += c.Heading.Text + "\n"
 	}
@@ -135,13 +150,18 @@ func (c *Compound) GetTextRepresentation() string {
 			text += "\n"
 		}
 	}
-	return text
+	return
 }
 
-// ParseToDocument converts a Compound into a slice of Compounds, each containing a single molecule
-// from the original Compound.
-func (c *Compound) ParseToDocument() []Compound {
-	var documents []Compound
+func (c *Compound) ParseToDocument() (documents []Compound) {
+	if len(c.Molecules) == 0 {
+		documents = append(documents, Compound{
+			Heading:    c.Heading,
+			Subheading: c.Subheading,
+		})
+		return
+	}
+
 	for _, molecule := range c.Molecules {
 		for _, parsedMolecule := range molecule.ParseToDocument() {
 			documents = append(documents, Compound{
@@ -151,7 +171,7 @@ func (c *Compound) ParseToDocument() []Compound {
 			})
 		}
 	}
-	return documents
+	return
 }
 
 type Content []Compound
@@ -181,26 +201,16 @@ type ContentGetter interface {
 func GetAllContentGetters() []ContentGetter {
 	return []ContentGetter{
 		ExperienceContentGetter{},
-		ProjectContentGetter{},
 		EducationContentGetter{},
 	}
 }
 
-// ExperienceContent is responsible for the experience content file.
 type ExperienceContentGetter struct{}
 
 func (cg ExperienceContentGetter) GetContent() Content {
 	return getContent(EXPERIENCE_FILE_NAME)
 }
 
-// ProjectContent is responsible for the project content file.
-type ProjectContentGetter struct{}
-
-func (cg ProjectContentGetter) GetContent() Content {
-	return getContent(PROJECT_FILE_NAME)
-}
-
-// GetEducationContent is responsible for the education content file.
 type EducationContentGetter struct{}
 
 func (cg EducationContentGetter) GetContent() Content {

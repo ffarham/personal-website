@@ -1,7 +1,7 @@
 [
     {
         "heading": {
-            "text": "CFI"
+            "text": "Corporate Finance Institute (CFI)"
         },
         "molecules": [
             {
@@ -11,13 +11,14 @@
                 "subheading": {
                     "text": "Credentials",
                     "link": "https://credentials.corporatefinanceinstitute.com/537988d6-fb38-4b69-b062-9027ae401bda#acc.JF8jpAnx"
-                }
+                },
+                "context": "certificate."
             }
         ]
     },
     {
         "heading": {
-            "text": "AWS"
+            "text": "Amazon Web Services (AWS)"
         },
         "molecules": [
             {
@@ -27,7 +28,8 @@
                 "subheading": {
                     "text": "Credentials",
                     "link": "https://www.credly.com/badges/365641d0-decd-4df7-a422-829e35b40d6c/public_url"
-                }
+                },
+                "context": "certificate."
             }
         ]
     },
@@ -36,7 +38,7 @@
             "text": "University of Warwick"
         },
         "subheading": {
-            "text": "September 2020 - June 2024"
+            "text": "Sep 2020 - Jun 2024"
         },
         "molecules": [
             {
@@ -155,7 +157,7 @@
             "text": "Glenthorne High School"
         },
         "subheading": {
-            "text": "September 2018 - July 2020"
+            "text": "Sep 2018 - Jul 2020"
         },
         "molecules": [
             {
@@ -166,7 +168,6 @@
                 "atoms": [
                     {
                         "heading": {},
-                        "context": "",
                         "paragraphs": [
                             {
                                 "context": "Subjects studied.",

@@ -63,9 +63,9 @@ export const getOrganisationConfig = (orgName: string): CompoundConfig => {
         // EDUCATION
         case "Glenthorne High School":
             return glenthorneConfig;
-        case "CFI":
+        case "Corporate Finance Institute (CFI)":
             return cfiConfig;
-        case "AWS":
+        case "Amazon Web Services (AWS)":
             return awsConfig;
         
         // SHARED

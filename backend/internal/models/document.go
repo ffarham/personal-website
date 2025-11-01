@@ -39,7 +39,6 @@ func InitialiseCollection(contentGetters []ContentGetter) Collection {
 	for _, contentGetter := range contentGetters {
 		content := contentGetter.GetContent()
 		documents := content.ParseToDocument(uniqueDocId)
-
 		if doesUniqueDocIdPropertyBreak(uniqueDocId, len(documents)) {
 			log.Panicf(
 				"current unique id is %d and the length of content %d breaks the "+
