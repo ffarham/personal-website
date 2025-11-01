@@ -1,6 +1,38 @@
 [
     {
         "heading": {
+            "text": "CFI"
+        },
+        "molecules": [
+            {
+                "heading": {
+                    "text": "Capital Markets & Securities Analyst (CMSA®) Certification"
+                },
+                "subheading": {
+                    "text": "Credentials",
+                    "link": "https://credentials.corporatefinanceinstitute.com/537988d6-fb38-4b69-b062-9027ae401bda#acc.JF8jpAnx"
+                }
+            }
+        ]
+    },
+    {
+        "heading": {
+            "text": "AWS"
+        },
+        "molecules": [
+            {
+                "heading": {
+                    "text": "AWS Certified Cloud Practitioner Certification"
+                },
+                "subheading": {
+                    "text": "Credentials",
+                    "link": "https://www.credly.com/badges/365641d0-decd-4df7-a422-829e35b40d6c/public_url"
+                }
+            }
+        ]
+    },
+    {
+        "heading": {
             "text": "University of Warwick"
         },
         "subheading": {

@@ -16,7 +16,7 @@ function MyContentAtom( props: MyContentAtomProps) {
     return (
         <div className={"flex flex-col gap-y-1"}>
             <p hidden={atom.heading.text === ""} className="text-xs md:text-sm font-semibold">{ atom.heading.text }</p>
-            {atom.paragraphs.map((paragraph, index) => <MyParagraph key={index} {...{index, paragraph}} />)}
+            {atom.paragraphs?.map((paragraph, index) => <MyParagraph key={index} {...{index, paragraph}} />)}
         </div>
     );
 };

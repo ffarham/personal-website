@@ -31,7 +31,7 @@ function MyContentMolecule( props: MyContentMoleculeProps ) {
                 {subheadingHTML}
             </div>
             <div className="flex flex-col gap-y-4">
-                {molecule.atoms.map((atom, index) => <MyContentAtom key={index} {...{atom}}/>)}
+                {molecule.atoms?.map((atom, index) => <MyContentAtom key={index} {...{atom}}/>)}
             </div>
         </div>
     );

@@ -21,7 +21,6 @@ function HomePage() {
     const isSearchUnderMaintainance = false;
 
     const HOME_TAB = 'home';
-    const PROJECTS_TAB = 'projects';
     const EDUCATION_TAB = 'education';
 
     const [isContentLoading, setIsContentLoading] = useState(true);
@@ -135,15 +134,6 @@ function HomePage() {
                                     EXPERIENCE
                                 </span>
                                 <span
-                                    onClick={() => !isContentLoading && setActiveTab(PROJECTS_TAB)}
-                                    className={
-                                        (activeTab === PROJECTS_TAB ? 'border-b md:border-b-2 border-blue-500' : '') 
-                                        + (isContentLoading || hasFetchContentFailed ? '' : ' cursor-pointer')
-                                    }
-                                    >
-                                    PROJECTS
-                                </span>
-                                <span
                                 onClick={() => !isContentLoading && setActiveTab(EDUCATION_TAB)}
                                 className={
                                     (activeTab === EDUCATION_TAB ? 'border-b md:border-b-2 border-blue-500' : '')
@@ -172,7 +162,6 @@ function HomePage() {
                                 </div> 
                                 : <>
                                     { activeTab === HOME_TAB && <ExperienceComponent content={contents.experience} /> }
-                                    { activeTab === PROJECTS_TAB && <ProjectComponent content={contents.project} /> }
                                     { activeTab === EDUCATION_TAB && <EducationComponent content={contents.education} /> }
                                 </>
                         }
