@@ -1,43 +1,45 @@
-import React, { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { getSearchResults } from "../services/SearchService";
 import MyContentCompound from "../ui/MyContentCompound";
 import { ContentCompound } from "../types/content";
+import { faTriangleExclamation, faExclamation } from '@fortawesome/free-solid-svg-icons';
 
-interface SearchComponentProps {
-    searchQuery: string;
-    setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
-    searchedDocuments: ContentCompound[];
-    setSearchedDocuments: React.Dispatch<React.SetStateAction<ContentCompound[]>>;
-    generatedSummary: string;
-    setGeneratedSummary: React.Dispatch<React.SetStateAction<string>>;
-    isDocumentLoading: boolean;
-    setIsDocumentLoading: React.Dispatch<React.SetStateAction<boolean>>;
-    isGenerationLoading: boolean;
-    setIsGenerationLoading: React.Dispatch<React.SetStateAction<boolean>>;
-    hasSearched: boolean;
-    setHasSearched: React.Dispatch<React.SetStateAction<boolean>>;
-    hasGeneratedSummary: boolean;
-    setHasGeneratedSummary: React.Dispatch<React.SetStateAction<boolean>>;
-    hasSearchedDocuments: boolean;
-    setHasSearchedDocuments: React.Dispatch<React.SetStateAction<boolean>>;
-    errorMessage: string;
-    setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
-}
 
-function SearchComponent( props: SearchComponentProps ) {
-    const {
-        searchQuery, setSearchQuery,
-        searchedDocuments, setSearchedDocuments,
-        generatedSummary, setGeneratedSummary,
-        isDocumentLoading, setIsDocumentLoading,
-        isGenerationLoading, setIsGenerationLoading,
-        hasSearched, setHasSearched,
-        hasGeneratedSummary, setHasGeneratedSummary,
-        hasSearchedDocuments, setHasSearchedDocuments,
-        errorMessage, setErrorMessage,
-    } = props;
+function SearchComponent() {
+
+    const SUMMARY_HEADING = "Summary";
+    
+    const [searchQuery, setSearchQuery] = useState( window.sessionStorage.getItem("searchQuery") || "");
+    const [searchedDocuments, setSearchedDocuments] = useState(JSON.parse( window.sessionStorage.getItem("searchedDocuments") || "[]") as ContentCompound[]);
+    const [generatedSummary, setGeneratedSummary] = useState( window.sessionStorage.getItem("generatedSummary") || "");
+    useEffect(() => {
+        window.sessionStorage.setItem("searchQuery", searchQuery);
+    }, [searchQuery]);
+    useEffect(() => {
+        window.sessionStorage.setItem("searchedDocuments", JSON.stringify(searchedDocuments));
+    }, [searchedDocuments]);
+    useEffect(() => {
+         window.sessionStorage.setItem("generatedSummary", generatedSummary);
+    }, [generatedSummary]);
+
+    const [summaryGenerationDidNotComplete, setSummaryGenerationDidNotComplete] = useState(false);
+    useEffect(() => {
+        if (
+            (window.sessionStorage.getItem("searchQuery") || "") !== ""
+            && (window.sessionStorage.getItem("searchedDocuments") || "[]") !== "[]"
+            && (window.sessionStorage.getItem("generatedSummary") || "") === ""
+        ) {
+            setSummaryGenerationDidNotComplete(true);
+        }
+    }, []);
+
+    const [isDocumentLoading, setIsDocumentLoading] = useState(false);
+    const [isGenerationLoading, setIsGenerationLoading] = useState(false);
+    const [hasSearched, setHasSearched] = useState(false);
+    const [hasGeneratedSummary, setHasGeneratedSummary] = useState(false);
+    const [hasSearchedDocuments, setHasSearchedDocuments] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
     
     const minQueryLength = 2
     const maxQueryLength = 100;
@@ -102,6 +104,7 @@ function SearchComponent( props: SearchComponentProps ) {
         setSearchQuery("");
         setSearchedDocuments([]);
         setGeneratedSummary("");
+        setSummaryGenerationDidNotComplete(false);
         setErrorMessage("");
         setHasGeneratedSummary(false);
         setHasSearchedDocuments(false);
@@ -161,10 +164,17 @@ function SearchComponent( props: SearchComponentProps ) {
                                             Unable to generate a summary for your query.
                                         </span>
                                     </div>
-                                    : <></>
+                                    : summaryGenerationDidNotComplete
+                                        ? <div className="flex flex-row gap-2 items-center">
+                                            <span className="text-sm md:text-base !text-yellow-500">
+                                                <FontAwesomeIcon icon={faExclamation} className="text-yellow-500 mr-2"/>
+                                                Summary generation was interrupted. Please try again.
+                                            </span>
+                                        </div>
+                                        : <></>
                                 : <div className="flex flex-col gap-y-2 md:gap-y-4 mt-8 ">
                                     <span className="text-sm md:text-base font-semibold">
-                                        Summary
+                                        {SUMMARY_HEADING}
                                     </span>
                                      <p className="text-xs md:text-sm">
                                         {generatedSummary}
@@ -172,7 +182,7 @@ function SearchComponent( props: SearchComponentProps ) {
                                 </div>
                         }
                         {
-                            hasSearched || hasGeneratedSummary || hasSearchedDocuments
+                            hasSearched || hasGeneratedSummary || hasSearchedDocuments || summaryGenerationDidNotComplete
                             ? <hr className="m-4"/>
                             : <></>
                         }
