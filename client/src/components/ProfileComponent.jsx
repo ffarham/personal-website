@@ -11,7 +11,7 @@ function ProfileComponent() {
             />
             <div className="flex flex-col items-center gap-y-2">
                 <span className="text-lg md:text-xl">Farham Ahmad</span>
-                <p className="text-xs md:text-sm text-center">Engineer interested in developing applications across the software, data, and AI stack.</p>
+                <p className="text-xs md:text-sm text-center">Software Engineer with experience in tackling problems across the stack, from infrastructure to AI research.</p>
                 <div className="flex flex-row gap-x-2 md:gap-x-4 text-xs md:text-sm">
                     <a
                         href="https://github.com/ffarham"
