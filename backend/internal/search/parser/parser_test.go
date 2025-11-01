@@ -13,7 +13,7 @@ func TestParseDocument(t *testing.T) {
 		Context: "This is the paragraph context",
 		Content: []models.Text{
 			{
-				Text: "Delivered Python-based AWS Lambdas.",
+				Text: "Delivered Python-based AWS: [Lambdas].",
 				Link: "",
 			},
 		},

@@ -9,13 +9,18 @@ import (
 var MyAppConfig = loadAppConfig()
 
 const (
+	RTE_DEV  = "dev"
+	RTE_PROD = "prod"
+
 	DEFAULT_PORT     = "8103"
 	DEFAULT_HOSTNAME = "0.0.0.0"
+	DEFAULT_RTE      = RTE_DEV
 )
 
 type AppConfig struct {
 	Port     int
 	Hostname string
+	RTE      string
 }
 
 func loadAppConfig() *AppConfig {
@@ -27,6 +32,7 @@ func loadAppConfig() *AppConfig {
 	return &AppConfig{
 		Port:     port,
 		Hostname: getEnv("HOSTNAME", DEFAULT_HOSTNAME),
+		RTE:      getEnv("RTE", DEFAULT_RTE),
 	}
 }
 

@@ -20,7 +20,7 @@ const (
 var (
 	AiServiceConfig = &config.WebServiceClientConfig{
 		Name:                "ai-service",
-		BaseURL:             "https://ai.farhamahmad.com",
+		BaseURL:             config.GetAIServiceBaseURL(),
 		RequestTimeout:      5 * time.Second,
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,
@@ -30,7 +30,7 @@ var (
 
 	AiServiceSSEConfig = &config.WebServiceClientConfig{
 		Name:                "ai-sse-service",
-		BaseURL:             "https://ai.farhamahmad.com",
+		BaseURL:             config.GetAIServiceBaseURL(),
 		RequestTimeout:      0, // no timeout
 		MaxIdleConns:        50,
 		MaxIdleConnsPerHost: 50,

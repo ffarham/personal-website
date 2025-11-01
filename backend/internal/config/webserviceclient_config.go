@@ -16,6 +16,13 @@ type WebServiceClientConfig struct {
 	DisableKeepAlives   bool
 }
 
+func GetAIServiceBaseURL() string {
+	if MyAppConfig.RTE == RTE_PROD {
+		return "https://ai.farhamahmad.com"
+	}
+	return "http://0.0.0.0:8102"
+}
+
 // method to create a http client using the given config.
 func (v *WebServiceClientConfig) CreateClient() (client *http.Client) {
 
