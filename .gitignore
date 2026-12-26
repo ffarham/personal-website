@@ -1,0 +1,8 @@
+# Secrets never live in this repo. Local dev runs on mocks; prod secrets come
+# from 1Password in CI.
+.env
+.env.local
+*.pem
+*.key
+
+.DS_Store
