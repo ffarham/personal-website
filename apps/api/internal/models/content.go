@@ -3,11 +3,12 @@ package models
 import (
 	"encoding/json"
 	"log"
-	"os"
+
+	"github.com/ffarham/personal-website/resources"
 )
 
 const (
-	RESOURCE_DIR         = "resources/content/"
+	RESOURCE_DIR         = "content/"
 	EXPERIENCE_FILE_NAME = "experience.json"
 	PROJECT_FILE_NAME    = "project.json"
 	EDUCATION_FILE_NAME  = "education.json"
@@ -219,7 +220,7 @@ func (cg EducationContentGetter) GetContent() Content {
 
 // getContent reads a JSON file and unmarshals its content into a Content struct.
 func getContent(filename string) Content {
-	bytes, err := os.ReadFile(RESOURCE_DIR + filename)
+	bytes, err := resources.Content.ReadFile(RESOURCE_DIR + filename)
 	if err != nil {
 		log.Panicf("error reading %s: %v", filename, err)
 	}

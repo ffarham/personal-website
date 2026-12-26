@@ -1,10 +1,11 @@
 package engine
 
 import (
+	"context"
 	"log"
 	"sort"
 
-	"github.com/ffarham/personal-website/internal/clients"
+	"github.com/ffarham/personal-website/internal/llm"
 	"github.com/ffarham/personal-website/internal/models"
 	"github.com/ffarham/personal-website/internal/search/cache"
 	"github.com/ffarham/personal-website/internal/search/indexes"
@@ -47,17 +48,17 @@ func NewSearchEngine() *SearchEngine {
 	}
 }
 
-func (se *SearchEngine) Search(query sModels.Query) SearchResult {
+func (se *SearchEngine) Search(ctx context.Context, query sModels.Query) SearchResult {
 
 	if query == "" {
 		return SearchResult{}
 	}
 
-	queryEmb, err := clients.GetTextEmbedding(string(query), "query")
+	queryEmb, err := llm.Embed(ctx, string(query), llm.TextTypeQuery)
 	if err != nil {
 		log.Printf(
-			"failed to get text embedding for query `%s`, skipping semantic retrieval",
-			query,
+			"failed to get text embedding for query `%s`, skipping semantic retrieval: %v",
+			query, err,
 		)
 	}
 
@@ -139,8 +140,8 @@ func (se *SearchEngine) ranking(
 		docIDs = append(docIDs, docID)
 	}
 
-	sort.SliceStable(docIDs, func(docID1, docID2 int) bool {
-		return similarityScoreMap[models.DocID(docID1)] < similarityScoreMap[models.DocID(docID2)]
+	sort.SliceStable(docIDs, func(i, j int) bool {
+		return similarityScoreMap[docIDs[i]] > similarityScoreMap[docIDs[j]]
 	})
 
 	return docIDs

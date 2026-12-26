@@ -1,0 +1,5 @@
+Dockerfile
+.dockerignore
+README.md
+run.sh
+**/*_test.go

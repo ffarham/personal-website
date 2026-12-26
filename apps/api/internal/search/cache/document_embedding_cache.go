@@ -1,9 +1,11 @@
 package cache
 
 import (
+	"context"
 	"log"
+	"time"
 
-	"github.com/ffarham/personal-website/internal/clients"
+	"github.com/ffarham/personal-website/internal/llm"
 	"github.com/ffarham/personal-website/internal/models"
 )
 
@@ -27,7 +29,9 @@ func (dec *DocumentEmbeddingCache) InitialiseCache(collection models.Collection)
 
 		docText := doc.GetTextRepresentation()
 
-		emb, err := clients.GetTextEmbedding(docText, "document")
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		emb, err := llm.Embed(ctx, docText, llm.TextTypeDocument)
+		cancel()
 		if err != nil {
 			log.Panicf("failed to get the embedding for the document with ID %d: %v", doc.DocID, err)
 		}

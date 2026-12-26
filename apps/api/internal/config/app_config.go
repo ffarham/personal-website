@@ -21,6 +21,9 @@ type AppConfig struct {
 	Port     int
 	Hostname string
 	RTE      string
+
+	// GeminiAPIKey is optional outside prod; without it a fake LLM is used.
+	GeminiAPIKey string
 }
 
 func loadAppConfig() *AppConfig {
@@ -31,8 +34,10 @@ func loadAppConfig() *AppConfig {
 
 	return &AppConfig{
 		Port:     port,
-		Hostname: getEnv("HOSTNAME", DEFAULT_HOSTNAME),
+		Hostname: getEnv("BIND_ADDRESS", DEFAULT_HOSTNAME),
 		RTE:      getEnv("RTE", DEFAULT_RTE),
+
+		GeminiAPIKey: os.Getenv("GEMINI_API_KEY"),
 	}
 }
 

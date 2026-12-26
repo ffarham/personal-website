@@ -1,10 +1,9 @@
 package cache
 
 import (
-	"net/http/httptest"
 	"testing"
 
-	"github.com/ffarham/personal-website/internal/clients"
+	"github.com/ffarham/personal-website/internal/llm"
 	"github.com/ffarham/personal-website/internal/models"
 	"github.com/ffarham/personal-website/internal/testutils"
 )
@@ -61,14 +60,7 @@ func TestInitialiseDocumentEmbeddingCache(t *testing.T) {
 	collection := models.NewCollection()
 	collection.AddDocuments(content.ParseToDocument(0))
 
-	// setup mock server
-	originalBaseURL := clients.AiServiceConfig.BaseURL
-	t.Cleanup(func() {
-		clients.AiServiceConfig.BaseURL = originalBaseURL
-	})
-	server := httptest.NewServer(testutils.GetMockEmbeddingServer(t, []float32{0.1, 0.2, 0.3}))
-	defer server.Close()
-	clients.AiServiceConfig.BaseURL = server.URL
+	t.Cleanup(llm.SetProvider(testutils.StubLLM{Embedding: []float32{0.1, 0.2, 0.3}}))
 
 	dec := NewDocumentEmbeddingCache()
 	dec.InitialiseCache(collection)

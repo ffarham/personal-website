@@ -1,10 +1,10 @@
 package engine
 
 import (
-	"net/http/httptest"
+	"context"
 	"testing"
 
-	"github.com/ffarham/personal-website/internal/clients"
+	"github.com/ffarham/personal-website/internal/llm"
 	"github.com/ffarham/personal-website/internal/models"
 	"github.com/ffarham/personal-website/internal/search/cache"
 	"github.com/ffarham/personal-website/internal/search/indexes"
@@ -15,10 +15,7 @@ import (
 
 func TestSearch(t *testing.T) {
 
-	originalBaseURL := clients.AiServiceConfig.BaseURL
-	t.Cleanup(func() {
-		clients.AiServiceConfig.BaseURL = originalBaseURL
-	})
+	t.Cleanup(llm.SetProvider(testutils.StubLLM{Embedding: []float32{0.1, 0.2, 0.3}}))
 
 	paragraph1 := models.Paragraph{
 		Context: "Hackathon",
@@ -60,11 +57,6 @@ func TestSearch(t *testing.T) {
 			},
 		},
 	}
-
-	server := httptest.NewServer(
-		testutils.GetMockEmbeddingServer(t, []float32{0.1, 0.2, 0.3}),
-	)
-	defer server.Close()
 
 	dc := cache.NewDocumentCache()
 	dc.InitialiseCache(collection)
@@ -113,7 +105,7 @@ func TestSearch(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.testName, func(t *testing.T) {
-			actualSearchResult := test.SearchEngine.Search(test.query)
+			actualSearchResult := test.SearchEngine.Search(context.Background(), test.query)
 			if !areSearchResultsEqual(actualSearchResult, test.expectedSearchResult) {
 				t.Errorf(
 					"expected search result to be %v, got %v",
